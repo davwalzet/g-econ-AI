@@ -11,23 +11,22 @@ are settled (or, with no parent, the full setup). Only then write the model down
 LaTeX document at `models/<model-name>/model.tex`. The solve-model skill takes this
 file as input.
 
-The ancestry tree in [references/model-ancestry.md](references/model-ancestry.md) is
-read-only: this skill never adds to it or changes it.
-
 `<model-name>` is short, lowercase and hyphenated, e.g. `rbc-basic` or `nk-three-equation`.
 
 ## Workflow
 
 1. **Check for an existing specification** in `models/<model-name>/model.tex`. If one exists, update it rather than starting over.
-2. **Locate the closest relative** of the model in the ancestry tree. The closest relative is the model that needs the fewest modifications to become the user's model. It may be a parent, a sibling, a descendant or a model on another branch, not only the parent. For example, a New Keynesian model with sticky wages is closer to an existing sticky-wage NK variant than to the basic NK model it descends from (RBC → New Keynesian → ...). Record both the closest relative and the model's parent: the next steps use both. If no model in the tree is a plausible parent or relative, record that instead.
-3. **Confirm the ancestry with the user**, with one of two questions:
-   - **Relatives found**: ask whether they agree that they are building a variant of `<parent>` that is closely related to `<closest relative>`.
-   - **No relatives found**: ask whether they agree that the model has no parent or close relative in the ancestry tree.
+2. **Capture the idea**: ask what the model is for and its key features, just enough to search the literature for relatives.
+3. **Propose the ancestry**: find the parent and the closest relative of the model in the literature, from your own knowledge and with a web search where it helps (recent, niche or uncertain cases).
+   - The parent is the established model the user's model extends.
+   - The closest relative is the published model that needs the fewest modifications to become the user's model. It may be the parent itself, a sibling, a descendant or a model from another line of work. For example, for a New Keynesian model with sticky wages the parent is the basic NK model, e.g. Galí (2015, ch. 3), but the closest relative is an NK model that already has sticky wages, e.g. Erceg, Henderson and Levin (2000).
+   - Name each by a citable source (authors, year, and chapter or section where useful) so the user can check it.
 
-   If they disagree, revise the answer to step 2 and ask again. Go on once the ancestry is settled; if there is none, continue to step 4 without relatives.
+   Put the result to the user as a starting point: "this looks like a variant of `<parent>`, closely related to `<closest relative>`", or that no published model seems to be a plausible parent or relative. The user may correct it. This is a working hypothesis, not yet the final confirmation.
 4. **Interview the user about the model** until no open questions remain. Ask a few questions at a time, and propose a default for each so the user can just accept it.
-   - **With a parent**: settle the precise modifications from the parent: what is added, removed or changed in agents, preferences, technology, constraints, frictions, shocks, markets, policy and timing. Use the closest relative's modifications as suggestions.
+   - **With a parent**: settle the precise modifications from the parent: what is added, removed or changed in agents, preferences, technology, constraints, frictions, shocks, markets, policy and timing. Use the closest relative's features as suggestions.
    - **Without a parent**: settle the full setup: time and horizon, agents, information and timing, preferences, technology, constraints, markets, shocks, policy and the equilibrium concept.
 
-   Keep a running list of what is settled and what is still open. When nothing is open, show the user the complete list and ask them to confirm it.
-5. **Write the model down** from [references/model-template.tex](references/model-template.tex), only once step 4 leaves no open questions. Describe the model in the usual style of a macroeconomics paper: environment, each agent's problem, equilibrium definition and conditions, and tables of variables and parameters. Make every assumption and every piece of notation clear. State the ancestry: the parent and its modifications, and the closest relative, or that the model has none.
+   Keep a running list of what is settled and what is still open. If the settled features point to a better parent or closest relative, propose the change.
+5. **Confirm everything at once**: show the user the parent and the closest relative with their sources (or that there are none), and the complete list of modifications (or the full setup). Ask them to confirm it all. If they change anything, return to step 4.
+6. **Write the model down** from [references/model-template.tex](references/model-template.tex), only once step 5 is confirmed. Describe the model in the usual style of a macroeconomics paper: environment, each agent's problem, equilibrium definition and conditions, and tables of variables and parameters. Make every assumption and every piece of notation clear. State the ancestry: the parent and the modifications from it, and the closest relative, each with its source, or that the model has none.
