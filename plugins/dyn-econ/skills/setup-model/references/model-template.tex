@@ -1,0 +1,70 @@
+% Model specification template for the dyn-econ plugin.
+% Keep the section headings unchanged: the solve-model skill
+% reads the file by these headings. Replace every <...> placeholder.
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[margin=1in]{geometry}
+
+\title{<Model name>}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Overview}
+<One paragraph: what the model is for and its key features.>
+
+\section{Environment}
+\paragraph{Time.} <Discrete or continuous; horizon.>
+\paragraph{Agents.} <Households, firms, government, ...>
+\paragraph{Information and timing.} <What is known when decisions are made;
+end-of-period or beginning-of-period stock convention.>
+\paragraph{Markets.} <Which markets exist; competition; frictions.>
+\paragraph{Shocks.} <Exogenous processes, e.g.>
+\begin{equation}
+  \log z_{t+1} = \rho \log z_t + \sigma \varepsilon_{t+1},
+  \qquad \varepsilon_{t+1} \sim N(0,1)
+\end{equation}
+
+\section{Agents' problems}
+\subsection{<Agent>}
+<Objective and constraints; a recursive formulation where natural.>
+
+\section{Equilibrium}
+\subsection{Definition}
+<Definition of the equilibrium concept.>
+
+\subsection{Equilibrium conditions}
+% Number every condition; together they must determine all endogenous variables.
+\begin{align}
+  <\text{condition 1}> \\
+  <\text{condition 2}>
+\end{align}
+
+\section{Variables}
+\begin{tabular}{llll}
+  \toprule
+  Symbol & Meaning & Type & Notes \\
+  \midrule
+  <$k_t$> & <capital> & <endogenous state> & <predetermined> \\
+  \bottomrule
+\end{tabular}
+% Type is one of: endogenous state, endogenous control, exogenous state.
+
+\section{Parameters}
+\begin{tabular}{lll}
+  \toprule
+  Symbol & Meaning & Value (if known) \\
+  \midrule
+  <$\beta$> & <discount factor> & <0.99> \\
+  \bottomrule
+\end{tabular}
+
+\section{Equation count}
+<Number of equilibrium conditions and number of endogenous variables;
+they must match.>
+
+\section{Assumptions to confirm}
+<Choices made by default, for the user to confirm or change.>
+
+\end{document}
