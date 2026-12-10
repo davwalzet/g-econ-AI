@@ -5,5 +5,6 @@ description: Solves dynamic macroeconomic models, including calibrating them and
 
 # Solving dynamic macro models
 
-Read the model's specification in `models/<model-name>/model.tex`. If none exists,
-use the setup-model skill first.
+Read the model's specification in `models/<model-name>/model.tex`. If ambigous <model-name> folders exist, ask the user if there is already a model specified in some folder. If none exists, use the setup-model skill first.
+
+
