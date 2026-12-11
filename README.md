@@ -1,2 +1,2 @@
-# dyn-econ-agent
-Repo for studying economic models with the help of agentic AI. Contains plug ins with skills.
+# structural-modelling-agent
+Repo for setting up, solving, studying and estimating structural macroeconomic models with the help of agentic AI. Contains plugins with skills.

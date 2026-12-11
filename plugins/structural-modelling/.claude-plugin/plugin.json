@@ -1,5 +1,5 @@
 {
-  "name": "dyn-econ",
+  "name": "structural-modelling",
   "version": "0.1.0",
-  "description": "Skills for solving and analysing dynamic macroeconomic models"
+  "description": "Guides you through setting up, solving, studying and estimating structural macroeconomic models"
 }

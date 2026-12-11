@@ -1,11 +1,11 @@
 {
-  "name": "dyn-econ-agent",
-  "owner": { "name": "dyn-econ-agent team" },
+  "name": "structural-modelling-agent",
+  "owner": { "name": "structural-modelling-agent team" },
   "plugins": [
     {
-      "name": "dyn-econ",
-      "source": "./plugins/dyn-econ",
-      "description": "Skills for solving and analysing dynamic macroeconomic models"
+      "name": "structural-modelling",
+      "source": "./plugins/structural-modelling",
+      "description": "Guides you through setting up, solving, studying and estimating structural macroeconomic models"
     }
   ]
 }

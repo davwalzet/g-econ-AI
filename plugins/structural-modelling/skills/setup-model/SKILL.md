@@ -1,9 +1,14 @@
 ---
 name: setup-model
-description: Sets up, or builds dynamic macroeconomic models (e.g. RBC, New Keynesian, OLG, heterogeneous-agent) before they are solved or studied, and writes the specification as a LaTeX document. Use when the user asks to specify, write down or formulate a dynamic macro model. Also use when a task needs a fully specified model (e.g. before solving or simulating it) and no specification file for that model exists yet.
+description: Sets up structural macroeconomic models (e.g. RBC, New Keynesian, OLG, heterogeneous-agent) and writes the specification as a LaTeX document, the first step before a model is solved, studied or estimated. Use when the user asks to specify, write down or formulate a structural macro model. Also use when a task needs a fully specified model (e.g. before solving, simulating or estimating it) and no specification file for that model exists yet.
 ---
 
-# Setting up dynamic macro models
+# Setting up structural macro models
+
+This plugin takes a structural macro model through four stages: setting it up, solving it,
+studying it and estimating it. This skill covers the first stage. Every later stage
+works from the specification it writes, so the specification must state every
+assumption and every piece of notation.
 
 Set up a model through an interview with the user. Keep asking until the model's
 ancestry is settled (it may have none) and the precise modifications from its parent
@@ -15,7 +20,7 @@ file as input.
 
 ## Workflow
 
-1. **Check for an existing specification** in `models/<model-name>/model.tex`. If one exists, update it rather than starting over.
+1. **Check for an existing specification** in `models/<model-name>/model.tex`. If one exists, update it rather than starting over. If not clear, but there is a potential candidate, ask the user whether he has the model `models/<model-name>/model.tex` in mind.
 2. **Capture the idea**: ask what the model is for and its key features, just enough to search the literature for relatives.
 3. **Propose the ancestry**: find the parent and the closest relative of the model in the literature, from your own knowledge and with a web search where it helps (recent, niche or uncertain cases).
    - The parent is the established model the user's model extends.
