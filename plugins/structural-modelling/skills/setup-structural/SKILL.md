@@ -1,6 +1,6 @@
 ---
-name: setup-model
-description: Sets up structural macroeconomic models (e.g. RBC, New Keynesian, OLG, heterogeneous-agent) and writes the specification as a LaTeX document, the first step before a model is solved, studied or estimated. Use when the user asks to specify, write down or formulate a structural macro model. Also use when a task needs a fully specified model (e.g. before solving, simulating or estimating it) and no specification file for that model exists yet.
+name: setup-structural
+description: Sets up structural macroeconomic models (e.g. RBC, New Keynesian, OLG, heterogeneous-agent) and writes the specification as a LaTeX document, the first step before a model is solved, studied or estimated. Use when the user asks to specify, write down or formulate a structural macro model, including one taken from a paper or other reference they provide. Also use when a task needs a fully specified model (e.g. before solving, simulating or estimating it) and no specification file for that model exists yet.
 ---
 
 # Setting up structural macro models
@@ -13,15 +13,33 @@ assumption and every piece of notation.
 Set up a model through an interview with the user. Keep asking until the model's
 ancestry is settled (it may have none) and the precise modifications from its parent
 are settled (or, with no parent, the full setup). Only then write the model down, as a
-LaTeX document at `models/<model-name>/model.tex`. The solve-model skill takes this
+LaTeX document at `models/<model-name>/model.tex`. The solve-structural skill takes this
 file as input.
 
 `<model-name>` is short, lowercase and hyphenated, e.g. `rbc-basic` or `nk-three-equation`.
 
+## References from the user
+
+The user may give a reference of their own and refer to it, e.g. "the model from that paper".
+It can be uploaded or attached, named by a path, link or citation, or added to the
+`added-resources/` folder in the project root.
+
+- **Find it**: if it is not clear which file or paper is meant, look in `added-resources/`
+  and ask the user if there is more than one candidate.
+- **Read it** before proposing anything. Work from its text, not from memory of the paper.
+  If you cannot find or open it, tell the user and ask for it.
+- **Pin down the model**: if the reference contains several models or variants, ask which one
+  is meant, and whether the user wants it as it is or with changes.
+- **Use it in the workflow**: the referenced model is what the user's model starts from.
+  Cite it as the closest relative (step 3), and still identify its parent. In the interview,
+  do not ask again about what the reference already settles; ask only about the user's
+  changes and about anything the reference leaves open or ambiguous. Keep its notation
+  unless the user wants otherwise.
+
 ## Workflow
 
 1. **Check for an existing specification** in `models/<model-name>/model.tex`. If one exists, update it rather than starting over. If not clear, but there is a potential candidate, ask the user whether he has the model `models/<model-name>/model.tex` in mind.
-2. **Capture the idea**: ask what the model is for and its key features, just enough to search the literature for relatives.
+2. **Capture the idea**: ask what the model is for and its key features, just enough to search the literature for relatives. If the user gave a reference, take these from it and ask only what it does not tell you.
 3. **Propose the ancestry**: find the parent and the closest relative of the model in the literature, from your own knowledge and with a web search where it helps (recent, niche or uncertain cases).
    - The parent is the established model the user's model extends.
    - The closest relative is the published model that needs the fewest modifications to become the user's model. It may be the parent itself, a sibling, a descendant or a model from another line of work. For example, for a New Keynesian model with sticky wages the parent is the basic NK model, e.g. Galí (2015, ch. 3), but the closest relative is an NK model that already has sticky wages, e.g. Erceg, Henderson and Levin (2000).
