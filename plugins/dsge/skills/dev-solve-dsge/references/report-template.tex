@@ -1,0 +1,145 @@
+% Human-readable solution report: template for the dev-solve-dsge skill (step 8).
+% Readers are economists. Write in the style of a methods appendix of a paper: complete
+% equations, short explanations, figures that carry the results.
+% Replace every <...> placeholder. Remove a section that does not apply (e.g. the
+% method comparison when only one method was implemented) instead of leaving it empty.
+% Figures come from the codebase's scripts (PDF in figures/); the DAG from
+%   python3 <skill-dir>/scripts/dag.py ../dag/dynamic.json --tikz figures/dag-dynamic.tex
+% Compile in solution/report/:  latexmk -pdf report.tex   (or: tectonic report.tex)
+% If algorithm.sty or algpseudocode.sty is missing: tlmgr install algorithms algorithmicx
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+\title{<Model name>: solution report}
+\author{<Prepared with the dev-solve-dsge skill>}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+<Three to five sentences: what was solved and why this solution concept, the method(s),
+the main accuracy numbers, and how the solution differs from first order.>
+\end{abstract}
+
+\section{Summary}
+\begin{itemize}
+  \item \textbf{Solution concept:} <e.g. global solution, with first-order perturbation
+        as its benchmark>, chosen because <purpose>.
+  \item \textbf{Method:} <e.g. time iteration on a Chebyshev grid>. <User's method, if
+        any, and which one is the default.>
+  \item \textbf{Accuracy:} <e.g. Euler-equation errors of $10^{-5.9}$ (max) and
+        $10^{-7.1}$ (mean) on the ergodic set>.
+  \item \textbf{Difference from first order:} <one sentence>.
+\end{itemize}
+
+\section{The model}
+<A short description; the full specification is in \texttt{model.tex}. Restate the
+equilibrium conditions the solution uses, numbered as in \texttt{model.tex}.>
+\begin{align}
+  <\text{condition}> \label{eq:<label>}
+\end{align}
+
+\begin{table}[ht]
+  \centering
+  \caption{Calibration}
+  \begin{tabular}{llll}
+    \toprule
+    Parameter & Meaning & Value & Source or target \\
+    \midrule
+    <$\beta$> & <discount factor> & <0.99> & <annual real interest rate of 4\%> \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Analytical results}
+\subsection{Steady state}
+<Derivation step by step, ending in closed forms, or in the reduced system and how it is
+solved. Existence and uniqueness.>
+
+\subsection{Calibration}
+<Each internally calibrated parameter as a function of its target.>
+
+\subsection{Dynamics}
+<Linearized system if derived; determinacy conditions (with a figure of the determinacy
+region if computed numerically); special cases with closed-form solutions.>
+
+\section{Computational structure}
+Figure~\ref{fig:dag} shows the computational graph of the model. Given paths of the
+exogenous inputs <...> and guesses of the unknowns <...>, the blocks compute all other
+variables in order; the solution sets the targets <...> to zero.
+\begin{figure}[ht]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/dag-dynamic.tex}}
+  \caption{Computational DAG of the dynamic model. Orange: exogenous inputs; blue:
+    unknowns; grey: blocks, with the equations they evaluate; green: targets, which
+    are zero in equilibrium. Labels on arrows show the variables passed, with time
+    shifts.}
+  \label{fig:dag}
+\end{figure}
+
+\section{Solution method}
+<The idea of the method and why it fits this model.>
+\begin{algorithm}[ht]
+  \caption{<Method name>}
+  \begin{algorithmic}[1]
+    \Require <calibration, grid, tolerance>
+    \State <initialize with the first-order policy functions>
+    \While{<change in the policy function $>$ tolerance>}
+      \State <update step>
+    \EndWhile
+    \State \Return <policy functions>
+  \end{algorithmic}
+\end{algorithm}
+
+\begin{table}[ht]
+  \centering
+  \caption{Numerical settings}
+  \begin{tabular}{lll}
+    \toprule
+    Setting & Value & Reason \\
+    \midrule
+    <Grid for $k$> & <15 Chebyshev nodes on $[0.8\,k^*, 1.2\,k^*]$> & <covers the ergodic set with a margin> \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Results}
+<Steady-state values; impulse responses; moments; policy functions where relevant.>
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{<irf-shock.pdf>}
+  \caption{<Impulse responses to a one-standard-deviation ... shock. Units: ...>}
+  \label{fig:irf}
+\end{figure}
+
+\section{Accuracy}
+<Verification summary (table: check, tolerance, result) and accuracy measures: Euler-
+equation errors over the domain (figure) and on the ergodic set (table), refinement
+study.>
+
+\section{Benchmark against first order}
+<For solutions beyond first order: impulse responses for small and large shocks of both
+signs, policy functions with the ergodic distribution, moments, deterministic vs
+stochastic steady state, Euler-equation errors of both solutions.>
+
+\section{Comparison of methods}
+<If two methods were implemented: setup, accuracy--cost table or figure, robustness,
+and the verdict on the default.>
+
+\section{Limitations}
+<Where the solution is not reliable, and what was not verified.>
+
+\begin{thebibliography}{99}
+  \bibitem{<key>} <Authors (year). Title. Journal, volume, pages.>
+\end{thebibliography}
+
+\end{document}
