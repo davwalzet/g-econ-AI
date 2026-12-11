@@ -1,2 +1,5 @@
-# structural-modelling-agent
-Repo for setting up, solving, studying and estimating structural macroeconomic models with the help of agentic AI. Contains plugins with skills.
+# g-econ-AI
+Repo for doing economics with the help of agentic AI. Contains plugins with skills.
+
+## Plugins
+- **dsge**: setting up, solving, studying and estimating dynamic stochastic general equilibrium (DSGE) models.

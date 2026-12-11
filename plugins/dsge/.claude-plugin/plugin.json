@@ -1,5 +1,5 @@
 {
-  "name": "structural-modelling",
+  "name": "dsge",
   "version": "0.1.0",
-  "description": "Guides you through setting up, solving, studying and estimating structural macroeconomic models"
+  "description": "Guides you through setting up, solving, studying and estimating DSGE models"
 }

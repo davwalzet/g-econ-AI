@@ -1,11 +1,11 @@
 {
-  "name": "structural-modelling-agent",
-  "owner": { "name": "structural-modelling-agent team" },
+  "name": "g-econ-ai",
+  "owner": { "name": "g-econ-ai team" },
   "plugins": [
     {
-      "name": "structural-modelling",
-      "source": "./plugins/structural-modelling",
-      "description": "Guides you through setting up, solving, studying and estimating structural macroeconomic models"
+      "name": "dsge",
+      "source": "./plugins/dsge",
+      "description": "Guides you through setting up, solving, studying and estimating DSGE models"
     }
   ]
 }

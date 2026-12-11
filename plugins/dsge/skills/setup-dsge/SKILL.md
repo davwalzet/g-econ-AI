@@ -1,11 +1,11 @@
 ---
-name: setup-structural
-description: Sets up structural macroeconomic models (e.g. RBC, New Keynesian, OLG, heterogeneous-agent) and writes the specification as a LaTeX document, the first step before a model is solved, studied or estimated. Use when the user asks to specify, write down or formulate a structural macro model, including one taken from a paper or other reference they provide. Also use when a task needs a fully specified model (e.g. before solving, simulating or estimating it) and no specification file for that model exists yet.
+name: setup-dsge
+description: Sets up dynamic stochastic general equilibrium (DSGE) models (e.g. RBC, New Keynesian, medium-scale models such as Smets-Wouters, small open economy, financial frictions) and writes the specification as a LaTeX document, the first step before a model is solved, studied or estimated. Use when the user asks to specify, write down or formulate a DSGE model, including one taken from a paper or other reference they provide. Also use when a task needs a fully specified DSGE model (e.g. before solving, simulating or estimating it) and no specification file for that model exists yet.
 ---
 
-# Setting up structural macro models
+# Setting up DSGE models
 
-This plugin takes a structural macro model through four stages: setting it up, solving it,
+This plugin takes a DSGE model through four stages: setting it up, solving it,
 studying it and estimating it. This skill covers the first stage. Every later stage
 works from the specification it writes, so the specification must state every
 assumption and every piece of notation.
@@ -13,7 +13,7 @@ assumption and every piece of notation.
 Set up a model through an interview with the user. Keep asking until the model's
 ancestry is settled (it may have none) and the precise modifications from its parent
 are settled (or, with no parent, the full setup). Only then write the model down, as a
-LaTeX document at `models/<model-name>/model.tex`. The solve-structural skill takes this
+LaTeX document at `models/<model-name>/model.tex`. The dev-solve-dsge skill takes this
 file as input.
 
 `<model-name>` is short, lowercase and hyphenated, e.g. `rbc-basic` or `nk-three-equation`.
@@ -38,7 +38,7 @@ It can be uploaded or attached, named by a path, link or citation, or added to t
 
 ## Workflow
 
-1. **Check for an existing specification** in `models/<model-name>/model.tex`. If one exists, update it rather than starting over. If not clear, but there is a potential candidate, ask the user whether he has the model `models/<model-name>/model.tex` in mind.
+1. **Check for an existing specification** in `models/<model-name>/model.tex`. If one exists, update it rather than starting over. If not clear, but there is a potential candidate, ask the user whether they have the model `models/<model-name>/model.tex` in mind.
 2. **Capture the idea**: ask what the model is for and its key features, just enough to search the literature for relatives. If the user gave a reference, take these from it and ask only what it does not tell you.
 3. **Propose the ancestry**: find the parent and the closest relative of the model in the literature, from your own knowledge and with a web search where it helps (recent, niche or uncertain cases).
    - The parent is the established model the user's model extends.
