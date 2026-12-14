@@ -15,6 +15,7 @@
 \usetikzlibrary{arrows.meta}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
+\usepackage[section]{placeins}  % floats stay in their section
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
 
@@ -87,9 +88,10 @@ variables in order; the solution sets the targets <...> to zero.
 \end{figure}
 
 \section{Solution method}
-<The idea of the method and why it fits this model.>
+<The idea of the method and why it fits this model, in a paragraph that refers to
+Algorithm~\ref{alg:method}: a section with nothing but a float looks empty.>
 \begin{algorithm}[ht]
-  \caption{<Method name>}
+  \caption{<Method name>}\label{alg:method}
   \begin{algorithmic}[1]
     \Require <calibration, grid, tolerance>
     \State <initialize with the first-order policy functions>

@@ -3,11 +3,11 @@
 > For agents and developers extending the mechanism analysis. Read it fully before
 > changing anything. Model: `models/tank-habits/model.tex` (sha256 `6564c3e7651a`).
 > Solution: `models/tank-habits/solution/` (technical report, handoff; manifest sha256
-> `033c62659407`). Code: `code/` (rerun everything with
+> `85f822eb7d1b`). Code: `code/` (rerun everything with
 > `python models/tank-habits/mechanisms/code/run_all.py` from the project root, in the
 > environment where the solver package `tank_habits` is installed). Human report:
-> `report/report.pdf` (not compiled yet: no TeX installation on the machine of this run;
-> `report/report.tex` is complete). Status: `manifest.json`. Last updated: 2026-12-14.
+> `report/report.pdf` (source `report/report.tex`; compiled with Tectonic 0.17.0).
+> Status: `manifest.json`. Last updated: 2026-12-14.
 
 ## 0. Status at a glance
 
@@ -28,7 +28,6 @@ Known limitations:
 - First order only: no state dependence, and size and sign symmetric.
 - Feedback rounds diverge (strong policy feedback), so decompositions are by origin, not by round.
 - Robustness is one parameter at a time, plus a joint λ × h grid (solver only).
-- The PDF is not compiled yet.
 
 ## 1. Scope
 
@@ -449,7 +448,7 @@ Not applicable: first-order analysis only. The questions are about the transmiss
 | `code/analyses/ladder.py` | Variants, calibration policies, sequential ladder, Shapley → `results/ladder.json` |
 | `code/analyses/robustness.py` | `point`, `FINDINGS` (statement, applies, test), joint grid, closed-form checks → `results/robustness.json` |
 | `code/make_figures.py` | All figures (Okabe–Ito colors) → `report/figures/*.{pdf,png}` |
-| `code/make_tables.py` | `report/numbers.tex` (`\setval{key}{value}`, read with `\val{key}`) and `report/tables/*.tex` |
+| `code/make_tables.py` | `report/numbers.tex` (`\setval{key}{\ensuremath{value}}`, read with `\val{key}`; each table's note as the key `note.<table>`) and `report/tables/*.tex` (the tabular only) |
 | `code/run_all.py` | Runs the analyses in order, then figures and tables; `--skip-robustness` keeps the last robustness results; exits non-zero if a check fails |
 | `code/tests/test_mechanisms.py` | Toolkit self-test, consistency (2), steady state, add-up (2), horizon check, Galí parent, calibration policy |
 
@@ -481,7 +480,6 @@ How to extend:
 
 ## 13. Open issues and caveats
 
-- **`report/report.pdf` is not compiled.** There is no TeX installation on this machine. `report/report.tex` is complete, and its braces and environments balance. Compile it with `latexmk -pdf report.tex` in `report/`.
 - **Feedback rounds diverge** (contraction 1.07 and 1.74). Do not report a round-by-round decomposition.
 - **The joint λ × h grid uses the solver only.** Findings F1–F6 were tested one parameter at a time; their joint behavior near the determinacy frontier is untested.
 - **The robustness design is one-at-a-time,** not Sobol. Interactions between, for example, φ and λ are covered only through s_H χ0 in the closed forms.
@@ -506,6 +504,7 @@ How to extend:
 | Date | Change |
 |---|---|
 | 2026-12-14 | First complete analysis: Q1–Q3, counterfactuals, ladder, propagation, robustness, both reports. The vendored toolkit was updated during the run in three ways: `horizon_check` reports a singular H_U as ill-posed instead of raising; a declared input without effect has a zero Jacobian instead of a missing one; and the self-test's decision-rule example closes the budget with the steady state beyond T. The vendored `dag.py` escapes all TeX specials, and a failed `--plot` no longer stops the other outputs. |
+| 2026-12-14 | Report compiled (Tectonic 0.17.0), with fixes where compiling showed problems. Values in `numbers.tex` are set in `\ensuremath{...}` instead of `$...$`: a value cited inside an equation had ended math mode and stopped the compile (the skill's `mechanisms_status.py` now flags `$...$`). Numbers in tables print true minus signs; numerical noise prints as 0.000. Table notes moved into the captions as `note.<table>` keys. No table exceeds the margins: shorter row labels in the decompositions, the channel and validation tables in `\small`, ragged-right text columns. Floats stay in their section (`placeins`). `code/dag.py` re-vendored from the skill: it routes edges around the nodes, and the DAG figure is redrawn. No result changed. The solution manifest's hash is re-recorded: that manifest changed only where it recorded the missing PDF. |
 
 ## 16. References
 

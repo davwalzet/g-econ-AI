@@ -13,11 +13,13 @@ recorded (model_tex_sha256, solution_manifest_sha256).
 
 When mechanisms/report/report.tex exists it also checks the report's LaTeX without
 compiling it, which is the only check when no TeX installation is available: braces and
-environments balance; every \\val{key} is defined in numbers.tex; every \\input and
-\\includegraphics file exists; no table row has more cells than its tabular has columns;
-no generated file (numbers.tex, tables/, figures/*.tex) has _ ^ # in text mode, or & in a
-number; no \\resizebox wraps a table file that contains \\par. Problems are errors; text
-mode < > | (wrong glyphs without T1 fonts) are warnings.
+environments balance; every \\val{key} is defined in numbers.tex; no value in
+numbers.tex sets math with $...$ (\\val must work inside math too, so values use
+\\ensuremath); every \\input and \\includegraphics file exists; no table row has more
+cells than its tabular has columns; no generated file (numbers.tex, tables/,
+figures/*.tex) has _ ^ # in text mode, or & in a number; no \\resizebox wraps a table
+file that contains \\par. Problems are errors; text mode < > | (wrong glyphs without T1
+fonts) are warnings.
 
   --hash   print the two hashes to record in mechanisms/manifest.json
   --json   machine-readable output
@@ -67,6 +69,20 @@ def _strip_comments(text: str) -> str:
     return re.sub(r"(?<!\\)%.*", "", text)
 
 
+def _drop_ensuremath(text: str) -> str:
+    """text without its \\ensuremath{...} groups, nested braces included."""
+    out, i, key = [], 0, "\\ensuremath{"
+    while (j := text.find(key, i)) >= 0:
+        out.append(text[i:j] + " ")
+        k, depth = j + len(key), 1
+        while k < len(text) and depth:
+            if text[k] in "{}" and text[k - 1] != "\\":
+                depth += 1 if text[k] == "{" else -1
+            k += 1
+        i = k
+    return "".join(out) + text[i:]
+
+
 def _text_mode(text: str) -> str:
     """text with math, command arguments that are names (labels, files, keys) and
     escaped characters removed: what is left is typeset in text mode."""
@@ -74,6 +90,11 @@ def _text_mode(text: str) -> str:
         .replace(r"\#", "").replace(r"\%", "").replace(r"\^", "")
     t = re.sub(r"\\begin\{" + _MATH_ENVS + r"\}.*?\\end\{\1\*?\}", " ", t, flags=re.S)
     t = re.sub(r"\$\$.*?\$\$|\$.*?\$|\\\(.*?\\\)|\\\[.*?\\\]", " ", t, flags=re.S)
+    t = _drop_ensuremath(t)
+    # column specifications, such as >{\raggedright\arraybackslash}p{3cm}, are not text
+    spec = r"\{(?:[^{}]|\{[^{}]*\})*\}"
+    t = re.sub(r"\\begin\{(?:tabular\*|tabularx)\}\{[^{}]*\}" + spec, " ", t)
+    t = re.sub(r"\\begin\{(?:tabular|array)\}(?:\[[^\]]*\])?" + spec, " ", t)
     t = re.sub(r"\\(" + _ARG_CMDS + r")\*?(\[[^\]]*\])?\{[^{}]*\}", " ", t)
     return t
 
@@ -152,7 +173,14 @@ def check_report(mech: Path) -> dict:
         _balance(t, name, errors)
         tm = _text_mode(_strip_comments(t))
         if name == "numbers.tex":
-            for key, val in re.findall(r"\\setval\{([^{}]*)\}\{(.*)\}\s*$", t, flags=re.M):
+            pairs = re.findall(r"\\setval\{([^{}]*)\}\{(.*)\}\s*$", t, flags=re.M)
+            dollar = [key for key, val in pairs if re.search(r"(?<!\\)\$", val)]
+            if dollar:
+                errors.append(f"numbers.tex: {len(dollar)} value(s) set math with $...$ ("
+                              + ", ".join(dollar[:4]) + (", ..." if len(dollar) > 4 else "")
+                              + "); \\val inside math would end math mode there, an error in "
+                              "an equation: write \\ensuremath{...} instead")
+            for key, val in pairs:
                 vt = _text_mode(val)
                 if re.search(r"[_^#&]", vt):
                     errors.append(f"numbers.tex: {key} has _ ^ # or & outside math: {val[:60]}")

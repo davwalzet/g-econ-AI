@@ -11,16 +11,19 @@
 % Compile in mechanisms/report/:  latexmk -pdf report.tex   (or: tectonic report.tex)
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,booktabs}
+\usepackage{amsmath,amssymb,booktabs,array}
 \usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
+\usepackage[section]{placeins}  % floats stay in their section
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
 
-% Generated numbers: numbers.tex holds lines such as \setval{q1.C.impact.total}{$-0.31$}.
-% A key missing from it prints ?? and a warning, like an undefined reference. \val is
-% robust, so it also works in captions.
+% Generated numbers: numbers.tex holds lines such as
+% \setval{q1.C.impact.total}{\ensuremath{-0.31}}: \ensuremath, not $...$, so that \val
+% also works inside an equation. A key missing from it prints ?? and a warning, like an
+% undefined reference. \val is robust, so it also works in captions. A generated table's
+% note is the key note.<table name>, cited in that table's caption.
 \newcommand{\setval}[2]{\expandafter\def\csname val@#1\endcsname{#2}}
 \DeclareRobustCommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname
   \else\textbf{??}\PackageWarning{report}{No value for #1 in numbers.tex}\fi}
@@ -147,7 +150,8 @@ levels next to any share, and say so where components offset.>
 \begin{table}[ht]
   \centering
   \caption{<Decomposition of the responses to a monetary policy shock: impact, peak and
-    20-quarter cumulative response, percent deviation from steady state.>}
+    20-quarter cumulative response, percent deviation from steady state.>
+    \val{note.q1-decomposition}}
   \input{tables/q1-decomposition.tex}
   \label{tab:q1}
 \end{table}

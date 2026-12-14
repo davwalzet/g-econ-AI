@@ -118,16 +118,24 @@ nothing else:
 
 **Numbers and tables** for the LaTeX report (`make_tables.py`):
 - `report/numbers.tex` has one line per number the text cites, such as
-  `\setval{q1.C.impact.total}{$-0.31$}`. The report cites it as `\val{q1.C.impact.total}`;
-  a key that is missing prints ?? and a warning when compiling. Keys are
-  `<question>.<variable>.<summary>.<component>`, plus `param.<name>` and `check.<name>`.
-  Format each value as the sentence uses it: rounded, with its sign in math mode. Add
+  `\setval{q1.C.impact.total}{\ensuremath{-0.31}}`. The report cites it as
+  `\val{q1.C.impact.total}`; a key that is missing prints ?? and a warning when
+  compiling. Keys are `<question>.<variable>.<summary>.<component>`, plus `param.<name>`
+  and `check.<name>`. Format each value as the sentence uses it: rounded, with its sign
+  in math mode. Write the math mode as `\ensuremath{...}`, never `$...$`: the report also
+  cites values inside equations, where a `$` ends math mode and stops the compile. Add
   a key with the suffix `.abs` or `.share` for an absolute value or a share of the total
   when the sentence needs one (`q1.C.impact.total.abs`, `q1.C.impact.direct.share`).
 - `report/tables/<name>.tex` holds a complete `tabular` with booktabs rules, and nothing
   after it. The report wraps it in a `table` with its own caption, and may scale a wide
   one with `\resizebox`, which fails on anything after the tabular such as `\par`. Put a
   table's note in its caption (from a `note.<name>` key when it is generated).
+  - Set every number in a cell in math mode (`\ensuremath{-0.31}`): outside it, the
+    minus sign prints as a hyphen.
+  - Give a column of text `>{\raggedright\arraybackslash}p{<width>}` (package `array`).
+    Justified text in a narrow column leaves wide gaps between words.
+  - Before scaling a table that is too wide, shorten its row labels or set it in
+    `\small`; scaling also shrinks the text.
 - Text that comes from results/ (labels, finding statements) is plain text: escape
   `\ & % # _ ^ ~ $` before writing it into numbers.tex or a table, and set symbols in
   math mode after escaping, not before. Better, keep a LaTeX version of each statement
@@ -135,7 +143,9 @@ nothing else:
   statically (SKILL.md, step 9).
 - Round consistently: two or three significant digits in the text, more in the tables.
   Format by significant digits, not fixed decimals, so that a small nonzero component
-  (−0.0042) never prints as 0.00.
+  (−0.0042) never prints as 0.00. Numerical noise is the exception: a component that is
+  zero in theory and below the solver's accuracy prints as a plain zero at the usual
+  precision (0.000), not as 0.000000 or −0.000.
   Rounded components need not add up to the rounded total; never adjust one to force
   it, and say in the table's note that components are rounded.
 

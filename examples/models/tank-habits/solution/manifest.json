@@ -20,9 +20,9 @@
                   "jacobian_analytical_vs_fd": 1.4e-10}}
   ],
   "comparison": "not applicable: one method",
-  "documents": {"technical_report": "technical-report.md", "report": "report/report.tex",
+  "documents": {"technical_report": "technical-report.md", "report": "report/report.pdf",
                 "handoff": "handoff.md", "dag": ["dag/dynamic.json"]},
   "steps_done": ["read", "status", "brief", "analytics", "dag", "methods", "code",
                  "verification", "reports"],
-  "open_issues": ["report.pdf not compiled: no TeX distribution installed"]
+  "open_issues": []
 }

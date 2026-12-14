@@ -5,15 +5,18 @@
 % Compile in mechanisms/report/:  latexmk -pdf report.tex   (or: tectonic report.tex)
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,booktabs}
+\usepackage{amsmath,amssymb,booktabs,array}
 \usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
+\usepackage[section]{placeins}  % floats stay in their section
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
 \numberwithin{equation}{section}
 
-% Generated numbers: numbers.tex holds lines such as \setval{q1.Y.impact.total}{$-0.198$}.
+% Generated numbers: numbers.tex holds lines such as
+% \setval{q1.Y.impact.total}{\ensuremath{-0.198}}: math in \ensuremath, so that \val works in
+% text and in math alike. Table notes are keys too (note.<table>), cited in the captions.
 % A key missing from it prints ?? and a warning, like an undefined reference.
 \newcommand{\setval}[2]{\expandafter\def\csname val@#1\endcsname{#2}}
 \DeclareRobustCommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname
@@ -256,7 +259,8 @@ with output by $\varphi + 1/(1-h) = \val{bb.mc_elasticity_to_output_impact}$ on 
 
 \begin{table}[ht]
   \centering
-  \caption{Sufficient statistics of the building blocks, at the baseline calibration}
+  \caption{Sufficient statistics of the building blocks, at the baseline calibration.
+    \val{note.building-blocks}}
   \input{tables/building-blocks.tex}
   \label{tab:blocks}
 \end{table}
@@ -292,17 +296,16 @@ two ways:
 \begin{table}[ht]
   \centering
   \caption{Responses to a monetary policy shock, split by origin: direct effect, via
-    output and via inflation. Percent deviation from steady state; inflation and the real
-    rate in annualized percentage points.}
+    output and via inflation. \val{note.q1-decomposition}}
   {\footnotesize\setlength{\tabcolsep}{3.5pt}\input{tables/q1-decomposition.tex}}
   \label{tab:q1}
 \end{table}
 
 \begin{table}[ht]
   \centering
-  \caption{Channels of output (equal to consumption), impact and twenty-quarter
-    cumulative response, for both shocks.}
-  \input{tables/channels.tex}
+  \caption{Channels of output (equal to consumption), for both shocks.
+    \val{note.channels}}
+  {\small\input{tables/channels.tex}}
   \label{tab:channels}
 \end{table}
 
@@ -335,8 +338,7 @@ comes from expected future marginal costs rather than today's.
 
 \begin{table}[ht]
   \centering
-  \caption{Ricardian consumption by input of the decision rule. Percent deviation from
-    steady state; cumulative over twenty quarters.}
+  \caption{Ricardian consumption by input of the decision rule. \val{note.ricardian}}
   \input{tables/ricardian.tex}
   \label{tab:ricardian}
 \end{table}
@@ -375,8 +377,7 @@ habit stock adjusts.
 
 \begin{table}[ht]
   \centering
-  \caption{Responses to a technology shock, split by origin. Percent deviation from steady
-    state; inflation in annualized percentage points.}
+  \caption{Responses to a technology shock, split by origin. \val{note.q2-decomposition}}
   {\footnotesize\setlength{\tabcolsep}{3.5pt}\input{tables/q2-decomposition.tex}}
   \label{tab:q2}
 \end{table}
@@ -420,9 +421,7 @@ still determine output and inflation.
 
 \begin{table}[ht]
   \centering
-  \caption{Counterfactuals: output, percent deviation from steady state. The last column
-    is the well-posedness check (ratio of the smallest singular value of the equilibrium
-    Jacobian at two horizons; values near one are well posed).}
+  \caption{Counterfactuals. \val{note.counterfactuals}}
   {\footnotesize\setlength{\tabcolsep}{3.5pt}\input{tables/counterfactuals.tex}}
   \label{tab:cf}
 \end{table}
@@ -430,7 +429,8 @@ still determine output and inflation.
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\textwidth]{counterfactuals.pdf}
-  \caption{Output under the counterfactuals. Percent deviation from steady state.}
+  \caption{Output under four of the counterfactuals in Table~\ref{tab:cf}. Percent
+    deviation from steady state.}
   \label{fig:cf}
 \end{figure}
 
@@ -466,8 +466,7 @@ on the order and add up to the difference between the full model and the parent.
 
 \begin{table}[ht]
   \centering
-  \caption{From the parent to the full model: output, percent deviation from steady
-    state.}
+  \caption{From the parent to the full model. \val{note.ladder}}
   \input{tables/ladder.tex}
   \label{tab:ladder}
 \end{table}
@@ -543,7 +542,7 @@ impact, as~\eqref{eq:cross} requires.
 
 \begin{table}[ht]
   \centering
-  \caption{Robustness of the findings}
+  \caption{Robustness of the findings. \val{note.robustness}}
   \input{tables/robustness.tex}
   \label{tab:robustness}
 \end{table}
@@ -588,8 +587,8 @@ Everything is reproduced by
 \texttt{python models/tank-habits/mechanisms/code/run\_all.py}.
 \begin{table}[ht]
   \centering
-  \caption{Validation checks}
-  \input{tables/validation.tex}
+  \caption{Validation checks. \val{note.validation}}
+  {\small\input{tables/validation.tex}}
   \label{tab:validation}
 \end{table}
 

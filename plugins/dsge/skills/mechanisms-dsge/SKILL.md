@@ -281,6 +281,8 @@ the reports and to the user. Never loosen a test to make it pass.
   so write the prose around them. Run `mechanisms_status.py` first. Its static check
   catches what generated LaTeX gets wrong most often:
   - a `\val` key missing from numbers.tex;
+  - a value in numbers.tex set in `$...$`, which stops the compile where `\val` is cited
+    in an equation (write `\ensuremath{...}`);
   - an unescaped `_` or `^` from a label in results/;
   - a table row with too many cells;
   - a `\resizebox` around a table that contains a paragraph.

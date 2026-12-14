@@ -1,7 +1,7 @@
 {
   "model": "tank-habits",
   "model_tex_sha256": "6564c3e7651a5ec82fc677756d5b2a58299eff228c887245804cc3b6eb0e3ee6",
-  "solution_manifest_sha256": "033c626594073ff6e28965a2bb672f5597ca97e8a94a68dc7074d27cd5474da8",
+  "solution_manifest_sha256": "85f822eb7d1b6432fd6a4d87a5b56e471696446e8872eae93e047f53073cd299",
   "status": "complete",
   "updated": "2026-12-14",
   "order": "first",
@@ -102,7 +102,6 @@
     "reports"
   ],
   "open_issues": [
-    "report/report.pdf not compiled: no TeX installation on the machine of this run. report.tex passes mechanisms_status.py's static check; compile with latexmk -pdf report.tex in report/",
     "feedback rounds diverge (contraction 1.07 and 1.74): decompositions are by origin",
     "robustness is one parameter at a time plus a solver-only lambda x h grid; no Sobol analysis",
     "produced in an end-to-end test run by the agent that wrote the skill, not by an agent with a fresh context"

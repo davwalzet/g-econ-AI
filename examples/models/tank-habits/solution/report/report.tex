@@ -6,6 +6,7 @@
 \usetikzlibrary{arrows.meta}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
+\usepackage[section]{placeins}  % floats stay in their section
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
 
@@ -89,8 +90,15 @@ residuals to zero.
 \end{figure}
 
 \section{Solution method}
+Linearizing the equilibrium conditions at the steady state gives
+$A x_{t-1} + B x_t + C\,E_t x_{t+1} + D \varepsilon_t = 0$ in the deviations $x_t$, and
+the solution is the policy function $x_t = P x_{t-1} + Q \varepsilon_t$. The QZ
+(generalized Schur) decomposition of the companion pencil delivers it and counts the
+stable roots (Klein 2000), so an indeterminate or explosive calibration is reported
+rather than solved. First order fits the questions, which concern the transmission of
+small shocks. Algorithm~\ref{alg:first-order} lists the steps; a solve takes about 5~ms.
 \begin{algorithm}[ht]
-  \caption{First-order solution}
+  \caption{First-order solution}\label{alg:first-order}
   \begin{algorithmic}[1]
     \Require parameters (with $\chi$ calibrated unless given)
     \State compute the closed-form steady state

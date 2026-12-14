@@ -3,8 +3,8 @@
 > For agents and developers working on the solver. Read it fully before changing code.
 > Specification: `models/tank-habits/model.tex` (sha256 `6564c3e7651a`; the copy this
 > solution was built from is `model-snapshot.tex`). Code: `code/`. Human report:
-> `report/report.tex` (PDF not compiled: no TeX distribution installed). Usage guide for
-> solve-dsge: `handoff.md`. Status: `manifest.json`. Last updated: 2026-12-14.
+> `report/report.pdf` (source `report/report.tex`; compiled with Tectonic 0.17.0). Usage
+> guide for solve-dsge: `handoff.md`. Status: `manifest.json`. Last updated: 2026-12-14.
 
 ## 0. Status at a glance
 
@@ -263,7 +263,7 @@ python models/tank-habits/solution/code/scripts/make_figures.py
 Each takes a few seconds.
 
 ## 12. Open issues and next steps
-The PDF report is not compiled (no TeX distribution).
+None open.
 
 ## 13. Decision log
 
@@ -278,6 +278,7 @@ The PDF report is not compiled (no TeX distribution).
 | Date | Change | Sections affected |
 |---|---|---|
 | 2026-12-14 | first version | all |
+| 2026-12-14 | Report compiled (Tectonic 0.17.0). In the report: section 5 explains the method before the algorithm; floats stay in their section; the DAG figure is redrawn by the updated `dag.py`, which routes edges around the nodes. No result changed. | header, 12 |
 
 ## 15. References
 Bilbiie, F. O. (2008), JET 140(1), 162–196. Galí, J. (2015), Monetary Policy, Inflation,

@@ -752,7 +752,28 @@ def _tex_escape(s: str) -> str:
     return "".join(_TEX_SPECIAL.get(c, c) for c in s)
 
 
-def tikz(spec, nodes, edges, coords, chains, xsep=3.4, ysep=1.2) -> str:
+_EM_SMALL, _EM_SCRIPT = 0.35, 0.28          # cm per em of \small and \scriptsize at 11pt
+_NARROW = set(" .,:;()[]|'!-1ijl")
+
+
+def _width_cm(tex: str, em: float) -> float:
+    """Generous estimate of the printed width (cm) of one line of LaTeX in a font whose em
+    is em cm: a command or an escaped character counts one em, and so does = (math adds
+    space around it); braces, ^, _ and $ count nothing. It only spaces the columns, so
+    it errs wide: that costs a little room, never an edge drawn inside a node."""
+    s = re.sub(r"\\[A-Za-z]+\s*(\{\})?|\\.", "\0", tex)
+    s = re.sub(r"[{}$^_]", "", s)
+    return em * sum(0.9 if c in "\0=" else 0.34 if c in _NARROW else 0.56 for c in s)
+
+
+def tikz(spec, nodes, edges, coords, chains, gap_min=1.2, gap_max=2.2, ysep=1.35,
+         pad=0.25) -> str:
+    """Each layer is a column as wide as its widest node. An edge leaves its source on
+    the east side and enters its target on the west side along short horizontal stubs,
+    and crosses each layer it skips horizontally at its own waypoint, so slanted
+    segments run only in the gaps between columns: an edge never cuts through a node,
+    however wide the nodes or steep the edge. Each gap is as wide as its steepest
+    segment and widest label need, between gap_min and gap_max (cm)."""
     labels = spec.get("labels", {})
 
     def lab(v: str) -> str:
@@ -780,31 +801,97 @@ def tikz(spec, nodes, edges, coords, chains, xsep=3.4, ysep=1.2) -> str:
            "  blk/.style={draw, thick, fill=black!5, minimum height=8mm, align=center, font=\\small},",
            "  tgt/.style={draw, double, fill=green!12, minimum height=6mm, font=\\small},",
            "  lab/.style={font=\\scriptsize, fill=white, inner sep=1pt},",
-           "  arr/.style={-{Latex[length=2mm]}, semithick}]"]
+           "  arr/.style={-{Latex[length=2mm]}, semithick, rounded corners=3pt}]"]
+    text, width = {}, {}
     for n in nodes:
-        x, y = coords[n["id"]]
         if n["kind"] == "blk":
-            text = _tex_escape(n["key"])
+            name = _tex_escape(n["key"])
             note = by_name[n["key"]].get("note")
-            if note:
-                text += "\\\\{\\scriptsize " + _tex_escape(note) + "}"
+            text[n["id"]] = name + ("\\\\{\\scriptsize " + _tex_escape(note) + "}" if note else "")
+            w = max(_width_cm(name, _EM_SMALL),
+                    _width_cm(_tex_escape(note), _EM_SCRIPT) if note else 0.0)
         elif n["kind"] == "tgt":
             u = (spec.get("equilibrium") or {}).get(n["key"])
-            text = lab(n["key"]) + (" $=0\\Rightarrow$ " + lab(u) if u else " $=0$")
+            text[n["id"]] = lab(n["key"]) + (" $=0\\Rightarrow$ " + lab(u) if u else " $=0$")
+            w = _width_cm(text[n["id"]], _EM_SMALL) + 0.1             # double border
         else:
-            text = lab(n["key"])
-        out.append(f"  \\node[{n['kind']}] ({n['id']}) at ({x * xsep:.2f},{y * ysep:.2f}) {{{text}}};")
-    real = {n["id"] for n in nodes}
-    for c, (x, y) in coords.items():
-        if c not in real:
-            out.append(f"  \\coordinate ({c}) at ({x * xsep:.2f},{y * ysep:.2f});")
+            text[n["id"]] = lab(n["key"])
+            w = _width_cm(text[n["id"]], _EM_SMALL)
+        width[n["id"]] = w + 0.3                                         # inner sep, border
+    layer = {c: int(x) for c, (x, _) in coords.items()}
+    n_layers = max(layer.values()) + 1
+    colw = [max([w for i, w in width.items() if layer[i] == L], default=0.0)
+            for L in range(n_layers)]
+
+    def y(c):
+        return coords[c][1] * ysep
+
+    def edge_label(label):
+        return ", ".join(lab(p) for p in label.split(", "))
+
+    gap = [gap_min] * (n_layers - 1)             # gap L lies between layers L and L + 1
     for (s, d, label), chain in zip(edges, chains):
-        path = " -- ".join(f"({c})" for c in chain[:-1])
-        node = ""
+        for a, b in zip(chain, chain[1:]):       # consecutive layers: one slanted segment
+            gap[layer[a]] = max(gap[layer[a]], min(gap_max, 0.35 * abs(y(a) - y(b))))
+        if label:                                # it sits in the gap before the target
+            gap[layer[d] - 1] = max(gap[layer[d] - 1],
+                                    _width_cm(edge_label(label), _EM_SCRIPT) + 0.3)
+    xc = [colw[0] / 2]
+    for L in range(1, n_layers):
+        xc.append(xc[-1] + colw[L - 1] / 2 + gap[L - 1] + colw[L] / 2)
+
+    def xl(c):
+        return xc[layer[c]] - colw[layer[c]] / 2 - pad
+
+    def xr(c):
+        return xc[layer[c]] + colw[layer[c]] / 2 + pad
+
+    def left(c):
+        return f"({xl(c):.2f},{y(c):.2f})"
+
+    def right(c):
+        return f"({xr(c):.2f},{y(c):.2f})"
+
+    for n in nodes:
+        out.append(f"  \\node[{n['kind']}] ({n['id']}) at ({xc[layer[n['id']]]:.2f},"
+                   f"{y(n['id']):.2f}) {{{text[n['id']]}}};")
+    # A label sits on the last slanted segment, in the gap before the target. Segments
+    # that fan out from one point separate toward their ends, and segments that fan in
+    # separate toward their starts, so a label prefers the end away from the point where
+    # labeled segments meet (the middle when they meet at both ends or at neither), then
+    # takes the nearest position whose box clears the labels already placed.
+    fan_in, fan_out = {}, {}
+    for (s, d, label), chain in zip(edges, chains):
         if label:
-            node = "node[lab] {" + ", ".join(lab(p) for p in label.split(", ")) + "} "
-        style = "arr, rounded corners=6pt" if len(chain) > 2 else "arr"
-        out.append(f"  \\draw[{style}] {path} -- {node}({chain[-1]});")
+            fan_in[d] = fan_in.get(d, 0) + 1
+            fan_out[chain[-2]] = fan_out.get(chain[-2], 0) + 1
+    placed, label_pos = [], {}
+    for i, ((s, d, label), chain) in enumerate(zip(edges, chains)):
+        if not label:
+            continue
+        a = chain[-2]
+        fans_in, fans_out = fan_in[d] > 1, fan_out[a] > 1
+        first = 0.3 if fans_in and not fans_out else 0.7 if fans_out and not fans_in else 0.5
+        w, h = _width_cm(edge_label(label), _EM_SCRIPT) + 0.15, 0.4
+
+        def box(t):
+            cx, cy = xr(a) + t * (xl(d) - xr(a)), y(a) + t * (y(d) - y(a))
+            return cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2
+
+        def overlap(b):
+            return sum(max(0.0, min(b[2], p[2]) - max(b[0], p[0]))
+                       * max(0.0, min(b[3], p[3]) - max(b[1], p[1])) for p in placed)
+
+        cands = [first] + [t for t in (0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8) if t != first]
+        label_pos[i] = min(cands, key=lambda t: (overlap(box(t)) > 0, overlap(box(t)),
+                                                 abs(t - first)))
+        placed.append(box(label_pos[i]))
+    for i, ((s, d, label), chain) in enumerate(zip(edges, chains)):
+        pts = [f"({s}.east)", right(s)]
+        for c in chain[1:-1]:                     # a layer the edge skips: cross it level
+            pts += [left(c), right(c)]
+        node = f"node[lab, pos={label_pos[i]}] {{{edge_label(label)}}} " if label else ""
+        out.append(f"  \\draw[arr] {' -- '.join(pts)} -- {node}{left(d)} -- ({d}.west);")
     out.append("\\end{tikzpicture}")
     return "\n".join(out) + "\n"
 
