@@ -1,0 +1,16 @@
+# What rerunning the examples leaves behind
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+# LaTeX auxiliary files (keep the PDFs)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg

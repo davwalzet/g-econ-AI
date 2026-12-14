@@ -1,0 +1,171 @@
+{
+  "T": 300,
+  "tolerance": 1e-06,
+  "steady_state": {
+    "targets": {
+      "goods": 0.0,
+      "nkpc": 0.0
+    },
+    "shared_max_abs_diff": 0.0
+  },
+  "shocks": {
+    "eps_a": {
+      "max_rel_diff": 6.561241084547306e-10,
+      "condition_number_H_U": 128.61002568221033,
+      "variables": {
+        "Y": {
+          "rel_diff": 1.0825406885278809e-10,
+          "impact_dag": 0.29743355452741516,
+          "impact_solver": 0.2974335545505233
+        },
+        "Pi": {
+          "rel_diff": 6.126969062165725e-10,
+          "impact_dag": -1.0484160575506143,
+          "impact_solver": -1.0484160581929756
+        },
+        "A": {
+          "rel_diff": 1.586032892321652e-16,
+          "impact_dag": 0.7000000000000001,
+          "impact_solver": 0.7000000000000001
+        },
+        "m": {
+          "rel_diff": 1.9909858741222772e-16,
+          "impact_dag": 0.0,
+          "impact_solver": 0.0
+        },
+        "N": {
+          "rel_diff": 1.1730272951575661e-10,
+          "impact_dag": -0.40256644546181397,
+          "impact_solver": -0.40256644544947673
+        },
+        "W": {
+          "rel_diff": 2.738263159472247e-10,
+          "impact_dag": 0.19230066360127943,
+          "impact_solver": 0.19230066365156967
+        },
+        "MC": {
+          "rel_diff": 2.2481958165669152e-10,
+          "impact_dag": -0.5076993363511473,
+          "impact_solver": -0.5076993363484303
+        },
+        "R": {
+          "rel_diff": 5.682034415450683e-10,
+          "impact_dag": -1.4239073092051326,
+          "impact_solver": -1.4239073100142017
+        },
+        "CR": {
+          "rel_diff": 5.029544131410604e-11,
+          "impact_dag": 0.3989734217976586,
+          "impact_solver": 0.3989734218202093
+        },
+        "CH": {
+          "rel_diff": 6.561241084547306e-10,
+          "impact_dag": -0.21026578183082587,
+          "impact_solver": -0.21026578179790706
+        },
+        "C": {
+          "rel_diff": 1.0825194672591172e-10,
+          "impact_dag": 0.2974335545274149,
+          "impact_solver": 0.29743355455052317
+        },
+        "rr": {
+          "rel_diff": 1.533475616161944e-10,
+          "impact_dag": -0.5409793407497769,
+          "impact_solver": -0.5409793408327348
+        }
+      }
+    },
+    "eps_m": {
+      "max_rel_diff": 4.520301917008534e-10,
+      "condition_number_H_U": 128.61002568221033,
+      "variables": {
+        "Y": {
+          "rel_diff": 3.7920631493041405e-10,
+          "impact_dag": -0.19759086281706897,
+          "impact_solver": -0.19759086275975826
+        },
+        "Pi": {
+          "rel_diff": 6.320873449906943e-11,
+          "impact_dag": -0.4820055728989675,
+          "impact_solver": -0.48200557292943447
+        },
+        "A": {
+          "rel_diff": 2.1607933270815368e-17,
+          "impact_dag": 0.0,
+          "impact_solver": 0.0
+        },
+        "m": {
+          "rel_diff": 2.220446049250313e-16,
+          "impact_dag": 1.0,
+          "impact_solver": 1.0
+        },
+        "N": {
+          "rel_diff": 3.5394307809041446e-10,
+          "impact_dag": -0.19759086281178231,
+          "impact_solver": -0.19759086275975826
+        },
+        "W": {
+          "rel_diff": 2.4327107735617477e-10,
+          "impact_dag": -0.5927725884234792,
+          "impact_solver": -0.5927725882792748
+        },
+        "MC": {
+          "rel_diff": 2.720265840693905e-10,
+          "impact_dag": -0.5927725884405247,
+          "impact_solver": -0.5927725882792748
+        },
+        "R": {
+          "rel_diff": 4.520301917008534e-10,
+          "impact_dag": 0.17819620930651922,
+          "impact_solver": 0.17819620922596915
+        },
+        "CR": {
+          "rel_diff": 3.88757278384008e-10,
+          "impact_dag": -0.07903634512733147,
+          "impact_solver": -0.07903634510390331
+        },
+        "CH": {
+          "rel_diff": 2.646123467923015e-10,
+          "impact_dag": -0.7903634512404394,
+          "impact_solver": -0.790363451039033
+        },
+        "C": {
+          "rel_diff": 3.7920701728008817e-10,
+          "impact_dag": -0.1975908628170689,
+          "impact_solver": -0.1975908627597583
+        },
+        "rr": {
+          "rel_diff": 1.9524613064306169e-10,
+          "impact_dag": 0.4594876274897676,
+          "impact_solver": 0.45948762740005444
+        }
+      }
+    }
+  },
+  "measure": "max over t of |DAG - solver| relative to max over t of |solver|, per variable, in the solver's output units; a variable that does not respond to a shock (max |solver| < 1e-12) is compared in absolute terms",
+  "horizon_check": {
+    "eps_m": {
+      "ok": true,
+      "response_change": 9.218339471122809e-16,
+      "smin": [
+        0.335027887781291,
+        0.3350015724538902
+      ],
+      "smin_ratio": 1.0000785528474032,
+      "smin_ratio_limit": 2.25,
+      "message": "well posed: the responses and the smallest singular value of H_U settle"
+    },
+    "eps_a": {
+      "ok": true,
+      "response_change": 8.772744436172275e-15,
+      "smin": [
+        0.335027887781291,
+        0.3350015724538902
+      ],
+      "smin_ratio": 1.0000785528474032,
+      "smin_ratio_limit": 2.25,
+      "message": "well posed: the responses and the smallest singular value of H_U settle"
+    }
+  },
+  "max_rel_diff": 6.561241084547306e-10
+}

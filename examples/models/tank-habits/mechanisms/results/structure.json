@@ -1,0 +1,149 @@
+{
+  "causal_blocks": [
+    {
+      "id": "C1",
+      "simultaneous": true,
+      "variables": [
+        "Y",
+        "Pi",
+        "N",
+        "R",
+        "W",
+        "rr",
+        "MC",
+        "CH",
+        "CR",
+        "Pi_f",
+        "C"
+      ]
+    },
+    {
+      "id": "C2",
+      "simultaneous": false,
+      "variables": [
+        "IR"
+      ]
+    }
+  ],
+  "causal_blocks_parent": [
+    {
+      "id": "C1",
+      "simultaneous": true,
+      "variables": [
+        "Y",
+        "Pi",
+        "N",
+        "R",
+        "W",
+        "rr",
+        "MC",
+        "C",
+        "Pi_f"
+      ]
+    }
+  ],
+  "n_loops": 11,
+  "n_loops_parent": 7,
+  "loops": [
+    {
+      "loop": "Y --> ricardian -[CR]-> aggregation -[C]-> goods_market =[goods = 0]=> Y",
+      "conditions": [
+        "goods"
+      ],
+      "name": "habit: output (aggregate consumption) raises next period's habit stock and so Ricardian consumption",
+      "in_parent": false
+    },
+    {
+      "loop": "Y --> labor_demand -[N]-> hand_to_mouth -[CH]-> aggregation -[C]-> goods_market =[goods = 0]=> Y",
+      "conditions": [
+        "goods"
+      ],
+      "name": "hand-to-mouth income through hours (Keynesian cross)",
+      "in_parent": false
+    },
+    {
+      "loop": "Y -[Y, Y(-1)]-> union -[W]-> hand_to_mouth -[CH]-> aggregation -[C]-> goods_market =[goods = 0]=> Y",
+      "conditions": [
+        "goods"
+      ],
+      "name": "hand-to-mouth income through the wage: consumption in the union's MRS",
+      "in_parent": false
+    },
+    {
+      "loop": "Y --> labor_demand -[N]-> union -[W]-> hand_to_mouth -[CH]-> aggregation -[C]-> goods_market =[goods = 0]=> Y",
+      "conditions": [
+        "goods"
+      ],
+      "name": "hand-to-mouth income through the wage: hours in the union's MRS",
+      "in_parent": false
+    },
+    {
+      "loop": "Y --> policy -[R]-> fisher -[rr]-> ricardian -[CR]-> aggregation -[C]-> goods_market =[goods = 0]=> Y",
+      "conditions": [
+        "goods"
+      ],
+      "name": "policy's response to output, through the real rate",
+      "in_parent": true
+    },
+    {
+      "loop": "Y --> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi -[Pi(+1)]-> fisher -[rr]-> ricardian -[CR]-> aggregation -[C]-> goods_market =[goods = 0]=> Y",
+      "conditions": [
+        "goods",
+        "nkpc"
+      ],
+      "name": "through pricing's Y(+1)/Y weight: zero to first order",
+      "in_parent": true
+    },
+    {
+      "loop": "Y --> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi --> policy -[R]-> fisher -[rr]-> ricardian -[CR]-> aggregation -[C]-> goods_market =[goods = 0]=> Y",
+      "conditions": [
+        "goods",
+        "nkpc"
+      ],
+      "name": "through pricing's Y(+1)/Y weight: zero to first order",
+      "in_parent": true
+    },
+    {
+      "loop": "Y -[Y, Y(-1)]-> union -[W]-> marginal_cost -[MC]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi -[Pi(+1)]-> fisher -[rr]-> ricardian -[CR]-> aggregation -[C]-> goods_market =[goods = 0]=> Y",
+      "conditions": [
+        "goods",
+        "nkpc"
+      ],
+      "name": "Phillips curve (output -> the wage -> marginal cost -> inflation), then expected inflation in the real rate (Fisher)",
+      "in_parent": true
+    },
+    {
+      "loop": "Y --> labor_demand -[N]-> union -[W]-> marginal_cost -[MC]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi -[Pi(+1)]-> fisher -[rr]-> ricardian -[CR]-> aggregation -[C]-> goods_market =[goods = 0]=> Y",
+      "conditions": [
+        "goods",
+        "nkpc"
+      ],
+      "name": "Phillips curve (output -> hours and the wage -> marginal cost -> inflation), then expected inflation in the real rate (Fisher)",
+      "in_parent": true
+    },
+    {
+      "loop": "Y -[Y, Y(-1)]-> union -[W]-> marginal_cost -[MC]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi --> policy -[R]-> fisher -[rr]-> ricardian -[CR]-> aggregation -[C]-> goods_market =[goods = 0]=> Y",
+      "conditions": [
+        "goods",
+        "nkpc"
+      ],
+      "name": "Phillips curve (output -> the wage -> marginal cost -> inflation), then the policy rule's response to inflation",
+      "in_parent": true
+    },
+    {
+      "loop": "Y --> labor_demand -[N]-> union -[W]-> marginal_cost -[MC]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi --> policy -[R]-> fisher -[rr]-> ricardian -[CR]-> aggregation -[C]-> goods_market =[goods = 0]=> Y",
+      "conditions": [
+        "goods",
+        "nkpc"
+      ],
+      "name": "Phillips curve (output -> hours and the wage -> marginal cost -> inflation), then the policy rule's response to inflation",
+      "in_parent": true
+    }
+  ],
+  "added_by_modifications": [
+    "habit: output (aggregate consumption) raises next period's habit stock and so Ricardian consumption",
+    "hand-to-mouth income through hours (Keynesian cross)",
+    "hand-to-mouth income through the wage: consumption in the union's MRS",
+    "hand-to-mouth income through the wage: hours in the union's MRS"
+  ]
+}

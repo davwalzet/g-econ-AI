@@ -1,0 +1,17 @@
+Causal structure of 'TANK-H: behavioral DAG' (Simon 1953)
+  12 equations (10 block outputs, 2 equilibrium conditions) in 12 variables (2 unknowns, 10 block outputs).
+  Variables are whole time paths. Incidence is block-level: each output is taken to
+  depend on every input of its block, so smaller blocks can only refine the ordering.
+
+C1  simultaneous, 11 equations
+      determines  Y, Pi, N, R, W, rr, MC, CH, CR, Pi_f, C
+      equations   N (labor_demand); R (policy); W (union); rr (fisher); MC (marginal_cost); CH (hand_to_mouth); CR (ricardian); Pi_f (pricing); C (aggregation); nkpc = 0 (phillips); goods = 0 (goods_market)
+      exogenous   A, m
+C2  recursive
+      determines  IR
+      equations   IR (ricardian_income)
+      after       C1
+
+2 causal blocks, solvable in the order listed: none depends on a later one.
+Largest simultaneous block: C1 (11 of 12 variables).
+Each equilibrium condition lies in the causal block of the unknown it is paired with.

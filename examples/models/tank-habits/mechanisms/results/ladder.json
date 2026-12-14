@@ -1,0 +1,356 @@
+{
+  "T": 300,
+  "window": 20,
+  "players": [
+    "hand_to_mouth",
+    "habits"
+  ],
+  "labels": {
+    "hand_to_mouth": "hand-to-mouth households",
+    "habits": "external habits"
+  },
+  "switches": {
+    "hand_to_mouth": {
+      "lam": 0.0
+    },
+    "habits": {
+      "h": 0.0
+    }
+  },
+  "stats": [
+    "Y.impact",
+    "Y.cumulative",
+    "CR.impact",
+    "CR.cumulative",
+    "Pi.impact",
+    "Pi.cumulative"
+  ],
+  "variants": {
+    "parent": {
+      "switches_off": [
+        "hand_to_mouth",
+        "habits"
+      ],
+      "well_posed": true,
+      "smin_ratio": {
+        "eps_a": 1.0003399715041097,
+        "eps_m": 1.0003399715041097
+      },
+      "steady_state_held_fixed": {
+        "Y": 0.7071067811865476,
+        "N": 0.7071067811865476,
+        "W": 0.8333333333333334,
+        "CR": 0.7071067811865476,
+        "CH": 0.5892556509887896
+      },
+      "steady_state_recalibrated": {
+        "Y": 1.0,
+        "N": 1.0,
+        "W": 0.8333333333333334,
+        "CR": 1.0,
+        "CH": 0.8333333333333334
+      },
+      "chi": {
+        "held_fixed": 1.6666666666666667,
+        "recalibrated": 0.8333333333333334
+      }
+    },
+    "hand_to_mouth": {
+      "switches_off": [
+        "habits"
+      ],
+      "well_posed": true,
+      "smin_ratio": {
+        "eps_a": 1.0000239733210423,
+        "eps_m": 1.0000239733210423
+      },
+      "steady_state_held_fixed": {
+        "Y": 0.7071067811865476,
+        "N": 0.7071067811865476,
+        "W": 0.8333333333333334,
+        "CR": 0.736569563735987,
+        "CH": 0.5892556509887896
+      },
+      "steady_state_recalibrated": {
+        "Y": 1.0,
+        "N": 1.0,
+        "W": 0.8333333333333334,
+        "CR": 1.0416666666666665,
+        "CH": 0.8333333333333334
+      },
+      "chi": {
+        "held_fixed": 1.6666666666666667,
+        "recalibrated": 0.8333333333333334
+      }
+    },
+    "habits": {
+      "switches_off": [
+        "hand_to_mouth"
+      ],
+      "well_posed": true,
+      "smin_ratio": {
+        "eps_a": 1.000563980136047,
+        "eps_m": 1.000563980136047
+      },
+      "steady_state_held_fixed": {
+        "Y": 1.0,
+        "N": 1.0,
+        "W": 0.8333333333333334,
+        "CR": 1.0,
+        "CH": 0.8333333333333334
+      },
+      "steady_state_recalibrated": {
+        "Y": 1.0,
+        "N": 1.0,
+        "W": 0.8333333333333334,
+        "CR": 1.0,
+        "CH": 0.8333333333333334
+      },
+      "chi": {
+        "held_fixed": 1.6666666666666667,
+        "recalibrated": 1.6666666666666667
+      }
+    },
+    "habits+hand_to_mouth": {
+      "switches_off": [],
+      "well_posed": true,
+      "smin_ratio": {
+        "eps_a": 1.0000785528474032,
+        "eps_m": 1.0000785528474032
+      },
+      "steady_state_held_fixed": {
+        "Y": 1.0,
+        "N": 1.0,
+        "W": 0.8333333333333334,
+        "CR": 1.0416666666666665,
+        "CH": 0.8333333333333334
+      },
+      "steady_state_recalibrated": {
+        "Y": 1.0,
+        "N": 1.0,
+        "W": 0.8333333333333334,
+        "CR": 1.0416666666666665,
+        "CH": 0.8333333333333334
+      },
+      "chi": {
+        "held_fixed": 1.6666666666666667,
+        "recalibrated": 1.6666666666666667
+      }
+    }
+  },
+  "shocks": {
+    "eps_a": {
+      "parent": {
+        "Y.impact": 0.5653838678171504,
+        "Y.cumulative": 4.966463886084638,
+        "CR.impact": 0.5653838678008936,
+        "CR.cumulative": 4.966463885941833,
+        "Pi.impact": -0.8480758018436048,
+        "Pi.cumulative": -7.449695830162422
+      },
+      "full": {
+        "Y.impact": 0.29743355452741516,
+        "Y.cumulative": 4.637665120965672,
+        "CR.impact": 0.3989734217976586,
+        "CR.cumulative": 5.226316411270181,
+        "Pi.impact": -1.0484160575506143,
+        "Pi.cumulative": -8.280092292892174
+      },
+      "variants": {
+        "parent": {
+          "Y.impact": 0.5653838678171504,
+          "Y.cumulative": 4.966463886084638,
+          "CR.impact": 0.5653838678008936,
+          "CR.cumulative": 4.966463885941833,
+          "Pi.impact": -0.8480758018436048,
+          "Pi.cumulative": -7.449695830162422
+        },
+        "hand_to_mouth": {
+          "Y.impact": 0.5606186676018876,
+          "Y.cumulative": 4.924605254938285,
+          "CR.impact": 0.616371200531636,
+          "CR.cumulative": 5.414348519850275,
+          "Pi.impact": -0.8780963568088027,
+          "Pi.cumulative": -7.713403393398233
+        },
+        "habits": {
+          "Y.impact": 0.3192006201758657,
+          "Y.cumulative": 4.7719141114607595,
+          "CR.impact": 0.3192006201844066,
+          "CR.cumulative": 4.771914111588434,
+          "Pi.impact": -0.9534026252753385,
+          "Pi.cumulative": -7.662715351228939
+        },
+        "habits+hand_to_mouth": {
+          "Y.impact": 0.29743355452741516,
+          "Y.cumulative": 4.637665120965672,
+          "CR.impact": 0.3989734217976586,
+          "CR.cumulative": 5.226316411270181,
+          "Pi.impact": -1.0484160575506143,
+          "Pi.cumulative": -8.280092292892174
+        }
+      },
+      "sequential": [
+        {
+          "add": "hand_to_mouth",
+          "contribution": {
+            "Y.impact": -0.0047652002152628326,
+            "Y.cumulative": -0.041858631146352465,
+            "CR.impact": 0.05098733273074241,
+            "CR.cumulative": 0.44788463390844235,
+            "Pi.impact": -0.030020554965197954,
+            "Pi.cumulative": -0.263707563235811
+          }
+        },
+        {
+          "add": "habits",
+          "contribution": {
+            "Y.impact": -0.26318511307447245,
+            "Y.cumulative": -0.286940133972613,
+            "CR.impact": -0.21739777873397736,
+            "CR.cumulative": -0.188032108580094,
+            "Pi.impact": -0.17031970074181157,
+            "Pi.cumulative": -0.5666888994939416
+          }
+        }
+      ],
+      "shapley": {
+        "hand_to_mouth": {
+          "Y.impact": -0.013266132931856689,
+          "Y.cumulative": -0.08805381082071984,
+          "CR.impact": 0.06538006717199721,
+          "CR.cumulative": 0.45114346679509465,
+          "Pi.impact": -0.06251699362023688,
+          "Pi.cumulative": -0.4405422524495233
+        },
+        "habits": {
+          "Y.impact": -0.2546841803578786,
+          "Y.cumulative": -0.2407449542982456,
+          "CR.impact": -0.23179051317523217,
+          "CR.cumulative": -0.1912909414667463,
+          "Pi.impact": -0.13782326208677265,
+          "Pi.cumulative": -0.3898542102802294
+        }
+      },
+      "interaction": {
+        "Y.impact": -0.017001865433187713,
+        "Y.cumulative": -0.09239035934873474,
+        "CR.impact": 0.028785468882509546,
+        "CR.cumulative": 0.006517665773304593,
+        "Pi.impact": -0.06499287731007786,
+        "Pi.cumulative": -0.3536693784274245
+      },
+      "shapley_add_up_error": 0.0,
+      "calibration_policy_max_difference": 5.266967306738479e-09
+    },
+    "eps_m": {
+      "parent": {
+        "Y.impact": -0.25908127600402175,
+        "Y.cumulative": -0.518162057849726,
+        "CR.impact": -0.25908127599657166,
+        "CR.cumulative": -0.5181620578348257,
+        "Pi.impact": -0.35229680993420215,
+        "Pi.cumulative": -0.7045929479155655
+      },
+      "full": {
+        "Y.impact": -0.19759086281706897,
+        "Y.cumulative": -0.7110480090259788,
+        "CR.impact": -0.07903634512733147,
+        "CR.cumulative": -0.4266281931370678,
+        "Pi.impact": -0.4820055728989675,
+        "Pi.cumulative": -1.1089917687654676
+      },
+      "variants": {
+        "parent": {
+          "Y.impact": -0.25908127600402175,
+          "Y.cumulative": -0.518162057849726,
+          "CR.impact": -0.25908127599657166,
+          "CR.cumulative": -0.5181620578348257,
+          "Pi.impact": -0.35229680993420215,
+          "Pi.cumulative": -0.7045929479155655
+        },
+        "hand_to_mouth": {
+          "Y.impact": -0.3268195333936046,
+          "Y.cumulative": -0.653638443428419,
+          "CR.impact": -0.19609172000919148,
+          "CR.cumulative": -0.392183066003109,
+          "Pi.impact": -0.4444067931677321,
+          "Pi.cumulative": -0.8888127386967747
+        },
+        "habits": {
+          "Y.impact": -0.1364364986926123,
+          "Y.cumulative": -0.4700715991163693,
+          "CR.impact": -0.1364364986962628,
+          "CR.cumulative": -0.47007159912894636,
+          "Pi.impact": -0.3188944385550217,
+          "Pi.cumulative": -0.70915287725166
+        },
+        "habits+hand_to_mouth": {
+          "Y.impact": -0.19759086281706897,
+          "Y.cumulative": -0.7110480090259788,
+          "CR.impact": -0.07903634512733147,
+          "CR.cumulative": -0.4266281931370678,
+          "Pi.impact": -0.4820055728989675,
+          "Pi.cumulative": -1.1089917687654676
+        }
+      },
+      "sequential": [
+        {
+          "add": "hand_to_mouth",
+          "contribution": {
+            "Y.impact": -0.06773825738958283,
+            "Y.cumulative": -0.13547638557869301,
+            "CR.impact": 0.06298955598738018,
+            "CR.cumulative": 0.12597899183171674,
+            "Pi.impact": -0.09210998323352992,
+            "Pi.cumulative": -0.1842197907812092
+          }
+        },
+        {
+          "add": "habits",
+          "contribution": {
+            "Y.impact": 0.12922867057653561,
+            "Y.cumulative": -0.05740956559755972,
+            "CR.impact": 0.11705537488186,
+            "CR.cumulative": -0.03444512713395881,
+            "Pi.impact": -0.03759877973123543,
+            "Pi.cumulative": -0.22017903006869288
+          }
+        }
+      ],
+      "shapley": {
+        "hand_to_mouth": {
+          "Y.impact": -0.06444631075701976,
+          "Y.cumulative": -0.18822639774415123,
+          "CR.impact": 0.06019485477815575,
+          "CR.cumulative": 0.08471119891179765,
+          "Pi.impact": -0.12761055878873787,
+          "Pi.cumulative": -0.2920293411475084
+        },
+        "habits": {
+          "Y.impact": 0.12593672394397254,
+          "Y.cumulative": -0.004659553432101504,
+          "CR.impact": 0.11985007609108445,
+          "CR.cumulative": 0.006822665785960275,
+          "Pi.impact": -0.0020982041760274905,
+          "Pi.cumulative": -0.1123694797023937
+        }
+      },
+      "interaction": {
+        "Y.impact": 0.006583893265126151,
+        "Y.cumulative": -0.10550002433091643,
+        "CR.impact": -0.005589402418448852,
+        "CR.cumulative": -0.08253558583983817,
+        "Pi.impact": -0.07100115111041588,
+        "Pi.cumulative": -0.21561910073259838
+      },
+      "shapley_add_up_error": 2.7755575615628914e-17,
+      "calibration_policy_max_difference": 1.7230994409089817e-10
+    }
+  },
+  "parent_checks": {
+    "steady_state_N_vs_formula": 0.0,
+    "C_equals_CR": 0.0,
+    "gali_closed_form": "results/building_blocks.json: ge_closed_forms.parent_vs_gali_closed_form"
+  }
+}

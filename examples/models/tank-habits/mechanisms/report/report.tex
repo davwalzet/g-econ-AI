@@ -1,0 +1,616 @@
+% Report on the mechanisms of TANK-H (mechanisms-dsge, step 9).
+% Numbers and tables are generated, never typed: code/make_tables.py writes numbers.tex
+% (cited with \val{key}) and tables/*.tex from results/; code/make_figures.py writes
+% figures/; analyses/structure.py writes figures/dag-behavioral.tex with dag.py.
+% Compile in mechanisms/report/:  latexmk -pdf report.tex   (or: tectonic report.tex)
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\numberwithin{equation}{section}
+
+% Generated numbers: numbers.tex holds lines such as \setval{q1.Y.impact.total}{$-0.198$}.
+% A key missing from it prints ?? and a warning, like an undefined reference.
+\newcommand{\setval}[2]{\expandafter\def\csname val@#1\endcsname{#2}}
+\DeclareRobustCommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname
+  \else\textbf{??}\PackageWarning{report}{No value for #1 in numbers.tex}\fi}
+\InputIfFileExists{numbers.tex}{}{\PackageWarning{report}{numbers.tex not found:
+  run code/run_all.py}}
+
+\title{A two-agent New Keynesian model with external habits:\\ the mechanisms}
+\author{Prepared with the mechanisms-dsge skill}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report traces how monetary policy and technology shocks reach output in a New
+Keynesian model with hand-to-mouth households and external habits (TANK-H), and what
+these two modifications add to the representative-agent parent. After a monetary
+tightening, output falls by \val{q1.Y.impact.total.abs}\% on impact. The shock's own
+effect on the real rate accounts for \val{q1.C.impact.shock_rate}, and the
+hand-to-mouth Keynesian cross for \val{q1.C.impact.htm_income}. Policy's response to the
+fall in inflation offsets \val{q1.C.impact.policy_inflation}. A technology shock raises
+output only because policy cuts the real rate: at a fixed real rate, output would fall by
+\val{cf.real_rate_rule.eps_a.Y.impact.abs}\%. Relative to the parent, hand-to-mouth
+households amplify the response to monetary policy, and habits delay it and make it
+persistent. The two interact: over twenty quarters, the full model's output response is
+larger than the parent's although habits dampen it on impact.
+\end{abstract}
+
+\section{Introduction}
+The model adds two features to the textbook New Keynesian model: a fifth of households
+consume their labor income each period, and the others compare their consumption with
+last period's aggregate consumption. Both change how interest rates reach spending. This
+report answers three questions. How does a monetary tightening reach output and its
+components? How does a technology shock reach them? And what do the two modifications add
+relative to the parent? The findings:
+\begin{itemize}
+  \item A one-standard-deviation monetary tightening (\val{param.sigma_m}~pp annualized)
+        lowers output by \val{q1.Y.impact.total.abs}\% on impact and by
+        \val{q1.Y.cumulative.total.abs}\%-quarters over twenty quarters. The shock's own
+        effect on the real rate contributes \val{q1.C.impact.shock_rate} on impact. The
+        hand-to-mouth Keynesian cross adds \val{q1.C.impact.htm_income}, and higher
+        expected deflation in the real rate adds \val{q1.C.impact.fisher}. Policy's
+        response to lower inflation (\val{q1.C.impact.policy_inflation}) and to lower
+        output (\val{q1.C.impact.policy_output}) cushions it
+        (Section~\ref{sec:q1}).
+  \item Hand-to-mouth consumption falls \val{q1.CH.impact.total.abs}\%, four times as much
+        as output, through both the wage (\val{q1.CH.impact.W}) and hours
+        (\val{q1.CH.impact.N}). Ricardian consumption falls only
+        \val{q1.CR.impact.total.abs}\% on impact. Almost all of that is the higher real
+        rate; changes in their income matter cumulatively, not on impact.
+  \item A technology shock (\val{param.sigma_a}\% of productivity) raises output by
+        \val{q2.Y.impact.total}\% on impact, with a peak of \val{q2.Y.peak.total}\% in
+        quarter~\val{q2.Y.peak.quarter}. Policy's response to the fall in inflation
+        accounts for \val{q2.C.impact.policy_inflation} and expected inflation for
+        \val{q2.C.impact.fisher}. At a fixed real rate output would fall
+        (Sections~\ref{sec:q2} and~\ref{sec:counterfactuals}).
+  \item Relative to the representative-agent parent, the impact response to monetary
+        policy is smaller (\val{q3.m.Y.impact.habits_hand_to_mouth} instead of
+        \val{q3.m.Y.impact.parent}) and the cumulative response is larger
+        (\val{q3.m.Y.cumulative.habits_hand_to_mouth} instead of
+        \val{q3.m.Y.cumulative.parent}). Hand-to-mouth households amplify, and habits
+        dampen the impact and spread the response over time (Section~\ref{sec:ladder}).
+  \item The sign of the technology response at a fixed real rate depends on one number,
+        $s_H\chi_0$, the hand-to-mouth consumption share times their income elasticity.
+        It flips above one, Bilbiie's inverted aggregate-demand logic
+        (Section~\ref{sec:robustness}).
+\end{itemize}
+
+\section{The model}\label{sec:model}
+Ricardian households (a share $1-\lambda$) trade bonds, own the firms and have external
+habits $hC_{t-1}$. Hand-to-mouth households (a share $\lambda$) consume their labor
+income. A union sets the real wage at the average marginal rate of substitution, so both
+types work the same hours. Firms set prices subject to Rotemberg adjustment costs, and
+the central bank follows a Taylor rule. The parent is the basic New Keynesian model of
+Gal\'i (2015, ch.~3). Setting $\lambda = 0$ removes the hand-to-mouth households, and
+$h = 0$ removes the habits. The equations below are numbered as in \texttt{model.tex},
+which has the full specification. The solution is documented in
+\texttt{solution/report/report.pdf}.
+\begin{align}
+  \frac{1}{C^R_t - h C_{t-1}} &= \beta R_t\, E_t\!\left[\frac{1}{(C^R_{t+1} - h C_t)\,\Pi_{t+1}}\right] \tag{1}\\
+  C^H_t &= W_t N_t \tag{2}\\
+  C_t &= (1-\lambda) C^R_t + \lambda C^H_t \tag{3}\\
+  W_t &= \chi N_t^\varphi \left(C_t - h C_{t-1}\right) \tag{4}\\
+  Y_t &= A_t N_t, \qquad MC_t = W_t / A_t \tag{5--6}\\
+  (\Pi_t - 1)\Pi_t &= \frac{\varepsilon}{\psi}\left(MC_t - \frac{\varepsilon-1}{\varepsilon}\right)
+     + \beta E_t\!\left[\frac{Y_{t+1}}{Y_t} (\Pi_{t+1}-1)\Pi_{t+1}\right] \tag{7}\\
+  Y_t &= C_t \tag{8}\\
+  R_t &= \frac{1}{\beta}\, \Pi_t^{\phi_\pi} \left(\frac{Y_t}{Y}\right)^{\phi_y} e^{m_t} \tag{9}
+\end{align}
+
+\begin{table}[ht]
+  \centering
+  \caption{Parameters that govern the mechanisms}
+  \begin{tabular}{llll}
+    \toprule
+    Parameter & Meaning & Value & What it governs \\
+    \midrule
+    $\lambda$ & hand-to-mouth share & \val{param.lam} & size of the Keynesian cross \\
+    $h$ & external habit & \val{param.h} & persistence; impact response of $C^R$ \\
+    $\varphi$ & inverse Frisch elasticity & \val{param.phi} & wage response to hours \\
+    $\psi$ & Rotemberg cost & \val{param.psi} & Phillips-curve slope $\kappa = (\varepsilon-1)/\psi$ \\
+    $\varepsilon$ & elasticity of substitution & \val{param.epsilon} & markup; $s_H = \lambda MC$ \\
+    $\phi_\pi$, $\phi_y$ & Taylor-rule coefficients & \val{param.phi_pi}, \val{param.phi_y} & policy's feedback \\
+    $\beta$ & discount factor & \val{param.beta} & Ricardian MPC $1-\beta$ \\
+    $\rho_m$, $\rho_a$ & shock persistence & \val{param.rho_m}, \val{param.rho_a} & anticipation \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\noindent Units: responses are percent deviations from the steady state; inflation and
+interest rates are in annualized percentage points; periods are quarters; cumulative
+responses sum the first twenty quarters. Shocks are one standard deviation: a
+\val{param.sigma_m}~pp annualized innovation to the policy rule ($\rho_m =
+\val{param.rho_m}$) and a \val{param.sigma_a}\% innovation to productivity ($\rho_a =
+\val{param.rho_a}$).
+
+\section{What a mechanism is}\label{sec:definition}
+A mechanism is a chain of decisions. An impulse changes what some agent takes as given.
+The agent changes its choices, and through the markets those choices change what other
+agents take as given. Section~\ref{sec:structure} describes the model by these
+decisions, and a mechanism's size is how much of a response travels along it. At first
+order, every response splits exactly into a direct effect and one general-equilibrium
+channel for each variable that agents take as given and equilibrium determines:
+\begin{equation}
+  d\mathbf{y} \;=\; \underbrace{\mathbf{G}^{y,Z}\, d\mathbf{Z}}_{\text{direct effect}}
+  \;+\; \underbrace{\mathbf{G}^{y,Y}\, d\mathbf{Y}}_{\text{via output}}
+  \;+\; \underbrace{\mathbf{G}^{y,\Pi}\, d\boldsymbol{\Pi}}_{\text{via inflation}}.
+  \label{eq:decomposition}
+\end{equation}
+Bold letters are whole paths. $d\mathbf{Z}$ is the impulse, $d\mathbf{Y}$ and
+$d\boldsymbol{\Pi}$ are the equilibrium paths of output and inflation, and
+$\mathbf{G}^{y,\cdot}$ is the response of $y$ along the agents' decision rules with
+everything else held fixed. The direct effect is the partial-equilibrium answer: what the
+impulse does if output and inflation do not move. Within each channel, the products of
+the decision rules' derivatives along each route name the channels further, for example
+``policy's response to inflation'' or ``hand-to-mouth income''.
+
+Equation~\eqref{eq:decomposition} is accounting: it holds the equilibrium paths fixed.
+The counterfactuals of Section~\ref{sec:counterfactuals} instead remove a channel and
+solve the model again; the two differ by the feedback the channel sets off. Two more
+splits are used:
+\begin{itemize}
+  \item by input: what each agent's choice responds to, for example the Ricardian
+        households' real rate, income and habit stock;
+  \item surprise versus anticipation: the response to an input's change on impact, and
+        to the expected changes in later quarters.
+\end{itemize}
+The equilibrium selection itself (the stable root, determinacy) is not a mechanism: it
+picks the equilibrium whose mechanisms we describe.
+
+\section{The structure of the model}\label{sec:structure}
+Figure~\ref{fig:dag} shows the model as its agents' decisions:
+\begin{itemize}
+  \item Firms take output and productivity as given and choose hours. The union sets the
+        wage from hours and consumption relative to the habit.
+  \item Pricing firms set inflation from current and expected marginal costs.
+  \item The central bank sets the policy rate from inflation and output. The real rate
+        follows from the policy rate and expected inflation.
+  \item Ricardian households choose consumption from the path of the real rate and their
+        habit stock. Hand-to-mouth households consume their wage bill.
+\end{itemize}
+Two equilibrium conditions close the loops. The goods market determines output: every
+decision takes output as given, and spending must equal it. Consistency of inflation
+determines inflation: households and the central bank take the inflation path as given,
+and it must be the path that pricing implies.
+
+\begin{figure}[ht]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/dag-behavioral.tex}}
+  \caption{The model as a graph of decisions. Orange: exogenous impulses; blue:
+    variables that agents take as given and equilibrium determines; grey: decision
+    rules, technology and policy rules (block names as in the code); green: equilibrium
+    conditions, each labeled with the variable it determines. Arrows carry the variables
+    passed, with time shifts.}
+  \label{fig:dag}
+\end{figure}
+
+Every decision except an accounting of Ricardian income belongs to one simultaneous block:
+\begin{itemize}
+  \item the goods market feeds output back into every decision;
+  \item sticky prices tie the nominal side to the real side.
+\end{itemize}
+The parent is also one simultaneous block. The difference lies in the feedback loops. The
+full model has \val{dag.loops} loops through the equilibrium conditions, the parent
+\val{dag.loops_parent}. The \val{dag.loops_added} new ones are:
+\begin{itemize}
+  \item the habit loop: output today raises tomorrow's habit stock and with it
+        Ricardian consumption;
+  \item three hand-to-mouth income loops, the Keynesian cross: output raises hours, and
+        hours and consumption raise the wage through the union's marginal rate of
+        substitution.
+\end{itemize}
+
+\section{The building blocks}\label{sec:blocks}
+Three decision rules carry the mechanisms. Lowercase letters are percent deviations from
+the steady state.
+
+\paragraph{Ricardian households.} Solving~(1) forward with the surplus consumption
+$X_t = C^R_t - hC_{t-1}$, consumption responds to the whole path of the real rate and to
+the habit stock:
+\begin{equation}
+  dC^R_t = -X \textstyle\sum_{k\ge 0} \frac{d\,rr_{t+k}}{rr} + h\, dY_{t-1}.
+  \label{eq:ricardian}
+\end{equation}
+The elasticity to the real-rate path is $X/C^R = \val{bb.eis_ricardian}$, against one in
+the parent with log utility. The habit pass-through is $hY/C^R =
+\val{bb.habit_passthrough}$. Combined with the budget constraint, the same households
+spend a fraction $1-\beta = \val{bb.mpc_ricardian_quarterly}$ of a permanent change in
+income per quarter. This decision-rule form separates the real rate, income and the habit
+stock as inputs.
+
+\paragraph{Hand-to-mouth households and the union.} With~(2), (4) and~(5),
+hand-to-mouth consumption moves with output and productivity as
+\begin{equation}
+  c^H_t = \chi_0\, y_t - \tfrac{h}{1-h}\, y_{t-1} - (1+\varphi)\, a_t,
+  \qquad \chi_0 = 1 + \varphi + \tfrac{1}{1-h} = \val{bb.chi0_htm_income_elasticity_impact}.
+  \label{eq:htm}
+\end{equation}
+Hours contribute $1+\varphi$, and consumption relative to the habit in the union's
+marginal rate of substitution contributes $1/(1-h)$. In the long run the elasticity is
+$2+\varphi = \val{bb.htm_income_elasticity_long_run}$.
+
+\paragraph{The Keynesian cross.} With~(3) and~(8), on impact (the habit stock is
+predetermined):
+\begin{equation}
+  (1 - s_H\chi_0)\, y_0 = (1 - s_H)\, c^R_0 - s_H (1 + \varphi)\, a_0,
+  \qquad s_H = \lambda\, MC = \val{bb.s_H}.
+  \label{eq:cross}
+\end{equation}
+So a change in Ricardian spending is multiplied by $1/(1 - s_H\chi_0) =
+\val{bb.keynesian_cross_multiplier_impact}$ on impact, against
+\val{bb.keynesian_cross_multiplier_h0} without habits. At $h = 0$ the model collapses to
+Bilbiie's (2008) aggregate Euler equation, with an effective interest sensitivity
+$1/\sigma_{\text{eff}} = (1-s_H)/(1-s_H(2+\varphi)) = 1/\val{bb.sigma_eff_h0}$.
+
+\paragraph{Pricing.} Solving~(7) forward, inflation is $\kappa = (\varepsilon-1)/\psi =
+\val{bb.kappa}$ times the discounted sum of expected marginal costs. Marginal cost moves
+with output by $\varphi + 1/(1-h) = \val{bb.mc_elasticity_to_output_impact}$ on impact.
+
+\begin{table}[ht]
+  \centering
+  \caption{Sufficient statistics of the building blocks, at the baseline calibration}
+  \input{tables/building-blocks.tex}
+  \label{tab:blocks}
+\end{table}
+
+\section{How a monetary tightening reaches output}\label{sec:q1}
+Output falls by \val{q1.Y.impact.total.abs}\% on impact
+(Figure~\ref{fig:q1}, Table~\ref{tab:q1}), and the real rate rises by
+\val{q1.rr.impact.total}~pp, more than the policy rate. The direct effect alone is
+\val{q1.Y.impact.direct}: the shock raises the real rate at constant output and
+inflation, and Ricardian households cut spending. General equilibrium modifies this in
+two ways:
+\begin{itemize}
+  \item \textbf{Via output}, \val{q1.Y.impact.viaY} on impact. Lower spending lowers
+        hours and the wage, and hand-to-mouth consumption falls with them: the Keynesian
+        cross, \val{q1.C.impact.htm_income}. Policy's response to lower output offsets
+        part of it (\val{q1.C.impact.policy_output}).
+  \item \textbf{Via inflation}, \val{q1.Y.impact.viaPi}. Lower marginal cost lowers
+        inflation by \val{q1.Pi.impact.total.abs}~pp. The central bank responds by
+        lowering the policy rate (\val{q1.C.impact.policy_inflation}), but households
+        expect lower inflation, which raises the real rate
+        (\val{q1.C.impact.fisher}).
+\end{itemize}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{q1-channels.pdf}
+  \caption{Response of output (equal to consumption) to a one-standard-deviation monetary
+    policy shock, split into channels. Bars: channels; line: total. Percent deviation from
+    steady state; quarters.}
+  \label{fig:q1}
+\end{figure}
+
+\begin{table}[ht]
+  \centering
+  \caption{Responses to a monetary policy shock, split by origin: direct effect, via
+    output and via inflation. Percent deviation from steady state; inflation and the real
+    rate in annualized percentage points.}
+  {\footnotesize\setlength{\tabcolsep}{3.5pt}\input{tables/q1-decomposition.tex}}
+  \label{tab:q1}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{Channels of output (equal to consumption), impact and twenty-quarter
+    cumulative response, for both shocks.}
+  \input{tables/channels.tex}
+  \label{tab:channels}
+\end{table}
+
+\paragraph{Who cuts spending.} Hand-to-mouth households cut consumption by
+\val{q1.CH.impact.total.abs}\%, with $\chi_0 = 4$ in~\eqref{eq:htm}: their wage falls
+\val{q1.CH.impact.W.abs}\% and their hours \val{q1.CH.impact.N.abs}\%. Ricardian
+households cut it by \val{q1.CR.impact.total.abs}\% on impact and by
+\val{q1.CR.peak.total.abs}\% in quarter~\val{q1.CR.peak.quarter}. Their decision rule
+attributes the impact response almost entirely to the real rate
+(\val{q1.CR.impact.rule.rr}). Income contributes \val{q1.CR.impact.rule.IR}, because a
+Ricardian household spreads income changes over the future (Figure~\ref{fig:ricardian},
+Table~\ref{tab:ricardian}). Over twenty quarters, income matters as much as the real
+rate: \val{q1.CR.cumulative.rule.IR} against \val{q1.CR.cumulative.rule.rr}. The habit
+stock matters most, \val{q1.CR.cumulative.rule.Y}: once output has fallen, a lower habit
+stock keeps Ricardian consumption low. Their income falls little on impact
+(\val{q1.IR.impact.total}), because profits rise (\val{q1.IR.impact.profits}) while
+labor income falls (\val{q1.IR.impact.labor}).
+
+\paragraph{Anticipation.} Of the fall in inflation, \val{q1.Pi.impact.anticipation.share}
+comes from expected future marginal costs rather than today's.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{ricardian-rule.pdf}
+  \caption{Ricardian consumption by input of the households' decision rule: the real-rate
+    path, income (labor income and profits) and the habit stock. Percent deviation from
+    steady state.}
+  \label{fig:ricardian}
+\end{figure}
+
+\begin{table}[ht]
+  \centering
+  \caption{Ricardian consumption by input of the decision rule. Percent deviation from
+    steady state; cumulative over twenty quarters.}
+  \input{tables/ricardian.tex}
+  \label{tab:ricardian}
+\end{table}
+
+\paragraph{Why not rounds of feedback.} Iterating the feedback from the direct effect
+round by round does not converge here: each round is \val{q1.rounds.contraction} times
+the previous one, because policy's response to inflation feeds back strongly on the real
+rate. The decomposition~\eqref{eq:decomposition} is exact without it.
+
+\section{How a technology shock reaches output}\label{sec:q2}
+Output rises \val{q2.Y.impact.total}\% on impact and peaks at \val{q2.Y.peak.total}\% in
+quarter~\val{q2.Y.peak.quarter} (Figure~\ref{fig:q2}, Table~\ref{tab:q2}). The direct
+effect is negative, \val{q2.Y.impact.direct}. At constant output, higher productivity
+means fewer hours, and with them less hand-to-mouth income. The response turns positive
+via inflation (\val{q2.Y.impact.viaPi}):
+\begin{itemize}
+  \item productivity lowers marginal cost and inflation, by \val{q2.Pi.impact.total.abs}~pp
+        on impact, \val{q2.Pi.impact.anticipation.share} of it from expected future
+        marginal costs;
+  \item the central bank cuts the policy rate by more than expected inflation falls;
+  \item the lower real rate raises Ricardian consumption by \val{q2.CR.impact.total}\%,
+        almost all through the real-rate path (\val{q2.CR.impact.rule.rr}).
+\end{itemize}
+Hand-to-mouth households lose on impact: their consumption falls
+\val{q2.CH.impact.total.abs}\%, because hours fall (\val{q2.N.impact.total}\%) by more
+than the wage rises. Habits delay the peak: Ricardian consumption keeps rising as the
+habit stock adjusts.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{q2-channels.pdf}
+  \caption{Response of output to a one-standard-deviation technology shock, split into
+    channels. Bars: channels; line: total. Percent deviation from steady state; quarters.}
+  \label{fig:q2}
+\end{figure}
+
+\begin{table}[ht]
+  \centering
+  \caption{Responses to a technology shock, split by origin. Percent deviation from steady
+    state; inflation in annualized percentage points.}
+  {\footnotesize\setlength{\tabcolsep}{3.5pt}\input{tables/q2-decomposition.tex}}
+  \label{tab:q2}
+\end{table}
+
+\section{Counterfactuals}\label{sec:counterfactuals}
+Each counterfactual removes a channel and solves the model again (Table~\ref{tab:cf},
+Figure~\ref{fig:cf}). Each is checked to be well posed: its equilibrium conditions must
+still determine output and inflation.
+\begin{itemize}
+  \item \textbf{No endogenous policy response.} Shutting off policy is done with a rule
+        that sets the real rate on the shock's path: $R_t = \Pi_{t+1}e^{m_t}/\beta$. An
+        interest-rate peg would be the naive version, but it leaves the equilibrium
+        indeterminate here (\val{check.peg}).
+        \begin{itemize}
+          \item Monetary shock: output falls \val{cf.real_rate_rule.eps_m.Y.impact.abs}\%
+                on impact instead of \val{q1.Y.impact.total.abs}\%. Policy's response
+                removes most of the effect of its own shock.
+          \item Technology shock: output \emph{falls},
+                \val{cf.real_rate_rule.eps_a.Y.impact}\% on impact, the closed form
+                $-s_H(1+\varphi)a_0/(1-s_H\chi_0)$ of~\eqref{eq:cross} with $c^R_0 = 0$.
+                Without the policy response, a productivity gain is a demand
+                contraction for the hand-to-mouth.
+        \end{itemize}
+  \item \textbf{No hand-to-mouth income channel.} With hand-to-mouth consumption fixed,
+        the monetary response is \val{cf.no_htm_income.eps_m.Y.impact} on impact and
+        \val{cf.no_htm_income.eps_m.Y.cumulative} cumulatively, against
+        \val{q1.Y.impact.total} and \val{q1.Y.cumulative.total}. This matches the
+        accounting: the Keynesian cross carries a third of the impact.
+  \item \textbf{No habit feedback.} Without it, output falls more on impact
+        (\val{cf.no_habit_feedback.eps_m.Y.impact}) but less cumulatively
+        (\val{cf.no_habit_feedback.eps_m.Y.cumulative}): habits trade impact for
+        persistence.
+  \item \textbf{Myopic households and firms.} Removing anticipation matters most for
+        technology. If Ricardian households respond only to the current real rate,
+        output rises \val{cf.myopic_ricardian.eps_a.Y.impact}\% instead of
+        \val{q2.Y.impact.total}\%. If firms price on current marginal cost only, output
+        rises \val{cf.myopic_pricing.eps_a.Y.impact}\%. The expected path of the real
+        rate, and the expected disinflation that drives it, carry the technology
+        response.
+\end{itemize}
+
+\begin{table}[ht]
+  \centering
+  \caption{Counterfactuals: output, percent deviation from steady state. The last column
+    is the well-posedness check (ratio of the smallest singular value of the equilibrium
+    Jacobian at two horizons; values near one are well posed).}
+  {\footnotesize\setlength{\tabcolsep}{3.5pt}\input{tables/counterfactuals.tex}}
+  \label{tab:cf}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{counterfactuals.pdf}
+  \caption{Output under the counterfactuals. Percent deviation from steady state.}
+  \label{fig:cf}
+\end{figure}
+
+\section{What the modifications add}\label{sec:ladder}
+The parent is the representative-agent model, obtained by setting $\lambda = 0$ and
+$h = 0$. The other parameters, including the disutility of labor $\chi$, are held fixed.
+This changes the steady-state level of hours in the parent but not the percentage
+responses: recalibrating $\chi$ instead changes them by at most
+\val{check.calibration_policy}. Table~\ref{tab:ladder} adds the modifications in the order
+of \texttt{model.tex}. Figure~\ref{fig:shapley} shows Shapley values, which do not depend
+on the order and add up to the difference between the full model and the parent.
+
+\begin{itemize}
+  \item \textbf{Monetary shock, on impact.} The full model responds less than the parent
+        (\val{q3.m.Y.impact.habits_hand_to_mouth} against \val{q3.m.Y.impact.parent}).
+        Hand-to-mouth households amplify by \val{q3.m.Y.impact.shapley.hand_to_mouth}
+        through the Keynesian cross. Habits dampen by
+        \val{q3.m.Y.impact.shapley.habits}, because the habit stock cannot move on
+        impact. They also lower the Ricardian elasticity to the real rate from one to
+        \val{bb.eis_ricardian}.
+  \item \textbf{Monetary shock, over twenty quarters.} The full model responds
+        \emph{more} (\val{q3.m.Y.cumulative.habits_hand_to_mouth} against
+        \val{q3.m.Y.cumulative.parent}). Almost all of the difference is due to
+        hand-to-mouth households (\val{q3.m.Y.cumulative.shapley.hand_to_mouth}). Their
+        effect is larger when habits are present: the interaction is
+        \val{q3.m.Y.cumulative.interaction}. Habits make the loss of hand-to-mouth income
+        persistent, through Ricardian consumption and through the wage.
+  \item \textbf{Technology shock.} Habits halve the impact response
+        (\val{q3.a.Y.impact.shapley.habits}). Hand-to-mouth households barely change it
+        (\val{q3.a.Y.impact.shapley.hand_to_mouth}): the hours they lose and the larger
+        disinflation, which makes policy cut more, offset each other.
+\end{itemize}
+
+\begin{table}[ht]
+  \centering
+  \caption{From the parent to the full model: output, percent deviation from steady
+    state.}
+  \input{tables/ladder.tex}
+  \label{tab:ladder}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{shapley.pdf}
+  \caption{Contribution of each modification to the output response, relative to the
+    parent: Shapley values (they add up to the difference between the full model and the
+    parent, in the panel titles) and the interaction between the two modifications.}
+  \label{fig:shapley}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{ladder-paths.pdf}
+  \caption{Output in the parent, with each modification, and in the full model.}
+  \label{fig:ladderpaths}
+\end{figure}
+
+\section{Propagation}\label{sec:propagation}
+Habits are the model's only source of internal propagation. The solution has one
+endogenous root, \val{prop.habit_mode}, owned by the habit stock (half-life
+\val{prop.habit_halflife} quarters). The parent has none: its responses die out with the
+shocks. Two consequences:
+\begin{itemize}
+  \item After a one-period monetary shock (Figure~\ref{fig:prop}), output in the next
+        quarter is still \val{prop.m.Y.t1share}\% of its impact response, and Ricardian
+        consumption \val{prop.m.CR.t1share}\%. In the parent the response ends with the
+        shock.
+  \item With the persistent shock, output's half-life is \val{prop.m.Y.halflife}
+        quarters, against \val{prop.m.shock.halflife} for the shock itself. After a
+        technology shock, output peaks in quarter~\val{prop.a.Y.peakquarter}, against
+        quarter~\val{prop.a.parent.Y.peakquarter} in the parent.
+\end{itemize}
+Hand-to-mouth households amplify but do not propagate: without habits, the response is
+proportional to the shock.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{propagation.pdf}
+  \caption{Responses to one-period shocks (the innovation lasts one quarter). Percent
+    deviation from steady state.}
+  \label{fig:prop}
+\end{figure}
+
+\section{Robustness}\label{sec:robustness}
+Each finding was recomputed one parameter at a time over the ranges where the solver was
+validated, five points per parameter, \val{rob.dropped} of them indeterminate. A
+counterfactual was rechecked for well-posedness at every point. A finding about a
+modification does not apply where that modification is switched off
+(Table~\ref{tab:robustness}, Figure~\ref{fig:robustness}).
+
+The signs of the channels hold everywhere: the Keynesian cross amplifies, and policy's
+response to inflation dampens. The ranking of the Ricardian decision rule's inputs holds
+except at the knife edge $s_H\chi_0 = 1$. There, \eqref{eq:cross} forces the impact
+response of Ricardian consumption to zero, and the inputs cancel.
+
+The sign of the technology response at a fixed real rate depends on $s_H\chi_0$. By
+\eqref{eq:cross}, output falls when $s_H\chi_0 < 1$ (here $s_H\chi_0 = 2/3$) and rises
+when $s_H\chi_0 > 1$. Within the validated ranges this happens only at
+\val{rob.rrr.rises}, where $s_H\chi_0 = 4/3$. This is the
+inverted aggregate-demand logic of Bilbiie (2008). Here it is reached through the wage
+elasticity of hand-to-mouth income, with the habit term $1/(1-h)$ in $\chi_0$. The
+counterfactual is ill-posed exactly where $s_H\chi_0 = 1$ or its backward root lies
+outside the unit circle (\val{rob.rrr.illposed}), and the numerical check flags exactly
+those points.
+
+Over a joint grid of $\lambda$ and $h$, beyond the validated ranges, a monetary tightening
+lowers output wherever the model is determinate (\val{rob.joint.ndet} of
+\val{rob.joint.n} points). Where $s_H\chi_0 > 1$, Ricardian consumption \emph{rises} on
+impact, as~\eqref{eq:cross} requires.
+
+\begin{table}[ht]
+  \centering
+  \caption{Robustness of the findings}
+  \input{tables/robustness.tex}
+  \label{tab:robustness}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{robustness.pdf}
+  \caption{Top: output channels on impact (monetary shock) against the hand-to-mouth
+    share and the habit. Bottom left: output on impact over the joint grid. Bottom right:
+    output on impact after a technology shock at a fixed real rate, computed and in
+    closed form, against $s_H\chi_0$.}
+  \label{fig:robustness}
+\end{figure}
+
+\section{Conclusion}
+In TANK-H a monetary tightening works mainly through two channels. Ricardian households
+substitute intertemporally in response to a higher real rate
+(\val{q1.C.impact.shock_rate} on impact). Hand-to-mouth households lose income through a
+Keynesian cross with multiplier \val{bb.keynesian_cross_multiplier_impact}
+(\val{q1.C.impact.htm_income}). Policy's own response to the disinflation cushions both.
+Habits do not change what moves but when: they halve the impact response, create the
+model's only internal propagation, and make the hand-to-mouth income loss persistent.
+That is why the full model's cumulative output response exceeds the parent's. Technology
+shocks raise output only because policy lets the real rate fall. Whether they would
+lower it without that response hinges on a single statistic, $s_H\chi_0$.
+
+\appendix
+\section{Validation and reproduction}\label{sec:validation}
+The description of the model by decisions reproduces the solver:
+\begin{itemize}
+  \item its steady state exactly;
+  \item its impulse responses to a relative difference of \val{check.consistency}.
+\end{itemize}
+Every decomposition adds up, to \val{check.addup}. Every counterfactual model is checked
+for well-posedness. The closed forms match:
+\begin{itemize}
+  \item the numerical derivatives of every decision rule, to \val{check.jacobians};
+  \item Gal\'i's solution of the parent, to \val{check.gali};
+  \item Bilbiie's at $h = 0$, to \val{check.bilbiie}.
+\end{itemize}
+Everything is reproduced by
+\texttt{python models/tank-habits/mechanisms/code/run\_all.py}.
+\begin{table}[ht]
+  \centering
+  \caption{Validation checks}
+  \input{tables/validation.tex}
+  \label{tab:validation}
+\end{table}
+
+\begin{thebibliography}{99}
+  \bibitem{abel1990} Abel, A.~B. (1990). Asset prices under habit formation and catching
+    up with the Joneses. \emph{American Economic Review} 80(2), 38--42.
+  \bibitem{auclert2021} Auclert, A., Bard\'oczy, B., Rognlie, M. and Straub, L. (2021).
+    Using the sequence-space Jacobian to solve and estimate heterogeneous-agent models.
+    \emph{Econometrica} 89(5), 2375--2408.
+  \bibitem{bilbiie2008} Bilbiie, F.~O. (2008). Limited asset markets participation,
+    monetary policy and (inverted) aggregate demand logic. \emph{Journal of Economic
+    Theory} 140(1), 162--196.
+  \bibitem{gali2015} Gal\'i, J. (2015). \emph{Monetary Policy, Inflation, and the
+    Business Cycle}, 2nd ed. Princeton University Press.
+  \bibitem{glv2007} Gal\'i, J., L\'opez-Salido, J.~D. and Vall\'es, J. (2007).
+    Understanding the effects of government spending on consumption. \emph{Journal of the
+    European Economic Association} 5(1), 227--270.
+  \bibitem{kmv2018} Kaplan, G., Moll, B. and Violante, G.~L. (2018). Monetary policy
+    according to HANK. \emph{American Economic Review} 108(3), 697--743.
+  \bibitem{rotemberg1982} Rotemberg, J.~J. (1982). Sticky prices in the United States.
+    \emph{Journal of Political Economy} 90(6), 1187--1211.
+\end{thebibliography}
+
+\end{document}

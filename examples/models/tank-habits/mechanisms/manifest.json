@@ -1,0 +1,110 @@
+{
+  "model": "tank-habits",
+  "model_tex_sha256": "6564c3e7651a5ec82fc677756d5b2a58299eff228c887245804cc3b6eb0e3ee6",
+  "solution_manifest_sha256": "033c626594073ff6e28965a2bb672f5597ca97e8a94a68dc7074d27cd5474da8",
+  "status": "complete",
+  "updated": "2026-12-14",
+  "order": "first",
+  "questions": [
+    {
+      "id": "Q1",
+      "impulse": "monetary policy shock eps_m (1 s.d.: 100 bp annualized innovation to the Taylor rule)",
+      "outcomes": [
+        "Y",
+        "CR",
+        "CH",
+        "Pi",
+        "rr"
+      ],
+      "horizon": "impact, peak, 20-quarter cumulative",
+      "status": "answered",
+      "where": "results/q1_monetary.json; technical report section 5.1"
+    },
+    {
+      "id": "Q2",
+      "impulse": "technology shock eps_a (1 s.d.: 0.7 %)",
+      "outcomes": [
+        "Y",
+        "N",
+        "CR",
+        "CH",
+        "Pi"
+      ],
+      "horizon": "impact, peak, 20-quarter cumulative",
+      "status": "answered",
+      "where": "results/q2_technology.json; technical report section 5.2"
+    },
+    {
+      "id": "Q3",
+      "impulse": "what hand-to-mouth households and habits add, relative to the parent (RANK)",
+      "outcomes": [
+        "Y",
+        "CR",
+        "CH",
+        "Pi"
+      ],
+      "horizon": "impact, 20-quarter cumulative, both shocks",
+      "status": "answered",
+      "where": "results/ladder.json; technical report section 7"
+    }
+  ],
+  "parent": {
+    "name": "Gali (2015, ch. 3), basic NK model in Rotemberg form",
+    "switches": {
+      "hand_to_mouth": "lam = 0",
+      "habits": "h = 0"
+    },
+    "calibration_policy": "held fixed (chi = 1.6667); recalibrated computed as a check: % responses differ by at most 5.3e-9"
+  },
+  "behavioral_dag": {
+    "spec": "dag/behavioral.json",
+    "parent_spec": "dag/behavioral-parent.json",
+    "unknowns": [
+      "Y",
+      "Pi"
+    ],
+    "pairing": {
+      "goods": "Y",
+      "nkpc": "Pi"
+    },
+    "consistency_max_rel_diff": 6.6e-10,
+    "T": 300,
+    "loops": 11,
+    "loops_parent": 7
+  },
+  "package": {
+    "path": "code",
+    "run_all": "python models/tank-habits/mechanisms/code/run_all.py",
+    "tests": "pytest models/tank-habits/mechanisms/code/tests"
+  },
+  "documents": {
+    "technical_report": "technical-report.md",
+    "report": "report/report.pdf",
+    "report_source": "report/report.tex"
+  },
+  "findings": [
+    "Monetary tightening (+1 s.d., 100 bp annualized): output falls 0.198 % on impact. Of that, the shock's own real-rate effect is -0.217, the hand-to-mouth Keynesian cross -0.132 and expected deflation in the real rate (Fisher) -0.068. Policy's response to inflation offsets +0.180 and its response to output +0.039 (results/q1_monetary.json).",
+    "Hand-to-mouth consumption falls 0.790 % (chi0 = 4): wage -0.593, hours -0.198. Ricardian consumption falls 0.079 % on impact, almost all through the real rate (-0.078 of -0.079 in the decision rule); income matters only cumulatively (-0.084 vs -0.068 over 20 quarters).",
+    "Technology (+1 s.d., 0.7 %): output rises 0.297 % on impact (peak 0.419 at quarter 2) only because policy cuts the real rate (+1.526 via policy's response to inflation, -0.904 via expected inflation). Under a fixed real rate output falls 0.700 % = -s_H(1+phi)a0/(1 - s_H chi0).",
+    "Relative to RANK, the monetary output response is smaller on impact (-0.198 vs -0.259: Shapley hand-to-mouth -0.064, habits +0.126) and larger over 20 quarters (-0.711 vs -0.518: hand-to-mouth -0.188 including an interaction of -0.106 with habits). Habits halve the technology impact response (-0.255).",
+    "Habits are the only internal propagation: an endogenous root of 0.444 (habit stock). Output's half-life after a monetary shock is 3 quarters vs 1 for the shock and for RANK.",
+    "Robustness: F1, F2, F5 and F6 hold everywhere they apply. F3 holds except at the knife edge s_H chi0 = 1. F4: the sign of the fixed-real-rate technology response is -sign(1 - s_H chi0), and it flips at phi = 5. The real-rate-rule counterfactual is ill-posed exactly where s_H chi0 = 1 or its backward root is explosive (lam = 0.3, h = 0.7, phi = 2.6, 3.8)."
+  ],
+  "steps_done": [
+    "read",
+    "status",
+    "questions",
+    "dag",
+    "analytics",
+    "decompositions",
+    "counterfactuals",
+    "validation",
+    "reports"
+  ],
+  "open_issues": [
+    "report/report.pdf not compiled: no TeX installation on the machine of this run. report.tex passes mechanisms_status.py's static check; compile with latexmk -pdf report.tex in report/",
+    "feedback rounds diverge (contraction 1.07 and 1.74): decompositions are by origin",
+    "robustness is one parameter at a time plus a solver-only lambda x h grid; no Sobol analysis",
+    "produced in an end-to-end test run by the agent that wrote the skill, not by an agent with a fresh context"
+  ]
+}

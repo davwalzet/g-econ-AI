@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate and render the computational DAG of a DSGE model.
+"""Validate, analyze and render the DAG of a DSGE model.
 
 usage:
   python3 dag.py SPEC.json                     validate and print a text summary
@@ -10,8 +10,15 @@ usage:
                                                \\usetikzlibrary{arrows.meta})
   python3 dag.py SPEC.json --dot FILE.dot      Graphviz source
   python3 dag.py SPEC.json --plot FILE.pdf     drawing with matplotlib (pdf or png)
+  python3 dag.py SPEC.json --structure [FILE]  causal ordering: which equations determine
+                                               which variables, block by block (Simon 1953)
+  python3 dag.py SPEC.json --loops [FILE]      feedback loops through the equilibrium
+                                               conditions (needs "equilibrium" in the spec;
+                                               at most --max-loops N, default 200)
 
-Exits with status 1 and lists every problem if the DAG is invalid.
+--structure and --loops print a report and, given FILE, also save it (as JSON if FILE
+ends in .json). Exits with status 1 and lists every problem if the DAG is invalid, and
+with status 1 if --structure finds the system structurally singular.
 
 The spec (JSON; YAML too if PyYAML is installed) describes the model as blocks that
 map inputs to outputs. Sources are exogenous inputs (shocks, exogenous paths) and
@@ -42,6 +49,22 @@ its own output as an input, not even shifted: compute an expression that needs C
 in a block downstream of the one that computes C (as "euler" above), and let a block
 that computes a variable recursively over time (K_t from K_{t-1} and I_t) list only
 its other inputs.
+
+A behavioral DAG (mechanisms-dsge) also pairs each target with the unknown it
+determines: "equilibrium": {"goods": "Y", "nkpc": "pi"} says that goods-market clearing
+determines output and the Phillips curve inflation. Write such a target in a block of
+its own as F - u (goods = demand - Y), so that u enters it only as the normalization;
+--loops leaves out that edge unless the block also uses u shifted. Drawings label the
+target "goods = 0 => Y".
+
+--structure reads the DAG as equations in variables. Each block output that is not a
+target is defined by an equation, each target is an equation, and the variables are
+the unknowns and the block outputs; exogenous inputs and parameters are given.
+Variables are whole time paths, so time shifts play no role. Incidence is block-level
+(an output depends on every input of its block): splitting a block into smaller ones
+can only refine the ordering. The report lists causal blocks in an order in which they
+can be solved: a recursive block determines one variable given the earlier blocks, a
+simultaneous block several variables jointly.
 """
 
 from __future__ import annotations
@@ -92,6 +115,10 @@ def validate(spec: dict):
     if not blocks:
         errors.append("no blocks")
 
+    for key, vals in (("exogenous", exo), ("unknowns", unk), ("targets", tgt)):
+        twice = sorted({str(v) for v in vals if vals.count(v) > 1})
+        if twice:
+            errors.append(f"'{key}' lists {', '.join(twice)} more than once")
     for v in set(exo) & set(unk):
         errors.append(f"'{v}' is listed both as exogenous and as unknown")
     sources = set(exo) | set(unk)
@@ -167,6 +194,34 @@ def validate(spec: dict):
         errors.append("cycle among blocks: " + ", ".join(cyc)
                       + " (break it by making one of the variables in the loop an unknown)")
 
+    pairing = spec.get("equilibrium")
+    if pairing is not None:
+        if not isinstance(pairing, dict) or not all(isinstance(u, str) for u in pairing.values()):
+            errors.append("'equilibrium' must map each target to the name of the unknown it determines")
+            pairing = None
+        else:
+            for t, u in pairing.items():
+                if t not in tgt:
+                    errors.append(f"equilibrium: '{t}' is not a target")
+                if u not in unk:
+                    errors.append(f"equilibrium: '{u}', paired with '{t}', is not an unknown")
+            missing = [t for t in tgt if t not in pairing]
+            if missing:
+                errors.append("equilibrium: no unknown is paired with target(s) " + ", ".join(missing))
+            vals = list(pairing.values())
+            twice = sorted({u for u in vals if vals.count(u) > 1})
+            if twice:
+                errors.append("equilibrium: paired with more than one target: " + ", ".join(twice))
+            for t, u in pairing.items():
+                blk = by_name.get(producer.get(t))
+                if blk is None or u not in unk:
+                    continue
+                if not any(parse_var(i) == (u, 0) for i in blk.get("inputs", [])):
+                    warnings.append(
+                        f"target '{t}' is paired with '{u}', but its block '{blk['name']}' does "
+                        f"not take '{u}' as an input, so it cannot be read as F - {u} = 0; "
+                        "feedback-round decompositions need that form")
+
     used = set()
     for b in blocks:
         used |= {parse_var(i)[0] for i in b.get("inputs", [])}
@@ -179,8 +234,358 @@ def validate(spec: dict):
     terminal = [o for o in producer if o not in used and o not in tgt]
 
     graph = {"exo": exo, "unk": unk, "tgt": tgt, "producer": producer, "order": order,
-             "preds": preds, "by_name": by_name, "terminal": terminal}
+             "preds": preds, "by_name": by_name, "terminal": terminal,
+             "pairing": dict(pairing or {})}
     return errors, warnings, graph
+
+
+# ---------------------------------------------------------------------------
+# Causal structure (Simon 1953) and feedback loops
+# ---------------------------------------------------------------------------
+
+def _equations(g: dict):
+    """The DAG as equations in variables (see the module docstring). Returns the
+    equations ('def', output) and ('target', target) in computation order, the
+    variables, each equation's incidence, its exogenous inputs and its block."""
+    tgt = set(g["tgt"])
+    variables = list(g["unk"])
+    for b in g["order"]:
+        for o in g["by_name"][b]["outputs"]:
+            base = parse_var(o)[0]
+            if base not in tgt:
+                variables.append(base)
+    is_var = set(variables)
+    eqs, inc, exo_of, block_of = [], {}, {}, {}
+    for b in g["order"]:
+        blk = g["by_name"][b]
+        ins = [parse_var(i)[0] for i in blk.get("inputs", [])]
+        endo = list(dict.fromkeys(i for i in ins if i in is_var))
+        exo = list(dict.fromkeys(i for i in ins if i in g["exo"]))
+        for o in blk["outputs"]:
+            base = parse_var(o)[0]
+            e = ("target", base) if base in tgt else ("def", base)
+            eqs.append(e)
+            inc[e] = endo if e[0] == "target" else [base] + endo
+            exo_of[e], block_of[e] = exo, b
+    return eqs, variables, inc, exo_of, block_of
+
+
+def _matching(eqs, inc):
+    """Maximum matching of equations to variables, by augmenting paths (BFS)."""
+    m_eq, m_var = {}, {}
+    for e0 in eqs:
+        parent, seen, queue, free = {}, set(), [e0], None
+        while queue and free is None:
+            e = queue.pop(0)
+            for v in inc[e]:
+                if v in seen:
+                    continue
+                seen.add(v)
+                parent[v] = e
+                if v not in m_var:
+                    free = v
+                    break
+                queue.append(m_var[v])
+        v = free
+        while v is not None:
+            e = parent[v]
+            nxt = m_eq.get(e)
+            m_eq[e], m_var[v] = v, e
+            v = None if e == e0 else nxt
+    return m_eq, m_var
+
+
+def _tarjan(nodes, succ):
+    """Strongly connected components (iterative Tarjan)."""
+    index, low, on, stack, comps, n = {}, {}, set(), [], [], 0
+    for root in nodes:
+        if root in index:
+            continue
+        index[root] = low[root] = n
+        n += 1
+        stack.append(root)
+        on.add(root)
+        work = [(root, iter(succ[root]))]
+        while work:
+            v, it = work[-1]
+            for w in it:
+                if w not in index:
+                    index[w] = low[w] = n
+                    n += 1
+                    stack.append(w)
+                    on.add(w)
+                    work.append((w, iter(succ[w])))
+                    break
+                if w in on:
+                    low[v] = min(low[v], index[w])
+            else:
+                work.pop()
+                if work:
+                    u = work[-1][0]
+                    low[u] = min(low[u], low[v])
+                if low[v] == index[v]:
+                    comp = []
+                    while True:
+                        w = stack.pop()
+                        on.discard(w)
+                        comp.append(w)
+                        if w == v:
+                            break
+                    comps.append(comp)
+    return comps
+
+
+def _n(k: int, word: str) -> str:
+    return f"{k} {word}" + ("" if k == 1 else "s")
+
+
+def _eq_label(e: dict) -> str:
+    return f"{e['name']} = 0 ({e['block']})" if e["kind"] == "target" else f"{e['name']} ({e['block']})"
+
+
+def structure(spec: dict, g: dict) -> dict:
+    """Causal ordering (Simon 1953): the Dulmage-Mendelsohn decomposition of the
+    equation-variable incidence into blocks that can be solved one after another.
+    The blocks do not depend on which perfect matching is used to find them."""
+    eqs, variables, inc, exo_of, block_of = _equations(g)
+    m_eq, m_var = _matching(eqs, inc)
+    as_dict = lambda e: {"kind": e[0], "name": e[1], "block": block_of[e]}
+    eq_pos = {e: i for i, e in enumerate(eqs)}
+    pos = {v: i for i, v in enumerate(variables)}
+    res = {"title": spec.get("title", ""), "n_equations": len(eqs), "n_targets": len(g["tgt"]),
+           "n_variables": len(variables), "n_unknowns": len(g["unk"]),
+           "nonsingular": len(m_eq) == len(eqs) == len(variables)}
+
+    if not res["nonsingular"]:
+        # coarse decomposition: alternating paths from unmatched equations (over-determined
+        # part) and from unmatched variables (under-determined part)
+        users = {}
+        for e in eqs:
+            for v in inc[e]:
+                users.setdefault(v, []).append(e)
+        over_e = {e for e in eqs if e not in m_eq}
+        over_v, todo = set(), list(over_e)
+        while todo:
+            for v in inc[todo.pop()]:
+                if v not in over_v:
+                    over_v.add(v)
+                    if m_var.get(v) is not None and m_var[v] not in over_e:
+                        over_e.add(m_var[v])
+                        todo.append(m_var[v])
+        under_v = {v for v in variables if v not in m_var}
+        under_e, todo = set(), list(under_v)
+        while todo:
+            for e in users.get(todo.pop(), []):
+                if e not in under_e:
+                    under_e.add(e)
+                    if m_eq.get(e) is not None and m_eq[e] not in under_v:
+                        under_v.add(m_eq[e])
+                        todo.append(m_eq[e])
+        res["overdetermined"] = {"equations": [as_dict(e) for e in sorted(over_e, key=eq_pos.get)],
+                                 "variables": sorted(over_v, key=pos.get)}
+        res["underdetermined"] = {"equations": [as_dict(e) for e in sorted(under_e, key=eq_pos.get)],
+                                  "variables": sorted(under_v, key=pos.get)}
+        return res
+
+    # fine decomposition: w -> v when the equation matched to v involves w
+    succ = {v: [] for v in variables}
+    for v in variables:
+        for w in inc[m_var[v]]:
+            if w != v:
+                succ[w].append(v)
+    comps = _tarjan(variables, succ)
+    comp_of = {v: i for i, c in enumerate(comps) for v in c}
+    preds = [set() for _ in comps]
+    for w in variables:
+        for v in succ[w]:
+            if comp_of[w] != comp_of[v]:
+                preds[comp_of[v]].add(comp_of[w])
+    first = [min(pos[v] for v in c) for c in comps]
+    indeg = [len(p) for p in preds]
+    succ_c = [set() for _ in comps]
+    for i, ps in enumerate(preds):
+        for p in ps:
+            succ_c[p].add(i)
+    order, ready = [], [i for i in range(len(comps)) if indeg[i] == 0]
+    while ready:
+        ready.sort(key=first.__getitem__)
+        i = ready.pop(0)
+        order.append(i)
+        for j in succ_c[i]:
+            indeg[j] -= 1
+            if indeg[j] == 0:
+                ready.append(j)
+    cid = {c: f"C{k + 1}" for k, c in enumerate(order)}
+    res["blocks"] = []
+    for c in order:
+        vs = sorted(comps[c], key=pos.get)
+        es = sorted((m_var[v] for v in vs), key=eq_pos.get)
+        res["blocks"].append({
+            "id": cid[c], "simultaneous": len(vs) > 1, "variables": vs,
+            "equations": [as_dict(e) for e in es],
+            "exogenous": list(dict.fromkeys(x for e in es for x in exo_of[e])),
+            "after": [cid[p] for p in sorted(preds[c], key=order.index)]})
+    res["pairing"] = [{"target": t, "unknown": u,
+                       "target_block": cid[comp_of[m_eq[("target", t)]]],
+                       "unknown_block": cid[comp_of[u]]} for t, u in g["pairing"].items()]
+    return res
+
+
+def structure_text(res: dict) -> str:
+    n_out = res["n_variables"] - res["n_unknowns"]
+    L = ["Causal structure" + (f" of '{res['title']}'" if res["title"] else "") + " (Simon 1953)",
+         f"  {_n(res['n_equations'], 'equation')} ({_n(n_out, 'block output')}, "
+         f"{_n(res['n_targets'], 'equilibrium condition')}) in {_n(res['n_variables'], 'variable')} "
+         f"({_n(res['n_unknowns'], 'unknown')}, {_n(n_out, 'block output')}).",
+         "  Variables are whole time paths. Incidence is block-level: each output is taken to",
+         "  depend on every input of its block, so smaller blocks can only refine the ordering.", ""]
+    if not res["nonsingular"]:
+        o, u = res["overdetermined"], res["underdetermined"]
+        L.append("STRUCTURALLY SINGULAR: the equations cannot each be assigned a variable of their "
+                 "own, so the system has no unique solution for any parameter values.")
+        if o["equations"]:
+            L.append(f"  Over-determined part: {_n(len(o['equations']), 'equation')} "
+                     f"({'; '.join(map(_eq_label, o['equations']))}) in only "
+                     f"{_n(len(o['variables']), 'variable')} ({', '.join(o['variables']) or '-'}).")
+        if u["variables"]:
+            L.append(f"  Under-determined part: {_n(len(u['variables']), 'variable')} "
+                     f"({', '.join(u['variables'])}) in only {_n(len(u['equations']), 'equation')} "
+                     f"({'; '.join(map(_eq_label, u['equations'])) or '-'}).")
+        L.append("  Look for an unknown that no condition depends on, or conditions that can only "
+                 "pin down the same variables.")
+        return "\n".join(L) + "\n"
+    for b in res["blocks"]:
+        kind = f"simultaneous, {len(b['variables'])} equations" if b["simultaneous"] else "recursive"
+        L.append(f"{b['id']}  {kind}")
+        L.append(f"      determines  {', '.join(b['variables'])}")
+        L.append(f"      equations   {'; '.join(map(_eq_label, b['equations']))}")
+        if b["exogenous"]:
+            L.append(f"      exogenous   {', '.join(b['exogenous'])}")
+        if b["after"]:
+            L.append(f"      after       {', '.join(b['after'])}")
+    L.append("")
+    blocks = res["blocks"]
+    largest = max(blocks, key=lambda b: len(b["variables"]))
+    if len(blocks) == 1:
+        L.append("One simultaneous block: no variable can be determined before the others.")
+    else:
+        L.append(f"{len(blocks)} causal blocks, solvable in the order listed: none depends on a later one.")
+        if largest["simultaneous"]:
+            L.append(f"Largest simultaneous block: {largest['id']} ({len(largest['variables'])} of "
+                     f"{res['n_variables']} variables).")
+        else:
+            L.append("Every block is recursive: the equations can be solved one at a time.")
+    cross = [p for p in res.get("pairing", []) if p["target_block"] != p["unknown_block"]]
+    if cross:
+        L.append("Pairings that cross causal blocks (the condition determines variables of one "
+                 "block, its paired unknown lies in another; loops through it are not feedback):")
+        L += [f"  {p['target']} = 0 => {p['unknown']}: condition in {p['target_block']}, "
+              f"{p['unknown']} in {p['unknown_block']}" for p in cross]
+    elif res.get("pairing"):
+        L.append("Each equilibrium condition lies in the causal block of the unknown it is paired with.")
+    return "\n".join(L) + "\n"
+
+
+def loops(spec: dict, g: dict, max_loops: int = 200, max_steps: int = 2_000_000):
+    """Simple cycles through the equilibrium conditions. Nodes are the unknowns and the
+    blocks; an edge runs from an unknown or a block to each block that uses it, and from
+    the block computing a target to the unknown the target is paired with. Returns the
+    loops, shortest first, and why the search stopped early ('' if it did not)."""
+    pairing, unk, tgt = g["pairing"], g["unk"], set(g["tgt"])
+    producer, by_name = g["producer"], g["by_name"]
+    nodes = [("u", u) for u in unk] + [("b", b) for b in g["order"]]
+    pos = {n: i for i, n in enumerate(nodes)}
+    own = {}
+    for t, u in pairing.items():
+        own.setdefault(producer[t], set()).add(u)
+    label = {}
+    for b in g["order"]:
+        forms = {}
+        for inp in by_name[b].get("inputs", []):
+            base, _ = parse_var(inp)
+            if base in unk:
+                src = ("u", base)
+            elif base in producer and base not in tgt:
+                src = ("b", producer[base])
+            else:
+                continue
+            forms.setdefault(src, []).append(str(inp).replace(" ", ""))
+        for src, fs in forms.items():
+            fs = list(dict.fromkeys(fs))
+            plain = src[0] == "u" and fs == [src[1]]
+            if plain and src[1] in own.get(b, ()):
+                continue        # u enters its own condition F - u = 0 only as the normalization
+            label[(src, ("b", b))] = "-->" if plain else f"-[{', '.join(fs)}]->"
+    for t, u in pairing.items():
+        label[(("b", producer[t]), ("u", u))] = f"=[{t} = 0]=>"
+    cond_of = {u: t for t, u in pairing.items()}
+    succ = {}
+    for a, b in label:
+        succ.setdefault(a, []).append(b)
+    for a in succ:
+        succ[a].sort(key=pos.get)
+
+    found, steps, stop = [], 0, ""
+    for s in [("u", u) for u in unk]:        # every loop contains an unknown
+        allowed = {n for n in nodes if pos[n] >= pos[s]}
+        rev = {}
+        for a in allowed:
+            for b in succ.get(a, []):
+                if b in allowed:
+                    rev.setdefault(b, []).append(a)
+        reach, todo = {s}, [s]               # nodes that can get back to s
+        while todo:
+            for p in rev.get(todo.pop(), []):
+                if p not in reach:
+                    reach.add(p)
+                    todo.append(p)
+        path, on_path = [s], {s}
+        its = [iter([n for n in succ.get(s, []) if n in reach])]
+        while its and not stop:
+            steps += 1
+            nxt = next(its[-1], None)
+            if nxt is None:
+                its.pop()
+                on_path.discard(path.pop())
+            elif nxt == s:
+                found.append(list(path))
+                if len(found) >= max_loops:
+                    stop = f"stopped after {max_loops} loops; raise --max-loops to see more"
+            elif nxt not in on_path:
+                path.append(nxt)
+                on_path.add(nxt)
+                its.append(iter([n for n in succ.get(nxt, []) if n in reach]))
+            if steps > max_steps and not stop:
+                stop = f"stopped after {max_steps} search steps; the graph has very many loops"
+        if stop:
+            break
+
+    out = []
+    for cyc in found:
+        text = cyc[0][1] + "".join(f" {label[(a, b)]} {b[1]}" for a, b in zip(cyc, cyc[1:] + cyc[:1]))
+        us = [n[1] for n in cyc if n[0] == "u"]
+        out.append({"text": text, "edges": len(cyc), "unknowns": us,
+                    "conditions": [cond_of[u] for u in us],
+                    "blocks": [n[1] for n in cyc if n[0] == "b"]})
+    out.sort(key=lambda c: (c["edges"], c["text"]))
+    return out, stop
+
+
+def loops_text(spec: dict, found: list, stop: str) -> str:
+    title = spec.get("title", "")
+    L = ["Feedback loops" + (f" of '{title}'" if title else ""),
+         "  Each loop runs from an unknown through the blocks that use it to an equilibrium",
+         "  condition, which determines an unknown (=[t = 0]=>). An unknown entering its own",
+         "  condition unshifted (the -u of F - u = 0) is how the condition determines it, not",
+         "  a loop, so that edge is left out.", ""]
+    if not found:
+        L.append("No loops: no unknown feeds back on any unknown through the equilibrium conditions.")
+    for k, c in enumerate(found, 1):
+        n = len(c["conditions"])
+        L.append(f"{k:3d}. [{n} condition{'s' if n > 1 else ''}] {c['text']}")
+    if stop:
+        L.append(f"Search {stop}.")
+    return "\n".join(L) + "\n"
 
 
 # ---------------------------------------------------------------------------
@@ -267,13 +672,17 @@ def build_graph(spec: dict, g: dict):
         lay = layers[layer[n]]
         return lay.index(n) - (len(lay) - 1) / 2
 
+    def reorder(L, nbrs):
+        # keys first: list.sort empties the list while it sorts, so pos() must not run then
+        key = {n: (sum(pos(m) for m in nbrs[n]) / len(nbrs[n]) if nbrs.get(n) else pos(n))
+               for n in layers[L]}
+        layers[L].sort(key=key.get)
+
     for _ in range(8):
         for L in sorted(layers)[1:]:
-            layers[L].sort(key=lambda n: (sum(pos(p) for p in pred_of[n]) / len(pred_of[n])
-                                          if pred_of.get(n) else pos(n)))
+            reorder(L, pred_of)
         for L in sorted(layers, reverse=True)[1:]:
-            layers[L].sort(key=lambda n: (sum(pos(s) for s in succ_of[n]) / len(succ_of[n])
-                                          if succ_of.get(n) else pos(n)))
+            reorder(L, succ_of)
     coords = {n: (layer[n], -pos(n)) for lay in layers.values() for n in lay}
     return nodes, edges, coords, chains
 
@@ -286,8 +695,11 @@ def text_summary(spec, g, warnings) -> str:
     lines = [f"DAG: {spec.get('title', '(untitled)')}",
              f"Exogenous inputs ({len(g['exo'])}): {', '.join(g['exo']) or '-'}",
              f"Unknowns ({len(g['unk'])}): {', '.join(g['unk'])}",
-             f"Targets ({len(g['tgt'])}): {', '.join(g['tgt'])}",
-             "Blocks in computation order:"]
+             f"Targets ({len(g['tgt'])}): {', '.join(g['tgt'])}"]
+    if g["pairing"]:
+        lines.append("Equilibrium pairing (condition => unknown it determines): "
+                     + ", ".join(f"{t} => {u}" for t, u in g["pairing"].items()))
+    lines.append("Blocks in computation order:")
     for i, b in enumerate(g["order"], 1):
         blk = g["by_name"][b]
         note = f"  [{blk['note']}]" if blk.get("note") else ""
@@ -312,7 +724,7 @@ def mermaid(spec, nodes, edges) -> str:
         if n["kind"] == "blk" and by_name[n["key"]].get("note"):
             text += "<br/><small>" + by_name[n["key"]]["note"] + "</small>"
         if n["kind"] == "tgt":
-            text += " = 0"
+            text += _closes(spec, n["key"])
         a, b = shapes[n["kind"]]
         out.append(f"  {n['id']}{a}{text.replace(chr(34), '#quot;')}{b}:::{n['kind']}")
     for s, d, label in edges:
@@ -324,11 +736,20 @@ def mermaid(spec, nodes, edges) -> str:
     return "\n".join(out) + "\n"
 
 
+def _closes(spec, t: str) -> str:
+    """Suffix of a target's label: ' = 0', plus the unknown it determines if paired."""
+    u = (spec.get("equilibrium") or {}).get(t)
+    return f" = 0 ⇒ {u}" if u else " = 0"
+
+
+_TEX_SPECIAL = {"\\": r"\textbackslash{}", "_": r"\_", "&": r"\&", "%": r"\%", "#": r"\#",
+                "{": r"\{", "}": r"\}", "^": r"\^{}", "~": r"\~{}", "$": r"\$"}
+
+
 def _tex_escape(s: str) -> str:
-    for a, b in (("\\", r"\textbackslash{}"), ("_", r"\_"), ("&", r"\&"), ("%", r"\%"),
-                 ("#", r"\#"), ("{", r"\{"), ("}", r"\}")):
-        s = s.replace(a, b)
-    return s
+    """Plain text (names, notes) for LaTeX text mode, in one pass, so that what one
+    replacement inserts is never escaped again."""
+    return "".join(_TEX_SPECIAL.get(c, c) for c in s)
 
 
 def tikz(spec, nodes, edges, coords, chains, xsep=3.4, ysep=1.2) -> str:
@@ -368,7 +789,8 @@ def tikz(spec, nodes, edges, coords, chains, xsep=3.4, ysep=1.2) -> str:
             if note:
                 text += "\\\\{\\scriptsize " + _tex_escape(note) + "}"
         elif n["kind"] == "tgt":
-            text = lab(n["key"]) + " $=0$"
+            u = (spec.get("equilibrium") or {}).get(n["key"])
+            text = lab(n["key"]) + (" $=0\\Rightarrow$ " + lab(u) if u else " $=0$")
         else:
             text = lab(n["key"])
         out.append(f"  \\node[{n['kind']}] ({n['id']}) at ({x * xsep:.2f},{y * ysep:.2f}) {{{text}}};")
@@ -400,7 +822,7 @@ def dot(spec, nodes, edges) -> str:
         if n["kind"] == "blk" and by_name[n["key"]].get("note"):
             text += "\\n" + by_name[n["key"]]["note"]
         if n["kind"] == "tgt":
-            text += " = 0"
+            text += _closes(spec, n["key"])
         out.append(f'  {n["id"]} [label="{text}", {style[n["kind"]]}];')
     for s, d, label in edges:
         out.append(f'  {s} -> {d}' + (f' [label="{label}"];' if label else ";"))
@@ -414,7 +836,8 @@ def plot(spec, nodes, edges, coords, chains, path: Path):
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
     except ImportError:
-        sys.exit("matplotlib is not installed: use --tikz, --mermaid or --dot instead.")
+        raise RuntimeError("matplotlib is not installed in this Python: run dag.py with the "
+                           "model's environment, or use --tikz, --mermaid or --dot") from None
     colors = {"exo": "#fde7d3", "unk": "#dfe9f7", "blk": "#f4f4f4", "tgt": "#e1f3e1"}
     by_name = {b["name"]: b for b in spec["blocks"]}
     nx = max(x for x, _ in coords.values()) + 1
@@ -430,7 +853,7 @@ def plot(spec, nodes, edges, coords, chains, path: Path):
         if n["kind"] == "blk" and by_name[n["key"]].get("note"):
             text += "\n" + by_name[n["key"]]["note"]
         if n["kind"] == "tgt":
-            text += " = 0"
+            text += _closes(spec, n["key"])
         box = "round,pad=0.35" if n["kind"] == "exo" else "square,pad=0.35"
         artists[n["id"]] = ax.text(
             x, y, text, ha="center", va="center", fontsize=9,
@@ -462,14 +885,25 @@ def plot(spec, nodes, edges, coords, chains, path: Path):
     fig.savefig(path, bbox_inches="tight")
 
 
+def _save(path: Path, obj, text: str):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, indent=2) + "\n" if path.suffix.lower() == ".json" else text)
+    print(f"wrote {path}")
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Validate and render a model's computational DAG.")
+    ap = argparse.ArgumentParser(description="Validate, analyze and render a DSGE model's DAG.")
     ap.add_argument("spec", type=Path)
     ap.add_argument("--text", type=Path, help="save the text summary here")
     ap.add_argument("--mermaid", type=Path)
     ap.add_argument("--tikz", type=Path)
     ap.add_argument("--dot", type=Path)
     ap.add_argument("--plot", type=Path, help="pdf or png, needs matplotlib")
+    ap.add_argument("--structure", nargs="?", const="-", metavar="FILE",
+                    help="causal ordering; also save it to FILE (.json for JSON)")
+    ap.add_argument("--loops", nargs="?", const="-", metavar="FILE",
+                    help="feedback loops through the equilibrium conditions; also save to FILE")
+    ap.add_argument("--max-loops", type=int, default=200, metavar="N")
     args = ap.parse_args(argv)
 
     spec = load_spec(args.spec)
@@ -497,11 +931,38 @@ def main(argv=None):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(render())
             print(f"wrote {path}")
-    if args.plot:
+    plot_error = None
+    if args.plot:              # a failed drawing must not cost the analyses below
         args.plot.parent.mkdir(parents=True, exist_ok=True)
-        plot(spec, nodes, edges, coords, chains, args.plot)
-        print(f"wrote {args.plot}")
-    return 0
+        try:
+            plot(spec, nodes, edges, coords, chains, args.plot)
+            print(f"wrote {args.plot}")
+        except RuntimeError as exc:
+            plot_error = str(exc)
+            print(f"warning: {args.plot} not written: {plot_error}")
+    status = 0
+    if args.structure:
+        res = structure(spec, g)
+        report = structure_text(res)
+        print("\n" + report, end="")
+        if args.structure != "-":
+            _save(Path(args.structure), res, report)
+        status = 0 if res["nonsingular"] else 1
+    if args.loops:
+        if not g["pairing"]:
+            print('\nerror: --loops needs "equilibrium" in the spec, pairing each target with '
+                  "the unknown it determines")
+            return 1
+        found, stop = loops(spec, g, args.max_loops)
+        report = loops_text(spec, found, stop)
+        print("\n" + report, end="")
+        if args.loops != "-":
+            _save(Path(args.loops), {"title": spec.get("title", ""), "loops": found,
+                                     "stopped_early": stop}, report)
+    if plot_error:
+        print(f"\nerror: {args.plot} was not written: {plot_error}")
+        return 1
+    return status
 
 
 if __name__ == "__main__":

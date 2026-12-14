@@ -1,0 +1,59 @@
+{
+  "defaults": {
+    "steady_state_residual": 2.220446049250313e-16,
+    "jacobian_analytical_vs_fd": 1.4472356646422213e-10,
+    "qz_vs_sequence_space": 2.8406096919120216e-17,
+    "stable_roots": "11 of 11",
+    "matrix_quadratic_residual": 9.159339953157541e-16,
+    "largest_stable_root": 0.9
+  },
+  "solve_seconds": 0.11821124993730336,
+  "random_draws": {
+    "draws": 50,
+    "solved": 44,
+    "failed": 6,
+    "worst": {
+      "steady_state_residual": 2.220446049250313e-16,
+      "jacobian_analytical_vs_fd": 7.257106027225291e-10,
+      "qz_vs_sequence_space": 1.8543109756019582e-13
+    },
+    "failures": [
+      {
+        "lam": 0.263,
+        "h": 0.041,
+        "phi_pi": 1.739,
+        "error": "IndeterminacyError"
+      },
+      {
+        "lam": 0.186,
+        "h": 0.697,
+        "phi_pi": 2.903,
+        "error": "IndeterminacyError"
+      },
+      {
+        "lam": 0.244,
+        "h": 0.422,
+        "phi_pi": 2.345,
+        "error": "IndeterminacyError"
+      },
+      {
+        "lam": 0.247,
+        "h": 0.476,
+        "phi_pi": 2.69,
+        "error": "IndeterminacyError"
+      },
+      {
+        "lam": 0.294,
+        "h": 0.402,
+        "phi_pi": 2.968,
+        "error": "IndeterminacyError"
+      },
+      {
+        "lam": 0.269,
+        "h": 0.672,
+        "phi_pi": 2.247,
+        "error": "IndeterminacyError"
+      }
+    ]
+  }
+}

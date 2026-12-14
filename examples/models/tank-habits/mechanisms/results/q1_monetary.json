@@ -1,0 +1,557 @@
+{
+  "question": "Q1",
+  "impulse": "eps_m, one standard deviation (monetary policy shock)",
+  "T": 300,
+  "window": 20,
+  "units": {
+    "Y": "% deviation from steady state",
+    "CR": "% deviation from steady state",
+    "CH": "% deviation from steady state",
+    "Pi": "annualized percentage points",
+    "rr": "annualized percentage points",
+    "C": "% deviation from steady state",
+    "IR": "% deviation from steady state",
+    "W": "% deviation from steady state",
+    "N": "% deviation from steady state",
+    "MC": "% deviation from steady state",
+    "R": "annualized percentage points"
+  },
+  "summary_definitions": {
+    "impact": "t = 0",
+    "peak": "largest absolute value of the total within the window, and its quarter; components at that quarter",
+    "cumulative": "sum over quarters 0-19"
+  },
+  "exogenous": {
+    "impact": 1.0,
+    "peak": 1.0,
+    "peak_period": 0,
+    "cumulative": 2.0,
+    "half_life": 1
+  },
+  "by_origin": {
+    "Y": {
+      "total": {
+        "impact": -0.19759086281706897,
+        "peak": -0.19759086281706897,
+        "peak_quarter": 0,
+        "cumulative": -0.7110480090259788
+      },
+      "direct": {
+        "impact": -0.21666666669757811,
+        "peak": -0.21666666669757811,
+        "cumulative": -0.4333329201362857
+      },
+      "via_Y": {
+        "impact": -0.09321197214492458,
+        "peak": -0.09321197214492458,
+        "cumulative": -0.5321269767067508
+      },
+      "via_Pi": {
+        "impact": 0.11228777602543377,
+        "peak": 0.11228777602543377,
+        "cumulative": 0.2544118878170578
+      },
+      "add_up_error": 5.487106827856036e-16
+    },
+    "CR": {
+      "total": {
+        "impact": -0.07903634512733147,
+        "peak": -0.11414656771076236,
+        "peak_quarter": 1,
+        "cumulative": -0.4266281931370678
+      },
+      "direct": {
+        "impact": -0.26000000004234686,
+        "peak": -0.1300000000211734,
+        "cumulative": -0.5199995041740492
+      },
+      "via_Y": {
+        "impact": 0.04621832368177239,
+        "peak": -0.06146869655617428,
+        "cumulative": -0.21192295434965633
+      },
+      "via_Pi": {
+        "impact": 0.13474533123324298,
+        "peak": 0.0773221288665853,
+        "cumulative": 0.30529426538663756
+      },
+      "add_up_error": 3.6473600790992473e-16
+    },
+    "CH": {
+      "total": {
+        "impact": -0.7903634512404394,
+        "peak": -0.7903634512404394,
+        "peak_quarter": 0,
+        "cumulative": -2.1331470883952184
+      },
+      "direct": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      },
+      "via_Y": {
+        "impact": -0.7903634512404394,
+        "peak": -0.7903634512404394,
+        "cumulative": -2.1331470883952184
+      },
+      "via_Pi": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      },
+      "add_up_error": 0.0
+    },
+    "Pi": {
+      "total": {
+        "impact": -0.4820055728989675,
+        "peak": -0.4820055728989675,
+        "peak_quarter": 0,
+        "cumulative": -1.1089917687654676
+      },
+      "direct": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      },
+      "via_Y": {
+        "impact": -0.4820055728860708,
+        "peak": -0.4820055728860708,
+        "cumulative": -1.1089917687357949
+      },
+      "via_Pi": {
+        "impact": -1.289628126510678e-11,
+        "peak": -1.289628126510678e-11,
+        "cumulative": -2.967161103584881e-11
+      },
+      "add_up_error": 1.4395878998190919e-15
+    },
+    "rr": {
+      "total": {
+        "impact": 0.4594876274897676,
+        "peak": 0.4594876274897676,
+        "peak_quarter": 0,
+        "cumulative": 0.6079737150219854
+      },
+      "direct": {
+        "impact": 1.0000000000230942,
+        "peak": 1.0000000000230942,
+        "cumulative": 1.9999980926975556
+      },
+      "via_Y": {
+        "impact": -0.09879543131308678,
+        "peak": -0.09879543131308678,
+        "cumulative": -0.3555240041695126
+      },
+      "via_Pi": {
+        "impact": -0.44171694122023974,
+        "peak": -0.44171694122023974,
+        "cumulative": -1.0365003735060574
+      },
+      "add_up_error": 1.1679967931068525e-17
+    },
+    "C": {
+      "total": {
+        "impact": -0.1975908628170689,
+        "peak": -0.1975908628170689,
+        "peak_quarter": 0,
+        "cumulative": -0.7110480090259788
+      },
+      "direct": {
+        "impact": -0.21666666670337514,
+        "peak": -0.21666666670337514,
+        "cumulative": -0.43333292014787983
+      },
+      "via_Y": {
+        "impact": -0.09321197214213184,
+        "peak": -0.09321197214213184,
+        "cumulative": -0.5321269767019637
+      },
+      "via_Pi": {
+        "impact": 0.1122877760284381,
+        "peak": 0.1122877760284381,
+        "cumulative": 0.2544118878238647
+      },
+      "add_up_error": 5.487106827856038e-17
+    },
+    "N": {
+      "total": {
+        "impact": -0.19759086281178231,
+        "peak": -0.19759086281178231,
+        "peak_quarter": 0,
+        "cumulative": -0.7110480090069542
+      },
+      "direct": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      },
+      "via_Y": {
+        "impact": -0.19759086281178231,
+        "peak": -0.19759086281178231,
+        "cumulative": -0.7110480090069542
+      },
+      "via_Pi": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      },
+      "add_up_error": 0.0
+    },
+    "W": {
+      "total": {
+        "impact": -0.5927725884234792,
+        "peak": -0.5927725884234792,
+        "peak_quarter": 0,
+        "cumulative": -1.4220990793900776
+      },
+      "direct": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      },
+      "via_Y": {
+        "impact": -0.5927725884234792,
+        "peak": -0.5927725884234792,
+        "cumulative": -1.4220990793900776
+      },
+      "via_Pi": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      },
+      "add_up_error": 0.0
+    },
+    "MC": {
+      "total": {
+        "impact": -0.5927725884405247,
+        "peak": -0.5927725884405247,
+        "peak_quarter": 0,
+        "cumulative": -1.4220990794309714
+      },
+      "direct": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      },
+      "via_Y": {
+        "impact": -0.5927725884405247,
+        "peak": -0.5927725884405247,
+        "cumulative": -1.4220990794309714
+      },
+      "via_Pi": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      },
+      "add_up_error": 0.0
+    },
+    "R": {
+      "total": {
+        "impact": 0.17819620930651922,
+        "peak": 0.17819620930651922,
+        "peak_quarter": 0,
+        "cumulative": -0.019013564718256448
+      },
+      "direct": {
+        "impact": 0.9999999999565911,
+        "peak": 0.9999999999565911,
+        "cumulative": 1.9999980925645495
+      },
+      "via_Y": {
+        "impact": -0.09879543130651657,
+        "peak": -0.09879543130651657,
+        "cumulative": -0.355524004145869
+      },
+      "via_Pi": {
+        "impact": -0.7230083593435555,
+        "peak": -0.7230083593435555,
+        "cumulative": -1.663487653136937
+      },
+      "add_up_error": 4.818778827845159e-16
+    },
+    "IR": {
+      "total": {
+        "impact": -0.07903634510235895,
+        "peak": -0.11414656769069227,
+        "peak_quarter": 1,
+        "cumulative": -0.4266281930598322
+      },
+      "direct": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      },
+      "via_Y": {
+        "impact": -0.07903634510235895,
+        "peak": -0.11414656769069227,
+        "cumulative": -0.4266281930598322
+      },
+      "via_Pi": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      },
+      "add_up_error": 0.0
+    }
+  },
+  "checks": {
+    "max_add_up_error": 2.4419021019168274e-10,
+    "tolerance": 1e-08
+  },
+  "channels_C": {
+    "definition": "C (= Y) in % split exactly into path-specific effects: products of block Jacobians along each path from the shock or from the equilibrium paths of Y and Pi to consumption; the Ricardian channels are weighted by (1 - lam) CR/C, the hand-to-mouth ones by lam CH/C",
+    "total": {
+      "impact": -0.1975908628170689,
+      "peak": -0.1975908628170689,
+      "peak_quarter": 0,
+      "cumulative": -0.7110480090259788
+    },
+    "channels": {
+      "shock_rate": {
+        "label": "the shock's own effect on the real rate",
+        "impact": -0.21666666670195567,
+        "peak": -0.21666666670195567,
+        "cumulative": -0.4333329201450409
+      },
+      "policy_inflation": {
+        "label": "policy's response to inflation",
+        "impact": 0.18021151683867234,
+        "peak": 0.18021151683867234,
+        "cumulative": 0.4028133384999904
+      },
+      "fisher": {
+        "label": "expected inflation in the real rate",
+        "impact": -0.06792374081096984,
+        "peak": -0.06792374081096984,
+        "cumulative": -0.14840145067779248
+      },
+      "policy_output": {
+        "label": "policy's response to output",
+        "impact": 0.03851526973481032,
+        "peak": 0.03851526973481032,
+        "cumulative": 0.10781551711507638
+      },
+      "habit": {
+        "label": "habit stock",
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": -0.2844179790731234
+      },
+      "htm_direct": {
+        "label": "the shock's direct effect on hand-to-mouth income",
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      },
+      "htm_income": {
+        "label": "hand-to-mouth income from output (Keynesian cross)",
+        "impact": -0.1317272418734066,
+        "peak": -0.1317272418734066,
+        "cumulative": -0.35552451473253643
+      }
+    },
+    "add_up_error": {
+      "CR": 1.8236800395496237e-16,
+      "C": 2.1354502868377015e-11
+    }
+  },
+  "ricardian": {
+    "total": {
+      "impact": -0.07903634512733147,
+      "peak": -0.11414656771076236,
+      "peak_quarter": 1,
+      "cumulative": -0.4266281931370678
+    },
+    "euler_form_by_input": {
+      "rr": {
+        "label": "real rate",
+        "impact": -0.07903634512733147,
+        "peak": -0.01930295354531225,
+        "cumulative": -0.08532661824931985,
+        "surprise": {
+          "impact": -0.05973339158201922,
+          "peak": -0.01863165972674998,
+          "cumulative": -0.07903658296390569
+        },
+        "anticipation": {
+          "impact": -0.01930295354531225,
+          "peak": -0.0006712938185622683,
+          "cumulative": -0.006290035285414152
+        }
+      },
+      "Y": {
+        "label": "habit stock",
+        "impact": 0.0,
+        "peak": -0.09484361416545016,
+        "cumulative": -0.34130157488774804,
+        "surprise": {
+          "impact": 0.0,
+          "peak": -0.09484361416545016,
+          "cumulative": -0.34130157488774804
+        },
+        "anticipation": {
+          "impact": 0.0,
+          "peak": 0.0,
+          "cumulative": 0.0
+        }
+      }
+    },
+    "decision_rule_by_input": {
+      "rr": {
+        "label": "real rate",
+        "impact": -0.07817867496483465,
+        "peak": -0.018445283395058628,
+        "cumulative": -0.06817321517691817,
+        "surprise": {
+          "impact": -0.059136057665831736,
+          "peak": -0.01784800922542364,
+          "cumulative": -0.06329221458811603
+        },
+        "anticipation": {
+          "impact": -0.019042617299002904,
+          "peak": -0.0005972741696349885,
+          "cumulative": -0.004881000588802115
+        }
+      },
+      "IR": {
+        "label": "income (labor income and profits)",
+        "impact": -0.004176602266073972,
+        "peak": -0.0041766022660739725,
+        "cumulative": -0.08353204532147943,
+        "surprise": {
+          "impact": -0.0007903634490281137,
+          "peak": -0.0019318291230531134,
+          "cumulative": -0.07622768602390374
+        },
+        "anticipation": {
+          "impact": -0.0033862388170458582,
+          "peak": -0.0022447731430208593,
+          "cumulative": -0.007304359297575713
+        }
+      },
+      "Y": {
+        "label": "habit stock",
+        "impact": 0.0033189321199900202,
+        "peak": -0.09152468202440064,
+        "cumulative": -0.2749229324342616,
+        "surprise": {
+          "impact": 0.000938951794617392,
+          "peak": -0.093018077001754,
+          "cumulative": -0.2798029463220439
+        },
+        "anticipation": {
+          "impact": 0.002379980325372628,
+          "peak": 0.0014933949773533672,
+          "cumulative": 0.004880013887782359
+        }
+      }
+    },
+    "decision_rule_error": 2.4419021019168274e-10,
+    "euler_form_error": 3.6473600790992473e-16,
+    "income": {
+      "total": {
+        "impact": -0.07903634510235895,
+        "peak": -0.11414656769069227,
+        "peak_quarter": 1,
+        "cumulative": -0.4266281930598322
+      },
+      "labor_income": {
+        "impact": -0.6322907609882091,
+        "peak": -0.6322907609882091,
+        "cumulative": -1.7065176707176255
+      },
+      "profits": {
+        "impact": 0.5532544158547787,
+        "peak": 0.5532544158547787,
+        "cumulative": 1.2798894775658574
+      }
+    }
+  },
+  "hand_to_mouth_by_input": {
+    "W": {
+      "impact": -0.5927725884405247,
+      "peak": -0.5927725884405247,
+      "cumulative": -1.4220990794309714
+    },
+    "N": {
+      "impact": -0.19759086279991456,
+      "peak": -0.19759086279991456,
+      "cumulative": -0.7110480089642471
+    }
+  },
+  "pricing_by_input": {
+    "MC": {
+      "total": {
+        "impact": -0.48200557289896706,
+        "peak": -0.48200557289896706,
+        "cumulative": -1.1089917687654667
+      },
+      "surprise": {
+        "impact": -0.2035270688288371,
+        "peak": -0.2035270688288371,
+        "cumulative": -0.48827436164385546
+      },
+      "anticipation": {
+        "impact": -0.27847850407013003,
+        "peak": -0.27847850407013003,
+        "cumulative": -0.6207174071216109
+      }
+    },
+    "Y": {
+      "total": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      },
+      "surprise": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      },
+      "anticipation": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      }
+    }
+  },
+  "rounds": {
+    "pairing": {
+      "goods": "Y",
+      "nkpc": "Pi"
+    },
+    "K": 40,
+    "Y_impact_by_round": [
+      -0.21666666669757811,
+      -0.12097222226034991,
+      -0.005971221174832138,
+      0.05370447512026215,
+      0.0680619009408083,
+      0.056407186623904274,
+      0.033481544908332286,
+      0.009018936029937067
+    ],
+    "Pi_impact_by_round": [
+      0.0,
+      -0.296094845352511,
+      -0.2337175313139139,
+      -0.12039779998661226,
+      -0.028812002411330858,
+      0.032034688321093206,
+      0.06446744945919519,
+      0.07343397951015487
+    ],
+    "remaining_share": 0.2073579796713595,
+    "contraction": 1.0735638474654303,
+    "round_norms": [
+      0.002501851166845313,
+      0.0019237000192174163,
+      0.0011417184426191418,
+      0.0008398333189604256,
+      0.0008183391326393017,
+      0.0008105827114251368,
+      0.0007426505844020978,
+      0.00063316036581434
+    ]
+  }
+}

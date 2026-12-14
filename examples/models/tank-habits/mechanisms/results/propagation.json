@@ -1,0 +1,651 @@
+{
+  "T": 300,
+  "shocks": {
+    "eps_a": {
+      "baseline": {
+        "exogenous": {
+          "impact": 0.7000000000000001,
+          "peak": 0.7000000000000001,
+          "peak_period": 0,
+          "cumulative": 6.999999999999872,
+          "half_life": 7
+        },
+        "Y": {
+          "persistent_shock": {
+            "impact": 0.29743355452741516,
+            "peak": 0.4185321950443535,
+            "peak_period": 2,
+            "cumulative": 5.351726878123898,
+            "half_life": 8
+          },
+          "one_period_shock": {
+            "impact": -0.23848999169222926,
+            "t1": -0.10594412834073715,
+            "t4": -0.009287462927889767,
+            "persistence_t1": 0.4442288231426406,
+            "cumulative_20": -0.4291153990399584
+          }
+        },
+        "CR": {
+          "persistent_shock": {
+            "impact": 0.3989734217976586,
+            "peak": 0.4741766294051183,
+            "peak_period": 2,
+            "cumulative": 6.011036126808838,
+            "half_life": 8
+          },
+          "one_period_shock": {
+            "impact": 0.18460400330843407,
+            "t1": -0.09007564967775421,
+            "t4": -0.007896372080169838,
+            "persistence_t1": -0.4879398499677005,
+            "cumulative_20": 0.022530770172673416
+          }
+        },
+        "CH": {
+          "persistent_shock": {
+            "impact": -0.21026578183082587,
+            "peak": -0.21026578183082587,
+            "peak_period": 0,
+            "cumulative": 2.055180634443209,
+            "half_life": 1
+          },
+          "one_period_shock": {
+            "impact": -2.353959966633903,
+            "t1": -0.18528652164737366,
+            "t4": -0.01624291716576368,
+            "persistence_t1": 0.07871269022146041,
+            "cumulative_20": -2.6873462450265793
+          }
+        },
+        "Pi": {
+          "persistent_shock": {
+            "impact": -1.0484160575506143,
+            "peak": -1.0484160575506143,
+            "peak_period": 0,
+            "cumulative": -9.3929473976276,
+            "half_life": 6
+          },
+          "one_period_shock": {
+            "impact": -0.7744832764552342,
+            "t1": -0.04862793405815635,
+            "t4": -0.004262908590577702,
+            "persistence_t1": 0.06278758436298797,
+            "cumulative_20": -0.8619795811914562
+          }
+        }
+      },
+      "parent": {
+        "exogenous": {
+          "impact": 0.7000000000000001,
+          "peak": 0.7000000000000001,
+          "peak_period": 0,
+          "cumulative": 6.999999999999872,
+          "half_life": 7
+        },
+        "Y": {
+          "persistent_shock": {
+            "impact": 0.5653838678171504,
+            "peak": 0.5653838678171504,
+            "peak_period": 0,
+            "cumulative": 5.6538386781713665,
+            "half_life": 7
+          },
+          "one_period_shock": {
+            "impact": 0.13038416755814283,
+            "t1": 0.0,
+            "t4": 0.0,
+            "persistence_t1": 0.0,
+            "cumulative_20": 0.13038416755814283
+          }
+        },
+        "CR": {
+          "persistent_shock": {
+            "impact": 0.5653838678008936,
+            "peak": 0.5653838678008936,
+            "peak_period": 0,
+            "cumulative": 5.653838678008795,
+            "half_life": 7
+          },
+          "one_period_shock": {
+            "impact": 0.13038416755439355,
+            "t1": 0.0,
+            "t4": 0.0,
+            "persistence_t1": 0.0,
+            "cumulative_20": 0.13038416755439355
+          }
+        },
+        "CH": {
+          "persistent_shock": {
+            "impact": 0.29615160350335096,
+            "peak": 0.29615160350335096,
+            "peak_period": 0,
+            "cumulative": 2.9615160350333536,
+            "half_life": 7
+          },
+          "one_period_shock": {
+            "impact": -1.008847497378114,
+            "t1": 0.0,
+            "t4": 0.0,
+            "persistence_t1": -0.0,
+            "cumulative_20": -1.008847497378114
+          }
+        },
+        "Pi": {
+          "persistent_shock": {
+            "impact": -0.8480758018436048,
+            "peak": -0.8480758018436048,
+            "peak_period": 0,
+            "cumulative": -8.480758018435889,
+            "half_life": 7
+          },
+          "one_period_shock": {
+            "impact": -0.3911525026464159,
+            "t1": 0.0,
+            "t4": 0.0,
+            "persistence_t1": -0.0,
+            "cumulative_20": -0.3911525026464159
+          }
+        }
+      },
+      "no_habits": {
+        "exogenous": {
+          "impact": 0.7000000000000001,
+          "peak": 0.7000000000000001,
+          "peak_period": 0,
+          "cumulative": 6.999999999999872,
+          "half_life": 7
+        },
+        "Y": {
+          "persistent_shock": {
+            "impact": 0.5606186676018876,
+            "peak": 0.5606186676018876,
+            "peak_period": 0,
+            "cumulative": 5.606186676018755,
+            "half_life": 7
+          },
+          "one_period_shock": {
+            "impact": -0.10151796455140395,
+            "t1": 0.0,
+            "t4": 0.0,
+            "persistence_t1": -0.0,
+            "cumulative_20": -0.10151796455140395
+          }
+        },
+        "CR": {
+          "persistent_shock": {
+            "impact": 0.616371200531636,
+            "peak": 0.616371200531636,
+            "peak_period": 0,
+            "cumulative": 6.163712005316237,
+            "half_life": 7
+          },
+          "one_period_shock": {
+            "impact": 0.21908922129430494,
+            "t1": 0.0,
+            "t4": 0.0,
+            "persistence_t1": 0.0,
+            "cumulative_20": 0.21908922129430494
+          }
+        },
+        "CH": {
+          "persistent_shock": {
+            "impact": 0.28185600285641843,
+            "peak": 0.28185600285641843,
+            "peak_period": 0,
+            "cumulative": 2.8185600285640797,
+            "half_life": 7
+          },
+          "one_period_shock": {
+            "impact": -1.7045538937624332,
+            "t1": 0.0,
+            "t4": 0.0,
+            "persistence_t1": -0.0,
+            "cumulative_20": -1.7045538937624332
+          }
+        },
+        "Pi": {
+          "persistent_shock": {
+            "impact": -0.8780963568088027,
+            "peak": -0.8780963568088027,
+            "peak_period": 0,
+            "cumulative": -8.780963568087916,
+            "half_life": 7
+          },
+          "one_period_shock": {
+            "impact": -0.5503986018373148,
+            "t1": 0.0,
+            "t4": 0.0,
+            "persistence_t1": -0.0,
+            "cumulative_20": -0.5503986018373148
+          }
+        }
+      },
+      "no_hand_to_mouth": {
+        "exogenous": {
+          "impact": 0.7000000000000001,
+          "peak": 0.7000000000000001,
+          "peak_period": 0,
+          "cumulative": 6.999999999999872,
+          "half_life": 7
+        },
+        "Y": {
+          "persistent_shock": {
+            "impact": 0.3192006201758657,
+            "peak": 0.43524499647007503,
+            "peak_period": 2,
+            "cumulative": 5.49880905253823,
+            "half_life": 8
+          },
+          "one_period_shock": {
+            "impact": 0.06699391873018323,
+            "t1": 0.02810458796352467,
+            "t4": 0.0020749266274462507,
+            "persistence_t1": 0.419509539018241,
+            "cumulative_20": 0.11540916057016332
+          }
+        },
+        "CR": {
+          "persistent_shock": {
+            "impact": 0.3192006201844066,
+            "peak": 0.43524499648172077,
+            "peak_period": 2,
+            "cumulative": 5.498809052685353,
+            "half_life": 8
+          },
+          "one_period_shock": {
+            "impact": 0.06699391873197569,
+            "t1": 0.028104587964276628,
+            "t4": 0.0020749266275017666,
+            "persistence_t1": 0.4195095390182411,
+            "cumulative_20": 0.11540916057325114
+          }
+        },
+        "CH": {
+          "persistent_shock": {
+            "impact": -0.12319751924009026,
+            "peak": 0.20530172327944057,
+            "peak_period": 3,
+            "cumulative": 2.4964271576602948,
+            "half_life": 9
+          },
+          "one_period_shock": {
+            "impact": -1.1320243249872894,
+            "t1": 0.04542443311759073,
+            "t4": 0.003353629163133972,
+            "persistence_t1": -0.04012672882987807,
+            "cumulative_20": -1.0537725136571814
+          }
+        },
+        "Pi": {
+          "persistent_shock": {
+            "impact": -0.9534026252753385,
+            "peak": -0.9534026252753385,
+            "peak_period": 0,
+            "cumulative": -8.699213716680372,
+            "half_life": 6
+          },
+          "one_period_shock": {
+            "impact": -0.4016109776529235,
+            "t1": 0.010170813836641179,
+            "t4": 0.0007508984824767689,
+            "persistence_t1": -0.025325039410229733,
+            "cumulative_20": -0.3840899091266926
+          }
+        }
+      }
+    },
+    "eps_m": {
+      "baseline": {
+        "exogenous": {
+          "impact": 1.0,
+          "peak": 1.0,
+          "peak_period": 0,
+          "cumulative": 2.0,
+          "half_life": 1
+        },
+        "Y": {
+          "persistent_shock": {
+            "impact": -0.19759086281706897,
+            "peak": -0.19759086281706897,
+            "peak_period": 0,
+            "cumulative": -0.7110511341532963,
+            "half_life": 3
+          },
+          "one_period_shock": {
+            "impact": -0.16644842966976625,
+            "t1": -0.07394119002614088,
+            "t4": -0.006481964333154827,
+            "persistence_t1": 0.44422882314264084,
+            "cumulative_20": -0.29949090865620376
+          }
+        },
+        "CR": {
+          "persistent_shock": {
+            "impact": -0.07903634512733147,
+            "peak": -0.11414656771076236,
+            "peak_period": 1,
+            "cumulative": -0.42663068050197017,
+            "half_life": 3
+          },
+          "one_period_shock": {
+            "impact": -0.06657937186833107,
+            "t1": -0.06286616194651277,
+            "t4": -0.0055110854904494655,
+            "persistence_t1": 0.9442288231682084,
+            "cumulative_20": -0.17969453848615222
+          }
+        },
+        "CH": {
+          "persistent_shock": {
+            "impact": -0.7903634512404394,
+            "peak": -0.7903634512404394,
+            "peak_period": 0,
+            "cumulative": -2.1331534023346115,
+            "half_life": 2
+          },
+          "one_period_shock": {
+            "impact": -0.6657937186556159,
+            "t1": -0.12931633041850374,
+            "t4": -0.01133635854617517,
+            "persistence_t1": 0.19422882312500916,
+            "cumulative_20": -0.8984727594747393
+          }
+        },
+        "Pi": {
+          "persistent_shock": {
+            "impact": -0.4820055728989675,
+            "peak": -0.4820055728989675,
+            "peak_period": 0,
+            "cumulative": -1.1089939495551895,
+            "half_life": 2
+          },
+          "one_period_shock": {
+            "impact": -0.2050483515102353,
+            "t1": -0.03393871249956021,
+            "t4": -0.002975195880098368,
+            "persistence_t1": 0.16551565642733834,
+            "cumulative_20": -0.2661143208698461
+          }
+        }
+      },
+      "parent": {
+        "exogenous": {
+          "impact": 1.0,
+          "peak": 1.0,
+          "peak_period": 0,
+          "cumulative": 2.0,
+          "half_life": 1
+        },
+        "Y": {
+          "persistent_shock": {
+            "impact": -0.25908127600402175,
+            "peak": -0.25908127600402175,
+            "peak_period": 0,
+            "cumulative": -0.5181625520080436,
+            "half_life": 1
+          },
+          "one_period_shock": {
+            "impact": -0.18083042300000698,
+            "t1": 0.0,
+            "t4": 0.0,
+            "persistence_t1": -0.0,
+            "cumulative_20": -0.18083042300000698
+          }
+        },
+        "CR": {
+          "persistent_shock": {
+            "impact": -0.25908127599657166,
+            "peak": -0.25908127599657166,
+            "peak_period": 0,
+            "cumulative": -0.5181625519931433,
+            "half_life": 1
+          },
+          "one_period_shock": {
+            "impact": -0.18083042299480712,
+            "t1": 0.0,
+            "t4": 0.0,
+            "persistence_t1": -0.0,
+            "cumulative_20": -0.18083042299480712
+          }
+        },
+        "CH": {
+          "persistent_shock": {
+            "impact": -0.7772438280742698,
+            "peak": -0.7772438280742698,
+            "peak_period": 0,
+            "cumulative": -1.5544876561485397,
+            "half_life": 1
+          },
+          "one_period_shock": {
+            "impact": -0.5424912690434378,
+            "t1": 0.0,
+            "t4": 0.0,
+            "persistence_t1": -0.0,
+            "cumulative_20": -0.5424912690434378
+          }
+        },
+        "Pi": {
+          "persistent_shock": {
+            "impact": -0.35229680993420215,
+            "peak": -0.35229680993420215,
+            "peak_period": 0,
+            "cumulative": -0.7045936198684043,
+            "half_life": 1
+          },
+          "one_period_shock": {
+            "impact": -0.12417539768107146,
+            "t1": 0.0,
+            "t4": 0.0,
+            "persistence_t1": -0.0,
+            "cumulative_20": -0.12417539768107146
+          }
+        }
+      },
+      "no_habits": {
+        "exogenous": {
+          "impact": 1.0,
+          "peak": 1.0,
+          "peak_period": 0,
+          "cumulative": 2.0,
+          "half_life": 1
+        },
+        "Y": {
+          "persistent_shock": {
+            "impact": -0.3268195333936046,
+            "peak": -0.3268195333936046,
+            "peak_period": 0,
+            "cumulative": -0.6536390667872094,
+            "half_life": 2
+          },
+          "one_period_shock": {
+            "impact": -0.25445014748560635,
+            "t1": 0.0,
+            "t4": 0.0,
+            "persistence_t1": -0.0,
+            "cumulative_20": -0.25445014748560635
+          }
+        },
+        "CR": {
+          "persistent_shock": {
+            "impact": -0.19609172000919148,
+            "peak": -0.19609172000919148,
+            "peak_period": 0,
+            "cumulative": -0.392183440018383,
+            "half_life": 1
+          },
+          "one_period_shock": {
+            "impact": -0.152670088470365,
+            "t1": 0.0,
+            "t4": 0.0,
+            "persistence_t1": -0.0,
+            "cumulative_20": -0.152670088470365
+          }
+        },
+        "CH": {
+          "persistent_shock": {
+            "impact": -0.9804586002592823,
+            "peak": -0.9804586002592823,
+            "peak_period": 0,
+            "cumulative": -1.9609172005185649,
+            "half_life": 2
+          },
+          "one_period_shock": {
+            "impact": -0.7633504425179117,
+            "t1": 0.0,
+            "t4": 0.0,
+            "persistence_t1": -0.0,
+            "cumulative_20": -0.7633504425179117
+          }
+        },
+        "Pi": {
+          "persistent_shock": {
+            "impact": -0.4444067931677321,
+            "peak": -0.4444067931677321,
+            "peak_period": 0,
+            "cumulative": -0.8888135863354641,
+            "half_life": 2
+          },
+          "one_period_shock": {
+            "impact": -0.17472971488891126,
+            "t1": 0.0,
+            "t4": 0.0,
+            "persistence_t1": -0.0,
+            "cumulative_20": -0.17472971488891126
+          }
+        }
+      },
+      "no_hand_to_mouth": {
+        "exogenous": {
+          "impact": 1.0,
+          "peak": 1.0,
+          "peak_period": 0,
+          "cumulative": 2.0,
+          "half_life": 1
+        },
+        "Y": {
+          "persistent_shock": {
+            "impact": -0.1364364986926123,
+            "peak": -0.1364364986926123,
+            "peak_period": 0,
+            "cumulative": -0.4700731807439628,
+            "half_life": 3
+          },
+          "one_period_shock": {
+            "impact": -0.09291418498233008,
+            "t1": -0.03897838691019288,
+            "t4": -0.0028777256225861626,
+            "persistence_t1": 0.41950953901824123,
+            "cumulative_20": -0.16006151449445538
+          }
+        },
+        "CR": {
+          "persistent_shock": {
+            "impact": -0.1364364986962628,
+            "peak": -0.1364364986962628,
+            "peak_period": 0,
+            "cumulative": -0.47007318075653987,
+            "half_life": 3
+          },
+          "one_period_shock": {
+            "impact": -0.09291418498481606,
+            "t1": -0.03897838691123575,
+            "t4": -0.0028777256226631552,
+            "persistence_t1": 0.41950953901824095,
+            "cumulative_20": -0.16006151449873796
+          }
+        },
+        "CH": {
+          "persistent_shock": {
+            "impact": -0.5457459947512281,
+            "peak": -0.5457459947512281,
+            "peak_period": 0,
+            "cumulative": -1.4102195421490682,
+            "half_life": 2
+          },
+          "one_period_shock": {
+            "impact": -0.37165673991623055,
+            "t1": -0.06299936264966968,
+            "t4": -0.004651164259856621,
+            "persistence_t1": 0.16950953900060955,
+            "cumulative_20": -0.4801845497673108
+          }
+        },
+        "Pi": {
+          "persistent_shock": {
+            "impact": -0.3188944385550217,
+            "peak": -0.3188944385550217,
+            "peak_period": 0,
+            "cumulative": -0.7091539636964858,
+            "half_life": 2
+          },
+          "one_period_shock": {
+            "impact": -0.10967048884190933,
+            "t1": -0.014105950154140756,
+            "t4": -0.0010414246819146558,
+            "persistence_t1": 0.12862120250484677,
+            "cumulative_20": -0.13397054223467858
+          }
+        }
+      }
+    }
+  },
+  "parent": {},
+  "modes": [
+    {
+      "eigenvalue": "0.9",
+      "modulus": 0.9,
+      "half_life": 6.578813478960585,
+      "period": null,
+      "owners": {
+        "A": 1.0,
+        "C": 4.904771874767087e-17,
+        "m": 2.2510288056117217e-32
+      }
+    },
+    {
+      "eigenvalue": "0.5000000000000009",
+      "modulus": 0.5000000000000009,
+      "half_life": 1.0000000000000027,
+      "period": null,
+      "owners": {
+        "m": 0.9999999999999905,
+        "C": 9.521525106171699e-15,
+        "A": 1.9937464754402174e-31
+      }
+    },
+    {
+      "eigenvalue": "0.44422882303730254",
+      "modulus": 0.44422882303730254,
+      "half_life": 0.8542444602633068,
+      "period": null,
+      "owners": {
+        "C": 0.9999999999999905,
+        "m": 9.5215251061717e-15,
+        "A": 4.904771874767065e-17
+      }
+    }
+  ],
+  "modes_parent": [
+    {
+      "eigenvalue": "0.9",
+      "modulus": 0.9,
+      "half_life": 6.578813478960585,
+      "owners": {
+        "A": 1.0,
+        "CR": 0.0,
+        "CH": 0.0
+      }
+    },
+    {
+      "eigenvalue": "0.4999999999999998",
+      "modulus": 0.4999999999999998,
+      "half_life": 0.9999999999999993,
+      "owners": {
+        "m": 1.0,
+        "CR": 0.0,
+        "CH": 0.0
+      }
+    }
+  ]
+}

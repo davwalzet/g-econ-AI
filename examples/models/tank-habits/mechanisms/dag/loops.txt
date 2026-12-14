@@ -1,0 +1,17 @@
+Feedback loops of 'TANK-H: behavioral DAG'
+  Each loop runs from an unknown through the blocks that use it to an equilibrium
+  condition, which determines an unknown (=[t = 0]=>). An unknown entering its own
+  condition unshifted (the -u of F - u = 0) is how the condition determines it, not
+  a loop, so that edge is left out.
+
+  1. [1 condition] Y --> ricardian -[CR]-> aggregation -[C]-> goods_market =[goods = 0]=> Y
+  2. [1 condition] Y --> labor_demand -[N]-> hand_to_mouth -[CH]-> aggregation -[C]-> goods_market =[goods = 0]=> Y
+  3. [1 condition] Y -[Y, Y(-1)]-> union -[W]-> hand_to_mouth -[CH]-> aggregation -[C]-> goods_market =[goods = 0]=> Y
+  4. [1 condition] Y --> labor_demand -[N]-> union -[W]-> hand_to_mouth -[CH]-> aggregation -[C]-> goods_market =[goods = 0]=> Y
+  5. [1 condition] Y --> policy -[R]-> fisher -[rr]-> ricardian -[CR]-> aggregation -[C]-> goods_market =[goods = 0]=> Y
+  6. [2 conditions] Y --> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi -[Pi(+1)]-> fisher -[rr]-> ricardian -[CR]-> aggregation -[C]-> goods_market =[goods = 0]=> Y
+  7. [2 conditions] Y --> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi --> policy -[R]-> fisher -[rr]-> ricardian -[CR]-> aggregation -[C]-> goods_market =[goods = 0]=> Y
+  8. [2 conditions] Y -[Y, Y(-1)]-> union -[W]-> marginal_cost -[MC]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi -[Pi(+1)]-> fisher -[rr]-> ricardian -[CR]-> aggregation -[C]-> goods_market =[goods = 0]=> Y
+  9. [2 conditions] Y --> labor_demand -[N]-> union -[W]-> marginal_cost -[MC]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi -[Pi(+1)]-> fisher -[rr]-> ricardian -[CR]-> aggregation -[C]-> goods_market =[goods = 0]=> Y
+ 10. [2 conditions] Y -[Y, Y(-1)]-> union -[W]-> marginal_cost -[MC]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi --> policy -[R]-> fisher -[rr]-> ricardian -[CR]-> aggregation -[C]-> goods_market =[goods = 0]=> Y
+ 11. [2 conditions] Y --> labor_demand -[N]-> union -[W]-> marginal_cost -[MC]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi --> policy -[R]-> fisher -[rr]-> ricardian -[CR]-> aggregation -[C]-> goods_market =[goods = 0]=> Y

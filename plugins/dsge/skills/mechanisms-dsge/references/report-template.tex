@@ -1,0 +1,213 @@
+% Report on the mechanisms of a DSGE model: template for the mechanisms-dsge skill (step 9).
+% Readers are economists who know the model class but not this analysis. Write it like the
+% mechanisms section of a paper: each finding in words, backed by a number, a figure or a
+% table, with the economics behind it. Use equations where they explain, economic names
+% for channels ("income", "real rate"), and never code names.
+% Replace every <...> placeholder. Delete a section that does not apply (beyond first
+% order, for a first-order analysis) instead of leaving it empty.
+% Numbers and tables are generated, never typed: code/make_tables.py writes numbers.tex
+% (cite a number with \val{key}) and tables/*.tex from results/; code/make_figures.py
+% writes figures/; analyses/structure.py writes figures/dag-behavioral.tex with dag.py.
+% Compile in mechanisms/report/:  latexmk -pdf report.tex   (or: tectonic report.tex)
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+% Generated numbers: numbers.tex holds lines such as \setval{q1.C.impact.total}{$-0.31$}.
+% A key missing from it prints ?? and a warning, like an undefined reference. \val is
+% robust, so it also works in captions.
+\newcommand{\setval}[2]{\expandafter\def\csname val@#1\endcsname{#2}}
+\DeclareRobustCommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname
+  \else\textbf{??}\PackageWarning{report}{No value for #1 in numbers.tex}\fi}
+\InputIfFileExists{numbers.tex}{}{\PackageWarning{report}{numbers.tex not found:
+  run code/run_all.py}}
+
+\title{<Model name>: the mechanisms}
+\author{<Prepared with the mechanisms-dsge skill>}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+<Three to five sentences: the questions, the mechanisms that answer them with their
+sizes, and what the model's modifications add relative to its parent.>
+\end{abstract}
+
+\section{Introduction}
+<The questions this report answers, and why they matter for this model. Then the
+findings, one item each, every one with its number.>
+\begin{itemize}
+  \item <After a monetary tightening, consumption falls by \val{q1.C.impact.total.abs}\% on
+        impact. The higher real rate alone, at constant income and inflation, would lower
+        it by \val{q1.C.impact.direct.abs}\%; the general-equilibrium responses of income
+        and inflation dampen this.>
+\end{itemize}
+
+\section{The model}\label{sec:model}
+<The model in a paragraph: its agents, frictions and policy. Its parent and the
+modifications from it, as in the Ancestry section of \texttt{model.tex}. The equations
+the mechanisms run through, numbered as in \texttt{model.tex}, which has the full
+specification; the solution is documented in \texttt{solution/report/report.pdf}.>
+\begin{align}
+  <\text{equation}> \label{eq:<label>}
+\end{align}
+
+\begin{table}[ht]
+  \centering
+  \caption{Parameters that govern the mechanisms}
+  \begin{tabular}{llll}
+    \toprule
+    Parameter & Meaning & Value & What it governs \\
+    \midrule
+    <$\kappa$> & <slope of the Phillips curve> & <\val{param.kappa}> &
+      <how much inflation responds to marginal cost> \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\noindent Units: <responses are percent deviations from the steady state; inflation and
+interest rates are in annualized percentage points; periods are quarters. Shocks are one
+standard deviation unless stated otherwise.>
+
+\section{What a mechanism is}\label{sec:definition}
+A mechanism is a chain of decisions. An impulse changes what some agent takes as given;
+the agent changes its choices; through the markets, those choices change what other
+agents take as given. Section~\ref{sec:structure} describes the model by these decisions,
+and a mechanism's size is how much of a response travels along it. At first order, every
+response splits exactly into a direct effect and one general-equilibrium channel for each
+variable that agents take as given and equilibrium determines:
+\begin{equation}
+  d\mathbf{y} \;=\; \underbrace{\mathbf{G}^{y,Z}\, d\mathbf{Z}}_{\text{direct effect}}
+  \;+\; \sum_{u} \underbrace{\mathbf{G}^{y,u}\, d\mathbf{u}}_{\text{channel } u},
+  \label{eq:decomposition}
+\end{equation}
+where bold letters are whole paths, $d\mathbf{Z}$ is the impulse, $d\mathbf{u}$ the
+equilibrium path of <income, inflation, \ldots>, and $\mathbf{G}^{y,\cdot}$ the response
+of $y$ along the agents' decision rules with everything else held fixed. The direct effect
+is the partial-equilibrium answer: what the impulse does if nothing that agents take as
+given moves, except through the impulse itself. Equation~\eqref{eq:decomposition} is
+accounting: it holds the equilibrium paths fixed. The counterfactuals of
+Section~\ref{sec:counterfactuals} instead remove a channel and solve the model again; the
+two differ by the feedback the channel sets off. <Name any other decomposition used:
+what each agent's choice responds to (by input), the share due to anticipation of future
+changes, and the rounds of feedback.> The equilibrium selection itself (the stable root,
+determinacy) is not a mechanism: it picks the equilibrium whose mechanisms we describe.
+
+\section{The structure of the model}\label{sec:structure}
+Figure~\ref{fig:dag} shows the model as its agents' decisions. <Walk through it: who
+takes what as given, and which equilibrium condition determines which variable.>
+\begin{figure}[ht]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/dag-behavioral.tex}}
+  \caption{The model as a graph of decisions. Orange: exogenous impulses; blue: variables
+    that agents take as given and equilibrium determines; grey: decision rules,
+    technology and policy rules; green: equilibrium conditions, each labeled with the
+    variable it determines. Arrows carry the variables passed, with time shifts.}
+  \label{fig:dag}
+\end{figure}
+
+<The causal structure in words: which parts of the model are recursive, determined
+without feedback from the rest, and which are simultaneous; what the order says can move
+what; how it differs from the parent (sticky prices, for example, merge the nominal and
+the real parts into one simultaneous block). Then the feedback loops that carry sizable
+parts of the responses, each with its economic name, such as the Keynesian multiplier
+from output to consumption and back.>
+
+\section{The building blocks}\label{sec:blocks}
+<For each decision rule that matters for the answers: what the agent takes as given, the
+rule in closed form, the few statistics that govern its response with the parameters
+behind them and their values here. Then small closed-form results for the whole model
+(limits, special cases) that give the intuition the numbers confirm.>
+\begin{equation}
+  <\hat c_t = -\sigma^{-1} \textstyle\sum_{k \ge 0} r_{t+k}> \label{eq:<label>}
+\end{equation}
+
+\section{<Question 1 in words: how a monetary tightening reaches consumption>}\label{sec:q1}
+<One section per question. Start with the total response, then the decomposition: the
+channels that carry it, their sizes at the horizons the question cares about, and why,
+connecting each to the building blocks. Then, where they help the story, what each
+agent's choice responds to, the role of anticipation, and the rounds of feedback. Report
+levels next to any share, and say so where components offset.>
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{<q1-decomposition.pdf>}
+  \caption{<Response of consumption to a one-standard-deviation monetary policy shock
+    (\val{q1.shock.size}), split into the direct effect of the shock and the channels
+    through each equilibrium variable. Bars: components; line: total. Percent deviation
+    from steady state; quarters.>}
+  \label{fig:q1}
+\end{figure}
+
+\begin{table}[ht]
+  \centering
+  \caption{<Decomposition of the responses to a monetary policy shock: impact, peak and
+    20-quarter cumulative response, percent deviation from steady state.>}
+  \input{tables/q1-decomposition.tex}
+  \label{tab:q1}
+\end{table}
+
+\section{Counterfactuals}\label{sec:counterfactuals}
+<Each counterfactual: what is changed, why this is the right version of the question (a
+rule that holds the real rate on the shock's path, for example, rather than an
+interest-rate peg, which would leave the equilibrium indeterminate), and the result next
+to the baseline. Contrast it with the accounting of the previous sections: a channel that
+carries little of the response can still matter once the model is solved without it.>
+
+\section{What the modifications add}\label{sec:ladder}
+<The parent, and how each modification is switched off. The calibration policy (other
+parameters held fixed, or recalibrated to the same targets) and what it means for the
+comparison. The ladder from the parent to the full model in the order of
+\texttt{model.tex}, then the Shapley values, which do not depend on the order, with the
+interactions where they are large.>
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{<shapley.pdf>}
+  \caption{<Contribution of each modification to the impact response of consumption,
+    relative to the parent. Shapley values: they add up to the difference between the
+    full model and the parent, marked by the line.>}
+  \label{fig:shapley}
+\end{figure}
+
+\section{Propagation}\label{sec:propagation}
+<How much of the persistence of each response comes from the shock process and how much
+from the model's internal dynamics: responses to a one-period shock, half-lives of the
+responses against the shock's, and the state variables behind the slow modes of the
+solution.>
+
+\section{Beyond first order}\label{sec:nonlinear}
+<Only if the analysis went beyond first order: state dependence, asymmetries in sign and
+size, the risk channel, occasionally binding constraints. Otherwise delete this section.>
+
+\section{Robustness}\label{sec:robustness}
+<How the findings depend on the parameters, over the ranges where the solver was
+validated: which findings hold everywhere, and which change, with the thresholds.>
+
+\section{Conclusion}
+<The mechanisms in one paragraph: the model's story in words, with the two or three
+numbers that matter.>
+
+\appendix
+\section{Validation and reproduction}\label{sec:validation}
+<The description of the model by decisions reproduces the solver: its steady state, and
+its impulse responses to within the largest relative difference reported below. Every
+decomposition adds up; every counterfactual model is well posed; the closed forms match
+the numerical derivatives. Everything is reproduced by
+\texttt{python models/<model-name>/mechanisms/code/run\_all.py}.>
+\begin{table}[ht]
+  \centering
+  \caption{Validation checks}
+  \input{tables/validation.tex}
+  \label{tab:validation}
+\end{table}
+
+\begin{thebibliography}{99}
+  \bibitem{<key>} <Authors (year). Title. Journal, volume, pages.>
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tank-habits"
+version = "0.1.0"
+description = "Solver for the TANK-H model (dsge plugin, dev-solve-dsge)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "sympy==1.14.0",
+    "pandas==3.1.2",
+    "matplotlib==3.11.2",
+    "pytest==9.2.0",
+]
+
+[tool.setuptools]
+packages = ["tank_habits"]

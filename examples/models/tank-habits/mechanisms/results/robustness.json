@@ -1,0 +1,3977 @@
+{
+  "design": {
+    "one_at_a_time": "5 points over each validated range, plus the default; the other parameters at their defaults; chi held fixed",
+    "joint": "lam in 0..0.4, h in 0..0.8 (beyond the validated ranges), solver only: determinacy and the impact response of Y to eps_m"
+  },
+  "dropped_indeterminate": {
+    "one_at_a_time": 0,
+    "of": 59
+  },
+  "real_rate_rule_ill_posed_at": [
+    [
+      "lam",
+      0.3
+    ],
+    [
+      "h",
+      0.7
+    ],
+    [
+      "phi",
+      2.6
+    ],
+    [
+      "phi",
+      3.8
+    ]
+  ],
+  "real_rate_rule_output_rises_at": [
+    [
+      "phi",
+      5.0
+    ]
+  ],
+  "findings": {
+    "F1_htm_amplifies_monetary": {
+      "finding": "the hand-to-mouth Keynesian cross amplifies the output response to a monetary shock on impact (its channel has the sign of the total)",
+      "holds_one_at_a_time": true,
+      "fails_at": [],
+      "not_applicable_at": [
+        [
+          "lam",
+          0.0
+        ]
+      ]
+    },
+    "F2_policy_inflation_dampens": {
+      "finding": "policy's response to inflation dampens the output response to a monetary shock on impact (its channel has the opposite sign of the total)",
+      "holds_one_at_a_time": true,
+      "fails_at": [],
+      "not_applicable_at": []
+    },
+    "F3_kmv_real_rate_largest": {
+      "finding": "the real rate is the largest input of the Ricardian decision rule on impact after a monetary shock (larger in absolute value than income and the habit stock); it does not apply where the impact response of C^R is mostly cancellation (|total| below a quarter of the sum of the inputs' absolute values), which happens at s_H chi0 = 1, where the goods market forces c^R_0 = 0",
+      "holds_one_at_a_time": true,
+      "fails_at": [],
+      "not_applicable_at": [
+        [
+          "lam",
+          0.3
+        ]
+      ]
+    },
+    "F4_technology_sign_under_fixed_real_rate": {
+      "finding": "under a fixed real rate, a positive technology shock moves output on impact by -s_H (1 + phi) a_0 / (1 - s_H chi0): down when s_H chi0 < 1, up when s_H chi0 > 1 (the inverted aggregate-demand logic); the counterfactual is ill-posed where s_H chi0 = 1 or the backward root h[(1 - lam) - s_H/(1 - h)]/(1 - s_H chi0) is explosive, and horizon_check finds exactly those points",
+      "holds_one_at_a_time": true,
+      "fails_at": [],
+      "not_applicable_at": [
+        [
+          "lam",
+          0.0
+        ]
+      ]
+    },
+    "F5_habits_dampen_impact": {
+      "finding": "habits dampen the impact response of output to a monetary shock (Shapley value of the opposite sign of the response)",
+      "holds_one_at_a_time": true,
+      "fails_at": [],
+      "not_applicable_at": [
+        [
+          "h",
+          0.0
+        ]
+      ]
+    },
+    "F6_htm_amplifies_cumulative": {
+      "finding": "hand-to-mouth households amplify the 20-quarter cumulative output response to a monetary shock (Shapley value of the sign of the response)",
+      "holds_one_at_a_time": true,
+      "fails_at": [],
+      "not_applicable_at": [
+        [
+          "lam",
+          0.0
+        ]
+      ]
+    }
+  },
+  "joint_finding": {
+    "finding": "wherever the baseline is determinate on the joint grid, a monetary tightening lowers output on impact; where s_H chi0 > 1, Ricardian consumption rises on impact instead, as the impact identity (1 - s_H chi0) y_0 = (1 - s_H) c^R_0 requires",
+    "output_falls_everywhere": true,
+    "CR_sign_follows_s_H_chi0": true,
+    "max_impact_identity_error": 1.249000902703301e-16,
+    "determinate_points": 67,
+    "of": 81,
+    "determinate_with_s_H_chi0_above_1": [
+      [
+        0.25,
+        0.7
+      ],
+      [
+        0.3,
+        0.6
+      ],
+      [
+        0.35,
+        0.4
+      ],
+      [
+        0.4,
+        0.1
+      ],
+      [
+        0.4,
+        0.2
+      ]
+    ],
+    "indeterminate": [
+      [
+        0.2,
+        0.8
+      ],
+      [
+        0.25,
+        0.8
+      ],
+      [
+        0.3,
+        0.7
+      ],
+      [
+        0.3,
+        0.8
+      ],
+      [
+        0.35,
+        0.5
+      ],
+      [
+        0.35,
+        0.6
+      ],
+      [
+        0.35,
+        0.7
+      ],
+      [
+        0.35,
+        0.8
+      ],
+      [
+        0.4,
+        0.3
+      ],
+      [
+        0.4,
+        0.4
+      ],
+      [
+        0.4,
+        0.5
+      ],
+      [
+        0.4,
+        0.6
+      ],
+      [
+        0.4,
+        0.7
+      ],
+      [
+        0.4,
+        0.8
+      ]
+    ],
+    "holds": true
+  },
+  "one_at_a_time": {
+    "lam": [
+      {
+        "value": 0.0,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.0,
+        "q1": {
+          "Y_impact": -0.1364364986926123,
+          "Y_cumulative": -0.4700715991163693,
+          "CR_impact": -0.1364364986962628,
+          "channels_impact": {
+            "shock_rate": -0.2500000000407181,
+            "policy_inflation": 0.13296636821961916,
+            "fisher": -0.04878244064738414,
+            "policy_output": 0.029379573772220266,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.0
+          },
+          "kmv_impact": {
+            "rr": -0.1341029965785654,
+            "IR": -0.004620796267358872,
+            "Y": 0.0022872941571418213
+          }
+        },
+        "q2": {
+          "Y_impact": 0.3192006201758657,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.1158481241053528,
+          "real_rate_rule_backward_root": 0.5,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": 3.299366478085527e-10,
+          "Y_impact_real_rate_rule_closed_form": -0.0
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": 0.0,
+            "Y_cumulative": 0.0
+          },
+          "habits": {
+            "Y_impact": 0.12264477731140946,
+            "Y_cumulative": 0.04809045873335671
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": null,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": null,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": null
+        }
+      },
+      {
+        "value": 0.075,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.25000000000000006,
+        "q1": {
+          "Y_impact": -0.1530281542316629,
+          "Y_cumulative": -0.5330389469204841,
+          "CR_impact": -0.12242252335851482,
+          "channels_impact": {
+            "shock_rate": -0.23750000004562116,
+            "policy_inflation": 0.14443898007165767,
+            "fisher": -0.05335939645821877,
+            "policy_output": 0.031649300783574634,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.03825703855656832
+          },
+          "kmv_impact": {
+            "rr": -0.1204443603454684,
+            "IR": -0.004536782795156329,
+            "Y": 0.0025586197647978585
+          }
+        },
+        "q2": {
+          "Y_impact": 0.3131826178327801,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.1160039432986866,
+          "real_rate_rule_backward_root": 0.5333333333333333,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.11666666617858705,
+          "Y_impact_real_rate_rule_closed_form": -0.1166666666666667
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.017909788002249932,
+            "Y_cumulative": -0.050711576030332606
+          },
+          "habits": {
+            "Y_impact": 0.12396290977460878,
+            "Y_cumulative": 0.03583468695957448
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.15,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.5,
+        "q1": {
+          "Y_impact": -0.17632016379339194,
+          "Y_cumulative": -0.6243192681971217,
+          "CR_impact": -0.1007543792976105,
+          "channels_impact": {
+            "shock_rate": -0.22500000007550414,
+            "policy_inflation": 0.16228991272533833,
+            "fisher": -0.06056809224120719,
+            "policy_output": 0.03511809770596377,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.088160081893591
+          },
+          "kmv_impact": {
+            "rr": -0.09933125774996186,
+            "IR": -0.004372768782549568,
+            "Y": 0.002949647252938741
+          }
+        },
+        "q2": {
+          "Y_impact": 0.30493904008674205,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.1162399591723065,
+          "real_rate_rule_backward_root": 0.6,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.3499999986944656,
+          "Y_impact_real_rate_rule_closed_form": -0.35000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.042452485384968056,
+            "Y_cumulative": -0.12214509727386974
+          },
+          "habits": {
+            "Y_impact": 0.12521359759559786,
+            "Y_cumulative": 0.01598788692647407
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.2,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19759086281706897,
+          "Y_cumulative": -0.7110480090259788,
+          "CR_impact": -0.07903634512733147,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.18021151683867234,
+            "fisher": -0.06792374081096984,
+            "policy_output": 0.03851526973481032,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.1317272418734066
+          },
+          "kmv_impact": {
+            "rr": -0.07817867496483465,
+            "IR": -0.004176602266073972,
+            "Y": 0.0033189321199900202
+          }
+        },
+        "q2": {
+          "Y_impact": 0.29743355452741516,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06444631075701976,
+            "Y_cumulative": -0.18822639774415123
+          },
+          "habits": {
+            "Y_impact": 0.12593672394397254,
+            "Y_cumulative": -0.004659553432101504
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.225,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.75,
+        "q1": {
+          "Y_impact": -0.210623388154623,
+          "Y_cumulative": -0.7660121237248181,
+          "CR_impact": -0.06480719639672512,
+          "channels_impact": {
+            "shock_rate": -0.2124999999888136,
+            "policy_inflation": 0.19196446385436103,
+            "fisher": -0.07281489738690708,
+            "policy_output": 0.040694586449020465,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.15796754111040368
+          },
+          "kmv_impact": {
+            "rr": -0.06432574076483272,
+            "IR": -0.004033348403941977,
+            "Y": 0.003551892757438008
+          }
+        },
+        "q2": {
+          "Y_impact": 0.2927761830293166,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.1175166024695822,
+          "real_rate_rule_backward_root": 0.8,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -1.0499999864754137,
+          "Y_impact_real_rate_rule_closed_form": -1.05
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.07781103044611916,
+            "Y_cumulative": -0.2294053560718205
+          },
+          "habits": {
+            "Y_impact": 0.1262689182955179,
+            "Y_cumulative": -0.018444709803271564
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.3,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 1.0000000000000002,
+        "q1": {
+          "Y_impact": -0.26263994795897116,
+          "Y_cumulative": -1.003155476767859,
+          "CR_impact": 8.197325341667098e-11,
+          "channels_impact": {
+            "shock_rate": -0.2000000000159211,
+            "policy_inflation": 0.24574259104637758,
+            "fisher": -0.09590071169441375,
+            "policy_output": 0.05015812072543719,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.26263994794972106
+          },
+          "kmv_impact": {
+            "rr": -0.001299243576505513,
+            "IR": -0.0032481091349585577,
+            "Y": 0.004547352801647936
+          }
+        },
+        "q2": {
+          "Y_impact": 0.27298315480412594,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": false,
+          "real_rate_rule_smin_ratio": "inf",
+          "real_rate_rule_backward_root": "inf",
+          "real_rate_rule_well_posed_closed_form": false
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.13146651120554576,
+            "Y_cumulative": -0.40327138157499526
+          },
+          "habits": {
+            "Y_impact": 0.12790783925059634,
+            "Y_cumulative": -0.08172203734313771
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": null,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      }
+    ],
+    "h": [
+      {
+        "value": 0.0,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.5,
+        "q1": {
+          "Y_impact": -0.3268195333936046,
+          "Y_cumulative": -0.653638443428419,
+          "CR_impact": -0.19609172000919148,
+          "channels_impact": {
+            "shock_rate": -0.4166666667046967,
+            "policy_inflation": 0.27775424576535995,
+            "fisher": -0.09258474857890409,
+            "policy_output": 0.06808740284391454,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.1634097667098804
+          },
+          "kmv_impact": {
+            "rr": -0.19220871566812808,
+            "IR": -0.0038830043583470888,
+            "Y": 0.0
+          }
+        },
+        "q2": {
+          "Y_impact": 0.5606186676018876,
+          "Y_peak_quarter": 0,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.1159162226950483,
+          "real_rate_rule_backward_root": 0.0,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.46666666492582176,
+          "Y_impact_real_rate_rule_closed_form": -0.4666666666666668
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06773825738958283,
+            "Y_cumulative": -0.13547638557869301
+          },
+          "habits": {
+            "Y_impact": 0.0,
+            "Y_cumulative": 0.0
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": null,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.175,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.5353535353535354,
+        "q1": {
+          "Y_impact": -0.2793912982896762,
+          "Y_cumulative": -0.6631975301339935,
+          "CR_impact": -0.15578181478240682,
+          "channels_impact": {
+            "shock_rate": -0.34666666670057783,
+            "policy_inflation": 0.24383184286042883,
+            "fisher": -0.08446054184874265,
+            "policy_output": 0.057477186703552625,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.149573119296303
+          },
+          "kmv_impact": {
+            "rr": -0.15294222504459593,
+            "IR": -0.003929663131676054,
+            "Y": 0.0010900733926300858
+          }
+        },
+        "q2": {
+          "Y_impact": 0.46705237936444893,
+          "Y_peak_quarter": 1,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.1159985243999286,
+          "real_rate_rule_backward_root": 0.22521739130434784,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.5021739112047241,
+          "Y_impact_real_rate_rule_closed_form": -0.5021739130434784
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06534495899748288,
+            "Y_cumulative": -0.1465424617311446
+          },
+          "habits": {
+            "Y_impact": 0.045034936711828455,
+            "Y_cumulative": 0.001506989446877105
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.35,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.5897435897435899,
+        "q1": {
+          "Y_impact": -0.23373323243542948,
+          "Y_cumulative": -0.6803191262979346,
+          "CR_impact": -0.11506866824475782,
+          "channels_impact": {
+            "shock_rate": -0.27666666669712775,
+            "policy_inflation": 0.20956036442842557,
+            "fisher": -0.0758397432334093,
+            "policy_output": 0.04705548863147993,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.13784267555807686
+          },
+          "kmv_impact": {
+            "rr": -0.113283156851996,
+            "IR": -0.004015966740847305,
+            "Y": 0.0022304553410575265
+          }
+        },
+        "q2": {
+          "Y_impact": 0.3749094589624402,
+          "Y_peak_quarter": 1,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116153506673798,
+          "real_rate_rule_backward_root": 0.4637500000000001,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.5687499978711069,
+          "Y_impact_real_rate_rule_closed_form": -0.5687500000000004
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06396173122076247,
+            "Y_cumulative": -0.16336545133219055
+          },
+          "habits": {
+            "Y_impact": 0.08930977478935474,
+            "Y_cumulative": 0.0012083828839820066
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.5,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19759086281706897,
+          "Y_cumulative": -0.7110480090259788,
+          "CR_impact": -0.07903634512733147,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.18021151683867234,
+            "fisher": -0.06792374081096984,
+            "policy_output": 0.03851526973481032,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.1317272418734066
+          },
+          "kmv_impact": {
+            "rr": -0.07817867496483465,
+            "IR": -0.004176602266073972,
+            "Y": 0.0033189321199900202
+          }
+        },
+        "q2": {
+          "Y_impact": 0.29743355452741516,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06444631075701976,
+            "Y_cumulative": -0.18822639774415123
+          },
+          "habits": {
+            "Y_impact": 0.12593672394397254,
+            "Y_cumulative": -0.004659553432101504
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.525,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6842105263157895,
+        "q1": {
+          "Y_impact": -0.19207633796566503,
+          "Y_cumulative": -0.7193203993367808,
+          "CR_impact": -0.07278682281200168,
+          "channels_impact": {
+            "shock_rate": -0.20666666668822262,
+            "policy_inflation": 0.17540786716928095,
+            "fisher": -0.06656199221643101,
+            "policy_output": 0.03716510605870466,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.13142065228969294
+          },
+          "kmv_impact": {
+            "rr": -0.07208904481287881,
+            "IR": -0.004220647220390119,
+            "Y": 0.003522869186191404
+          }
+        },
+        "q2": {
+          "Y_impact": 0.28468417744698826,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.1169319980681311,
+          "real_rate_rule_backward_root": 0.7466666666666668,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.7388888835171892,
+          "Y_impact_real_rate_rule_closed_form": -0.7388888888888892
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06480539010086829,
+            "Y_cumulative": -0.194246664326976
+          },
+          "habits": {
+            "Y_impact": 0.131810328139225,
+            "Y_cumulative": -0.006911677160078816
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.7,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.8888888888888888,
+        "q1": {
+          "Y_impact": -0.16531867576298578,
+          "Y_cumulative": -0.8635556898288546,
+          "CR_impact": -0.022042490115020102,
+          "channels_impact": {
+            "shock_rate": -0.13666666668769772,
+            "policy_inflation": 0.1465108166585633,
+            "fisher": -0.05772266306064571,
+            "policy_output": 0.029509771327263366,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.1469499340060783
+          },
+          "kmv_impact": {
+            "rr": -0.02263114791393361,
+            "IR": -0.005010211735890578,
+            "Y": 0.005598869546186281
+          }
+        },
+        "q2": {
+          "Y_impact": 0.19708758946373872,
+          "Y_peak_quarter": 3,
+          "real_rate_rule_well_posed": false,
+          "real_rate_rule_smin_ratio": "inf",
+          "real_rate_rule_backward_root": 1.54,
+          "real_rate_rule_well_posed_closed_form": false
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.07356041616339362,
+            "Y_cumulative": -0.2831671100213674
+          },
+          "habits": {
+            "Y_impact": 0.1673230164044296,
+            "Y_cumulative": -0.06222652195776113
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      }
+    ],
+    "phi": [
+      {
+        "value": 0.2,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.5333333333333334,
+        "q1": {
+          "Y_impact": -0.22594365144364745,
+          "Y_cumulative": -0.7902202199233163,
+          "CR_impact": -0.12652844480591663,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.1004120316902463,
+            "fisher": -0.03198948785503848,
+            "policy_output": 0.04280375219515066,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.12050328076789443
+          },
+          "kmv_impact": {
+            "rr": -0.12433226327300702,
+            "IR": -0.005886512041905662,
+            "Y": 0.003690330525602009
+          }
+        },
+        "q2": {
+          "Y_impact": 0.278086270074789,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.1146408092437154,
+          "real_rate_rule_backward_root": 0.5000000000000001,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.29999999930949056,
+          "Y_impact_real_rate_rule_closed_form": -0.3000000000000001
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.0602267432013107,
+            "Y_cumulative": -0.1614311456395055
+          },
+          "habits": {
+            "Y_impact": 0.13586256184478301,
+            "Y_cumulative": -0.025630709326754986
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 1.0,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19759086281706897,
+          "Y_cumulative": -0.7110480090259788,
+          "CR_impact": -0.07903634512733147,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.18021151683867234,
+            "fisher": -0.06792374081096984,
+            "policy_output": 0.03851526973481032,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.1317272418734066
+          },
+          "kmv_impact": {
+            "rr": -0.07817867496483465,
+            "IR": -0.004176602266073972,
+            "Y": 0.0033189321199900202
+          }
+        },
+        "q2": {
+          "Y_impact": 0.29743355452741516,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06444631075701976,
+            "Y_cumulative": -0.18822639774415123
+          },
+          "habits": {
+            "Y_impact": 0.12593672394397254,
+            "Y_cumulative": -0.004659553432101504
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 1.4,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.7333333333333335,
+        "q1": {
+          "Y_impact": -0.1850519411969608,
+          "Y_cumulative": -0.6742298940300805,
+          "CR_impact": -0.05921662118107176,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.21433448979157804,
+            "fisher": -0.0835359682144067,
+            "policy_output": 0.03652096080722449,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.13570475687517536
+          },
+          "kmv_impact": {
+            "rr": -0.05893323524789219,
+            "IR": -0.003429764339752333,
+            "Y": 0.0031463784229260588
+          }
+        },
+        "q2": {
+          "Y_impact": 0.3010417002064658,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.1194189562907186,
+          "real_rate_rule_backward_root": 0.8750000000000006,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -1.0499999727357114,
+          "Y_impact_real_rate_rule_closed_form": -1.0500000000000007
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06480406120774762,
+            "Y_cumulative": -0.19349622792075166
+          },
+          "habits": {
+            "Y_impact": 0.12178024853307429,
+            "Y_cumulative": 0.003322129303226007
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 2.6,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.9333333333333333,
+        "q1": {
+          "Y_impact": -0.15365695747110822,
+          "Y_cumulative": -0.5772320810895154,
+          "CR_impact": -0.012292556596158856,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.29724532284476063,
+            "fisher": -0.12208937967948814,
+            "policy_output": 0.0312669263732175,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.1434131603034514
+          },
+          "kmv_impact": {
+            "rr": -0.013409781868994098,
+            "IR": -0.0015749930353650765,
+            "Y": 0.0026922183244910765
+          }
+        },
+        "q2": {
+          "Y_impact": 0.3039146389333811,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": false,
+          "real_rate_rule_smin_ratio": 0.9617172189527887,
+          "real_rate_rule_backward_root": 3.500000000000001,
+          "real_rate_rule_well_posed_closed_form": false
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.0628339012385774,
+            "Y_cumulative": -0.1942806485005616
+          },
+          "habits": {
+            "Y_impact": 0.11129405027985464,
+            "Y_cumulative": 0.021282394927912174
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 3.8,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 1.1333333333333335,
+        "q1": {
+          "Y_impact": -0.13003039139870576,
+          "Y_cumulative": -0.49969123080328004,
+          "CR_impact": 0.020804862625008066,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.35768649219052223,
+            "fisher": -0.15074924549553032,
+            "policy_output": 0.027066805527803772,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.14736777691542155
+          },
+          "kmv_impact": {
+            "rr": 0.018661576409614078,
+            "IR": -0.00018628745770044654,
+            "Y": 0.002329573689433233
+          }
+        },
+        "q2": {
+          "Y_impact": 0.3028058732515813,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": false,
+          "real_rate_rule_smin_ratio": "inf",
+          "real_rate_rule_backward_root": -1.7499999999999976,
+          "real_rate_rule_well_posed_closed_form": false
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.05918791762721008,
+            "Y_cumulative": -0.18561739350248832
+          },
+          "habits": {
+            "Y_impact": 0.1026631387947348,
+            "Y_cumulative": 0.03293705689597623
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 5.0,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 1.3333333333333335,
+        "q1": {
+          "Y_impact": -0.11208752082156122,
+          "Y_cumulative": -0.43817124350276915,
+          "CR_impact": 0.04483500832960318,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.40268545611357465,
+            "fisher": -0.17239075926650993,
+            "policy_output": 0.023734476796227005,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.14945002775884442
+          },
+          "kmv_impact": {
+            "rr": 0.04192484765563304,
+            "IR": 0.0008680632859504382,
+            "Y": 0.0020420974044574637
+          }
+        },
+        "q2": {
+          "Y_impact": 0.3009016039176458,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.1144308039627426,
+          "real_rate_rule_backward_root": -0.6999999999999997,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": 2.100000001613634,
+          "Y_impact_real_rate_rule_closed_form": 2.099999999999999
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.05532490423532369,
+            "Y_cumulative": -0.17453694920143553
+          },
+          "habits": {
+            "Y_impact": 0.09522743721228642,
+            "Y_cumulative": 0.04034552339770181
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      }
+    ],
+    "psi": [
+      {
+        "value": 10.0,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.06537236481461202,
+          "Y_cumulative": -0.2089641384205481,
+          "CR_impact": -0.026148945926011444,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.2819692266058561,
+            "fisher": -0.09841226581798017,
+            "policy_output": 0.011318917642403491,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.04358157654153974
+          },
+          "kmv_impact": {
+            "rr": -0.025896388993625816,
+            "IR": -0.0012298782228394353,
+            "Y": 0.0009773212963744148
+          }
+        },
+        "q2": {
+          "Y_impact": 0.41550555913109277,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.1172766141245543,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999749915994,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.00852608850054655,
+            "Y_cumulative": -0.022462820667963568
+          },
+          "habits": {
+            "Y_impact": 0.039115718915866446,
+            "Y_cumulative": 0.005422489674298897
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 57.5,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19643916364720176,
+          "Y_cumulative": -0.7062097984444133,
+          "CR_impact": -0.07857566545938174,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.1811832058105526,
+            "fisher": -0.06824945805956499,
+            "policy_output": 0.03825319773481659,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.1309594424268555
+          },
+          "kmv_impact": {
+            "rr": -0.07772381627609541,
+            "IR": -0.004148255803709149,
+            "Y": 0.0032964066367534924
+          }
+        },
+        "q2": {
+          "Y_impact": 0.298657745492736,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.1166872246253203,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956179752,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06380073263929538,
+            "Y_cumulative": -0.18618172143813322
+          },
+          "habits": {
+            "Y_impact": 0.1252577665603093,
+            "Y_cumulative": -0.00423617376780866
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 58.25,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19759086281706897,
+          "Y_cumulative": -0.7110480090259788,
+          "CR_impact": -0.07903634512733147,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.18021151683867234,
+            "fisher": -0.06792374081096984,
+            "policy_output": 0.03851526973481032,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.1317272418734066
+          },
+          "kmv_impact": {
+            "rr": -0.07817867496483465,
+            "IR": -0.004176602266073972,
+            "Y": 0.0033189321199900202
+          }
+        },
+        "q2": {
+          "Y_impact": 0.29743355452741516,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06444631075701976,
+            "Y_cumulative": -0.18822639774415123
+          },
+          "habits": {
+            "Y_impact": 0.12593672394397254,
+            "Y_cumulative": -0.004659553432101504
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 105.0,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.24859965422163915,
+          "Y_cumulative": -0.9336297775123334,
+          "CR_impact": -0.0994398616892898,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.1356647356969543,
+            "fisher": -0.05243653777906504,
+            "policy_output": 0.05057191737632495,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.16573310280858902
+          },
+          "kmv_impact": {
+            "rr": -0.09831458649352588,
+            "IR": -0.005479760331262861,
+            "Y": 0.004354485155376277
+          }
+        },
+        "q2": {
+          "Y_impact": 0.23616641333098978,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.115289755309163,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999975823918,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.09479407301962095,
+            "Y_cumulative": -0.28763605829584743
+          },
+          "habits": {
+            "Y_impact": 0.15347438975577937,
+            "Y_cumulative": -0.03143436339092326
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 152.5,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.27776449730669467,
+          "Y_cumulative": -1.0682296800425295,
+          "CR_impact": -0.11110579892338632,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.10886347168824852,
+            "fisher": -0.042647836091843264,
+            "policy_output": 0.05786286533606181,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.18517633153127458
+          },
+          "kmv_impact": {
+            "rr": -0.1098188686657543,
+            "IR": -0.006266973094523757,
+            "Y": 0.004980042858590312
+          }
+        },
+        "q2": {
+          "Y_impact": 0.19212042895505757,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.113144148602778,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999983230744,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.11331953633367266,
+            "Y_cumulative": -0.35159100361844037
+          },
+          "habits": {
+            "Y_impact": 0.16674708306414382,
+            "Y_cumulative": -0.054255220048449904
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 200.0,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.29659139892429925,
+          "Y_cumulative": -1.1579749798742889,
+          "CR_impact": -0.11863655957047627,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.09104610856754826,
+            "fisher": -0.03596741172846429,
+            "policy_output": 0.06272417022080817,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.19772759927590228
+          },
+          "kmv_impact": {
+            "rr": -0.11724191284219458,
+            "IR": -0.006791520730331096,
+            "Y": 0.005396874024859418
+          }
+        },
+        "q2": {
+          "Y_impact": 0.15815968774148978,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.1103363216314237,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.699999998711932,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.12557399247445183,
+            "Y_cumulative": -0.3953353754860625
+          },
+          "habits": {
+            "Y_impact": 0.17428173887481513,
+            "Y_cumulative": -0.07204197234475412
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      }
+    ],
+    "epsilon": [
+      {
+        "value": 3.0,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.5333333333333333,
+        "q1": {
+          "Y_impact": -0.2549298004549009,
+          "Y_cumulative": -0.9072535654301078,
+          "CR_impact": -0.13726989253224603,
+          "channels_impact": {
+            "shock_rate": -0.23333333333308823,
+            "policy_inflation": 0.09820997349466086,
+            "fisher": -0.036767221213658614,
+            "policy_output": 0.0529233408574727,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.13596256025295694
+          },
+          "kmv_impact": {
+            "rr": -0.1351855579649873,
+            "IR": -0.0061570146825431485,
+            "Y": 0.00407268007297082
+          }
+        },
+        "q2": {
+          "Y_impact": 0.22234771778323875,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.113659466719519,
+          "real_rate_rule_backward_root": 0.5714285714285715,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.3999999994157839,
+          "Y_impact_real_rate_rule_closed_form": -0.4
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.08446967396062782,
+            "Y_cumulative": -0.23751011323655752
+          },
+          "habits": {
+            "Y_impact": 0.1580639372644334,
+            "Y_cumulative": -0.012695951286077534
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 5.0,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.64,
+        "q1": {
+          "Y_impact": -0.2150843765684516,
+          "Y_cumulative": -0.777027356644582,
+          "CR_impact": -0.09217901851214898,
+          "channels_impact": {
+            "shock_rate": -0.2200000000570992,
+            "policy_inflation": 0.16045130789257261,
+            "fisher": -0.060618380915104846,
+            "policy_output": 0.0427366975294263,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.13765400101316652
+          },
+          "kmv_impact": {
+            "rr": -0.09106695092825509,
+            "IR": -0.004709933291019916,
+            "Y": 0.0035978657159727204
+          }
+        },
+        "q2": {
+          "Y_impact": 0.2802346179905591,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.1161935048837963,
+          "real_rate_rule_backward_root": 0.6666666666666667,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6222222197088874,
+          "Y_impact_real_rate_rule_closed_form": -0.6222222222222223
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.07226838197195877,
+            "Y_cumulative": -0.2107403021004609
+          },
+          "habits": {
+            "Y_impact": 0.13590369272639719,
+            "Y_cumulative": -0.008848211513956095
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 6.0,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19759086281706897,
+          "Y_cumulative": -0.7110480090259788,
+          "CR_impact": -0.07903634512733147,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.18021151683867234,
+            "fisher": -0.06792374081096984,
+            "policy_output": 0.03851526973481032,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.1317272418734066
+          },
+          "kmv_impact": {
+            "rr": -0.07817867496483465,
+            "IR": -0.004176602266073972,
+            "Y": 0.0033189321199900202
+          }
+        },
+        "q2": {
+          "Y_impact": 0.29743355452741516,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06444631075701976,
+            "Y_cumulative": -0.18822639774415123
+          },
+          "habits": {
+            "Y_impact": 0.12593672394397254,
+            "Y_cumulative": -0.004659553432101504
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 7.0,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6857142857142858,
+        "q1": {
+          "Y_impact": -0.1824492823997607,
+          "Y_cumulative": -0.6525061938137136,
+          "CR_impact": -0.069204900200665,
+          "channels_impact": {
+            "shock_rate": -0.21428571428444876,
+            "policy_inflation": 0.1953376373160072,
+            "fisher": -0.07334896239791086,
+            "policy_output": 0.034955836342944226,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.12510807936451873
+          },
+          "kmv_impact": {
+            "rr": -0.06852411807237622,
+            "IR": -0.003744301805592054,
+            "Y": 0.003063519640825615
+          }
+        },
+        "q2": {
+          "Y_impact": 0.31110575912541194,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.117014810300369,
+          "real_rate_rule_backward_root": 0.7272727272727275,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.7636363573783651,
+          "Y_impact_real_rate_rule_closed_form": -0.7636363636363641
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.057342859353000195,
+            "Y_cumulative": -0.16721496653350165
+          },
+          "habits": {
+            "Y_impact": 0.11692170541651585,
+            "Y_cumulative": -0.001235431985679325
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 9.0,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.711111111111111,
+        "q1": {
+          "Y_impact": -0.15802466612989355,
+          "Y_cumulative": -0.5571693607424754,
+          "CR_impact": -0.055522179972850444,
+          "channels_impact": {
+            "shock_rate": -0.2111111111551344,
+            "policy_inflation": 0.21672573980307402,
+            "fisher": -0.08067247279936494,
+            "policy_output": 0.029406273951526056,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.11237309592891502
+          },
+          "kmv_impact": {
+            "rr": -0.05506348209040254,
+            "IR": -0.0030954708222159554,
+            "Y": 0.002636772919650084
+          }
+        },
+        "q2": {
+          "Y_impact": 0.331982738172916,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.1175347279534535,
+          "real_rate_rule_backward_root": 0.7692307692307692,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.8615384496669839,
+          "Y_impact_real_rate_rule_closed_form": -0.8615384615384613
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.04577294323676934,
+            "Y_cumulative": -0.1326123637368822
+          },
+          "habits": {
+            "Y_impact": 0.10162145092142433,
+            "Y_cumulative": 0.0031889426927983744
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 11.0,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.7272727272727273,
+        "q1": {
+          "Y_impact": -0.13937286491134382,
+          "Y_cumulative": -0.4847185787842671,
+          "CR_impact": -0.04645762162567283,
+          "channels_impact": {
+            "shock_rate": -0.20909090911816783,
+            "policy_inflation": 0.23099402182502088,
+            "fisher": -0.08525154600347692,
+            "policy_output": 0.025337651966527965,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.10136208357812022
+          },
+          "kmv_impact": {
+            "rr": -0.04612731707375838,
+            "IR": -0.0026360844391545507,
+            "Y": 0.0023057798995436713
+          }
+        },
+        "q2": {
+          "Y_impact": 0.347485419295729,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.117967942331859,
+          "real_rate_rule_backward_root": 0.8000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.9333333130693292,
+          "Y_impact_real_rate_rule_closed_form": -0.9333333333333335
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.03718225664237652,
+            "Y_cumulative": -0.1069281937142409
+          },
+          "habits": {
+            "Y_impact": 0.08939549474518779,
+            "Y_cumulative": 0.005381455536779212
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      }
+    ],
+    "phi_pi": [
+      {
+        "value": 1.1,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.24795309436252203,
+          "Y_cumulative": -0.924727488987327,
+          "CR_impact": -0.09918123774564123,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.17666711935774287,
+            "fisher": -0.0927411751461978,
+            "policy_output": 0.05008969103570955,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.16530206290252614
+          },
+          "kmv_impact": {
+            "rr": -0.0980665482981524,
+            "IR": -0.005428210840140546,
+            "Y": 0.004313521412607422
+          }
+        },
+        "q2": {
+          "Y_impact": 0.18376982943238201,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.09290681795242386,
+            "Y_cumulative": -0.28185055169188317
+          },
+          "habits": {
+            "Y_impact": 0.1465331937118442,
+            "Y_cumulative": -0.03971857226874925
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 1.5,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19759086281706897,
+          "Y_cumulative": -0.7110480090259788,
+          "CR_impact": -0.07903634512733147,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.18021151683867234,
+            "fisher": -0.06792374081096984,
+            "policy_output": 0.03851526973481032,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.1317272418734066
+          },
+          "kmv_impact": {
+            "rr": -0.07817867496483465,
+            "IR": -0.004176602266073972,
+            "Y": 0.0033189321199900202
+          }
+        },
+        "q2": {
+          "Y_impact": 0.29743355452741516,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06444631075701976,
+            "Y_cumulative": -0.18822639774415123
+          },
+          "habits": {
+            "Y_impact": 0.12593672394397254,
+            "Y_cumulative": -0.004659553432101504
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 1.575,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19062824511642562,
+          "Y_cumulative": -0.6824376712995021,
+          "CR_impact": -0.07625129804705642,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.18088545566575762,
+            "fisher": -0.06472706809502037,
+            "policy_output": 0.036965530758671414,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.12708549673980785
+          },
+          "kmv_impact": {
+            "rr": -0.07542806180983941,
+            "IR": -0.0040089191441091705,
+            "Y": 0.0031856829227956797
+          }
+        },
+        "q2": {
+          "Y_impact": 0.30695421211119833,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.060695299883469556,
+            "Y_cumulative": -0.17635290751232408
+          },
+          "habits": {
+            "Y_impact": 0.12247903559717194,
+            "Y_cumulative": -0.001261283564568505
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 2.05,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.15673795150264036,
+          "Y_cumulative": -0.5465558473758872,
+          "CR_impact": -0.06269518060145592,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.18480424480316343,
+            "fisher": -0.049988777004021635,
+            "policy_output": 0.029605215068267313,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.10449196766474671
+          },
+          "kmv_impact": {
+            "rr": -0.06203555744443765,
+            "IR": -0.003212171406065054,
+            "Y": 0.002552548262401961
+          }
+        },
+        "q2": {
+          "Y_impact": 0.3447771712212055,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.04337591820318496,
+            "Y_cumulative": -0.12290455215690552
+          },
+          "habits": {
+            "Y_impact": 0.1036669940109477,
+            "Y_cumulative": 0.010406345451805937
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 2.525,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.13384287649988144,
+          "Y_cumulative": -0.4580389878207054,
+          "CR_impact": -0.05353715060029394,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.1880510713187144,
+            "fisher": -0.04080922239898634,
+            "policy_output": 0.024810525615316003,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.08922858433011167
+          },
+          "kmv_impact": {
+            "rr": -0.052984178204075714,
+            "IR": -0.0026928134653137234,
+            "Y": 0.0021398410806634737
+          }
+        },
+        "q2": {
+          "Y_impact": 0.365456507438671,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.032782680255340826,
+            "Y_cumulative": -0.0913284633793619
+          },
+          "habits": {
+            "Y_impact": 0.08928619329968947,
+            "Y_cumulative": 0.013981891590190754
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 3.0,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.11715286152492856,
+          "Y_cumulative": -0.39524742543387303,
+          "CR_impact": -0.04686114461027018,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.1907223628153638,
+            "fisher": -0.03451594995360812,
+            "policy_output": 0.02140929999830818,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.07810190768053499
+          },
+          "kmv_impact": {
+            "rr": -0.046383863319207956,
+            "IR": -0.002324219971876713,
+            "Y": 0.0018469386910456493
+          }
+        },
+        "q2": {
+          "Y_impact": 0.37915422750211775,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.02576243737976091,
+            "Y_cumulative": -0.07088161649024297
+          },
+          "habits": {
+            "Y_impact": 0.07811599550366047,
+            "Y_cumulative": 0.01464670704618834
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      }
+    ],
+    "phi_y": [
+      {
+        "value": 0.0,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.22105878470583332,
+          "Y_cumulative": -0.8717944640331035,
+          "CR_impact": -0.08842351388289718,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.2372025207367525,
+            "fisher": -0.09422211560387779,
+            "policy_output": 0.0,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.14737252313203178
+          },
+          "kmv_impact": {
+            "rr": -0.08737374269893748,
+            "IR": -0.0051120779289514015,
+            "Y": 0.004062306761809982
+          }
+        },
+        "q2": {
+          "Y_impact": 0.3022034370426118,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.08189836930812253,
+            "Y_cumulative": -0.2562183322679761
+          },
+          "habits": {
+            "Y_impact": 0.15847700151301958,
+            "Y_cumulative": -0.020301865641986994
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.125,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19759086281706897,
+          "Y_cumulative": -0.7110480090259788,
+          "CR_impact": -0.07903634512733147,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.18021151683867234,
+            "fisher": -0.06792374081096984,
+            "policy_output": 0.03851526973481032,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.1317272418734066
+          },
+          "kmv_impact": {
+            "rr": -0.07817867496483465,
+            "IR": -0.004176602266073972,
+            "Y": 0.0033189321199900202
+          }
+        },
+        "q2": {
+          "Y_impact": 0.29743355452741516,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06444631075701976,
+            "Y_cumulative": -0.18822639774415123
+          },
+          "habits": {
+            "Y_impact": 0.12593672394397254,
+            "Y_cumulative": -0.004659553432101504
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.25,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.17843887682778942,
+          "Y_cumulative": -0.5998178355920665,
+          "CR_impact": -0.07137555073157091,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.14431776511332772,
+            "fisher": -0.05211118172724311,
+            "policy_output": 0.0649804577062287,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.11895925121433656
+          },
+          "kmv_impact": {
+            "rr": -0.07065119609982971,
+            "IR": -0.0035273947110381625,
+            "Y": 0.0028030400949210343
+          }
+        },
+        "q2": {
+          "Y_impact": 0.2881974986360848,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.05234667217920408,
+            "Y_cumulative": -0.1444433668498346
+          },
+          "habits": {
+            "Y_impact": 0.10327650268590782,
+            "Y_cumulative": 0.003362508440664158
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.375,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.16268399921661436,
+          "Y_cumulative": -0.5187114919283705,
+          "CR_impact": -0.06507359968706063,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.11993289687178335,
+            "fisher": -0.04178504513026027,
+            "policy_output": 0.08429081522121543,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.10845599947392312
+          },
+          "kmv_impact": {
+            "rr": -0.06444665273870408,
+            "IR": -0.003053047846914927,
+            "Y": 0.002426100913315933
+          }
+        },
+        "q2": {
+          "Y_impact": 0.2771225816672711,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.04357670471317518,
+            "Y_cumulative": -0.11462891114799678
+          },
+          "habits": {
+            "Y_impact": 0.08666280227610157,
+            "Y_cumulative": 0.007457220303394907
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.5,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.14954372155722762,
+          "Y_cumulative": -0.45706257258581906,
+          "CR_impact": -0.05981748862327227,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.10239769980577466,
+            "fisher": -0.034609364484220306,
+            "policy_output": 0.0990304241943411,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.09969581436797381
+          },
+          "kmv_impact": {
+            "rr": -0.059264691657398304,
+            "IR": -0.002691959168551095,
+            "Y": 0.002139162216595428
+          }
+        },
+        "q2": {
+          "Y_impact": 0.2655314718764198,
+          "Y_peak_quarter": 1,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.03698811324165789,
+            "Y_cumulative": -0.09338716284176912
+          },
+          "habits": {
+            "Y_impact": 0.07401877409948764,
+            "Y_cumulative": 0.009472999223671563
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      }
+    ],
+    "rho_m": [
+      {
+        "value": 0.0,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.16644842966976625,
+          "Y_cumulative": -0.29949090865620376,
+          "CR_impact": -0.06657937186833107,
+          "channels_impact": {
+            "shock_rate": -0.10833333335097783,
+            "policy_inflation": 0.04324357915067138,
+            "fisher": -0.006615481348391298,
+            "policy_output": 0.016222425658421847,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.11096561977593597
+          },
+          "kmv_impact": {
+            "rr": -0.06621451331717765,
+            "IR": -0.0017767541635743086,
+            "Y": 0.0014118956323822833
+          }
+        },
+        "q2": {
+          "Y_impact": 0.29743355452741516,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.07357698458651776,
+            "Y_cumulative": -0.10652455932367387
+          },
+          "habits": {
+            "Y_impact": 0.0879589779167585,
+            "Y_cumulative": -0.012135926332522903
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.225,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.1821985819050529,
+          "Y_cumulative": -0.42300666374325124,
+          "CR_impact": -0.07287943276248589,
+          "channels_impact": {
+            "shock_rate": -0.13978494625932628,
+            "policy_inflation": 0.07456551944477725,
+            "fisher": -0.018426297977416968,
+            "policy_output": 0.022912864156561064,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.12146572126575728
+          },
+          "kmv_impact": {
+            "rr": -0.0723655913707572,
+            "IR": -0.002502256934183012,
+            "Y": 0.001988415561834321
+          }
+        },
+        "q2": {
+          "Y_impact": 0.29743355452741516,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.0739494408173953,
+            "Y_cumulative": -0.1382977380479602
+          },
+          "habits": {
+            "Y_impact": 0.10332595737658112,
+            "Y_cumulative": -0.01170879864469053
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.45,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19576651471311995,
+          "Y_cumulative": -0.6404410550444823,
+          "CR_impact": -0.07830660588574723,
+          "channels_impact": {
+            "shock_rate": -0.1969696970017779,
+            "policy_inflation": 0.14972045546017354,
+            "fisher": -0.05269686324822537,
+            "policy_output": 0.034690599885040405,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.13051100980415006
+          },
+          "kmv_impact": {
+            "rr": -0.07753271152720924,
+            "IR": -0.0037686386573127103,
+            "Y": 0.0029947443162867825
+          }
+        },
+        "q2": {
+          "Y_impact": 0.29743355452741516,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06757827473947992,
+            "Y_cumulative": -0.17898386321232237
+          },
+          "habits": {
+            "Y_impact": 0.12179146831955037,
+            "Y_cumulative": -0.006948683996869293
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.5,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19759086281706897,
+          "Y_cumulative": -0.7110480090259788,
+          "CR_impact": -0.07903634512733147,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.18021151683867234,
+            "fisher": -0.06792374081096984,
+            "policy_output": 0.03851526973481032,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.1317272418734066
+          },
+          "kmv_impact": {
+            "rr": -0.07817867496483465,
+            "IR": -0.004176602266073972,
+            "Y": 0.0033189321199900202
+          }
+        },
+        "q2": {
+          "Y_impact": 0.29743355452741516,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06444631075701976,
+            "Y_cumulative": -0.18822639774415123
+          },
+          "habits": {
+            "Y_impact": 0.12593672394397254,
+            "Y_cumulative": -0.004659553432101504
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.675,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19430299534526396,
+          "Y_cumulative": -1.075048011459873,
+          "CR_impact": -0.07772119813860129,
+          "channels_impact": {
+            "shock_rate": -0.33333333338762416,
+            "policy_inflation": 0.39639989786644064,
+            "fisher": -0.1861025131600477,
+            "policy_output": 0.05826828356573015,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.12953533022561378
+          },
+          "kmv_impact": {
+            "rr": -0.0764373507971842,
+            "IR": -0.006251960204460076,
+            "Y": 0.004968112870085815
+          }
+        },
+        "q2": {
+          "Y_impact": 0.29743355452741516,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.04536080058922626,
+            "Y_cumulative": -0.20804773314958697
+          },
+          "habits": {
+            "Y_impact": 0.13614633740492044,
+            "Y_cumulative": 0.009857006632219723
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.9,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.12237056609154977,
+          "Y_cumulative": -1.9080352487374366,
+          "CR_impact": -0.0489482264369322,
+          "channels_impact": {
+            "shock_rate": -1.0833333335097584,
+            "policy_inflation": 2.3203543536753717,
+            "fisher": -1.3970762217645052,
+            "policy_output": 0.11926501290144857,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.08158037739149329
+          },
+          "kmv_impact": {
+            "rr": -0.04648731891429164,
+            "IR": -0.011983898235639445,
+            "Y": 0.009522990695257841
+          }
+        },
+        "q2": {
+          "Y_impact": 0.29743355452741516,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.004649195787567742,
+            "Y_cumulative": -0.08551031759958105
+          },
+          "habits": {
+            "Y_impact": 0.09595502983472934,
+            "Y_cumulative": 0.05445845131107241
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      }
+    ],
+    "rho_a": [
+      {
+        "value": 0.0,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19759086281706897,
+          "Y_cumulative": -0.7110480090259788,
+          "CR_impact": -0.07903634512733147,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.18021151683867234,
+            "fisher": -0.06792374081096984,
+            "policy_output": 0.03851526973481032,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.1317272418734066
+          },
+          "kmv_impact": {
+            "rr": -0.07817867496483465,
+            "IR": -0.004176602266073972,
+            "Y": 0.0033189321199900202
+          }
+        },
+        "q2": {
+          "Y_impact": -0.23848999169222926,
+          "Y_peak_quarter": 0,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999998983286,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06444631075701976,
+            "Y_cumulative": -0.18822639774415123
+          },
+          "habits": {
+            "Y_impact": 0.12593672394397254,
+            "Y_cumulative": -0.004659553432101504
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.2475,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19759086281706897,
+          "Y_cumulative": -0.7110480090259788,
+          "CR_impact": -0.07903634512733147,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.18021151683867234,
+            "fisher": -0.06792374081096984,
+            "policy_output": 0.03851526973481032,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.1317272418734066
+          },
+          "kmv_impact": {
+            "rr": -0.07817867496483465,
+            "IR": -0.004176602266073972,
+            "Y": 0.0033189321199900202
+          }
+        },
+        "q2": {
+          "Y_impact": -0.15128311527977112,
+          "Y_peak_quarter": 0,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999998585794,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06444631075701976,
+            "Y_cumulative": -0.18822639774415123
+          },
+          "habits": {
+            "Y_impact": 0.12593672394397254,
+            "Y_cumulative": -0.004659553432101504
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.495,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19759086281706897,
+          "Y_cumulative": -0.7110480090259788,
+          "CR_impact": -0.07903634512733147,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.18021151683867234,
+            "fisher": -0.06792374081096984,
+            "policy_output": 0.03851526973481032,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.1317272418734066
+          },
+          "kmv_impact": {
+            "rr": -0.07817867496483465,
+            "IR": -0.004176602266073972,
+            "Y": 0.0033189321199900202
+          }
+        },
+        "q2": {
+          "Y_impact": -0.027713898415392627,
+          "Y_peak_quarter": 0,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.699999999752171,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06444631075701976,
+            "Y_cumulative": -0.18822639774415123
+          },
+          "habits": {
+            "Y_impact": 0.12593672394397254,
+            "Y_cumulative": -0.004659553432101504
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.7425,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19759086281706897,
+          "Y_cumulative": -0.7110480090259788,
+          "CR_impact": -0.07903634512733147,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.18021151683867234,
+            "fisher": -0.06792374081096984,
+            "policy_output": 0.03851526973481032,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.1317272418734066
+          },
+          "kmv_impact": {
+            "rr": -0.07817867496483465,
+            "IR": -0.004176602266073972,
+            "Y": 0.0033189321199900202
+          }
+        },
+        "q2": {
+          "Y_impact": 0.15187955252787544,
+          "Y_peak_quarter": 1,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999992361702,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06444631075701976,
+            "Y_cumulative": -0.18822639774415123
+          },
+          "habits": {
+            "Y_impact": 0.12593672394397254,
+            "Y_cumulative": -0.004659553432101504
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.9,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19759086281706897,
+          "Y_cumulative": -0.7110480090259788,
+          "CR_impact": -0.07903634512733147,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.18021151683867234,
+            "fisher": -0.06792374081096984,
+            "policy_output": 0.03851526973481032,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.1317272418734066
+          },
+          "kmv_impact": {
+            "rr": -0.07817867496483465,
+            "IR": -0.004176602266073972,
+            "Y": 0.0033189321199900202
+          }
+        },
+        "q2": {
+          "Y_impact": 0.29743355452741516,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06444631075701976,
+            "Y_cumulative": -0.18822639774415123
+          },
+          "habits": {
+            "Y_impact": 0.12593672394397254,
+            "Y_cumulative": -0.004659553432101504
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.99,
+        "determinate": true,
+        "T": 1653,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19759086281706884,
+          "Y_cumulative": -0.7110480090259788,
+          "CR_impact": -0.07903634512733147,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.18021151683867234,
+            "fisher": -0.06792374081096984,
+            "policy_output": 0.03851526973481032,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.13172724187340648
+          },
+          "kmv_impact": {
+            "rr": -0.07817867495249375,
+            "IR": -0.0041766022658750466,
+            "Y": 0.0033189321202464045
+          }
+        },
+        "q2": {
+          "Y_impact": 0.3762421615082024,
+          "Y_peak_quarter": 5,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999997728715653,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.0644463107570197,
+            "Y_cumulative": -0.18822639774415129
+          },
+          "habits": {
+            "Y_impact": 0.12593672394397262,
+            "Y_cumulative": -0.004659553432101449
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      }
+    ],
+    "beta": [
+      {
+        "value": 0.98,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19875917388116676,
+          "Y_cumulative": -0.7156806494549645,
+          "CR_impact": -0.07950366955297365,
+          "channels_impact": {
+            "shock_rate": -0.21666666668776333,
+            "policy_inflation": 0.1792765302484077,
+            "fisher": -0.06762912777993574,
+            "policy_output": 0.03876620625848,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.13250611591611103
+          },
+          "kmv_impact": {
+            "rr": -0.0777688923914657,
+            "IR": -0.008231904523569452,
+            "Y": 0.006497127341999963
+          }
+        },
+        "q2": {
+          "Y_impact": 0.29173345814947665,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.0459016769647833,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999979897255,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.0650367413495392,
+            "Y_cumulative": -0.19011878651145356
+          },
+          "habits": {
+            "Y_impact": 0.1262567831778983,
+            "Y_cumulative": -0.005603927395460867
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.98375,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.198322342205707,
+          "Y_cumulative": -0.7139477085506906,
+          "CR_impact": -0.07932893688278858,
+          "channels_impact": {
+            "shock_rate": -0.21666666664524872,
+            "policy_inflation": 0.1796262677980838,
+            "fisher": -0.06773938648402507,
+            "policy_output": 0.03867233792886615,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.13221489479914808
+          },
+          "kmv_impact": {
+            "rr": -0.07792529739440947,
+            "IR": -0.006725185589737166,
+            "Y": 0.00532154618299411
+          }
+        },
+        "q2": {
+          "Y_impact": 0.2938554186229367,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.0625058926381432,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999976493027,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.0648158066818321,
+            "Y_cumulative": -0.18941035548008645
+          },
+          "habits": {
+            "Y_impact": 0.12613729701927254,
+            "Y_cumulative": -0.005250183215618209
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.9875,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666664,
+        "q1": {
+          "Y_impact": -0.1978839699313051,
+          "Y_cumulative": -0.7122096120289569,
+          "CR_impact": -0.07915358797302677,
+          "channels_impact": {
+            "shock_rate": -0.2166666667565277,
+            "policy_inflation": 0.17997706356757057,
+            "fisher": -0.06784991050292835,
+            "policy_output": 0.03857819038102987,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.13192264661622374
+          },
+          "kmv_impact": {
+            "rr": -0.07807842916412752,
+            "IR": -0.005201679145618474,
+            "Y": 0.004126520374661115
+          }
+        },
+        "q2": {
+          "Y_impact": 0.29599601681789756,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.0891417678121211,
+          "real_rate_rule_backward_root": 0.6999999999999997,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999942924707,
+          "Y_impact_real_rate_rule_closed_form": -0.6999999999999992
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06459429996331957,
+            "Y_cumulative": -0.18870046641173996
+          },
+          "habits": {
+            "Y_impact": 0.1260171689244719,
+            "Y_cumulative": -0.0048959624355912335
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.99,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.19759086281706897,
+          "Y_cumulative": -0.7110480090259788,
+          "CR_impact": -0.07903634512733147,
+          "channels_impact": {
+            "shock_rate": -0.21666666670195567,
+            "policy_inflation": 0.18021151683867234,
+            "fisher": -0.06792374081096984,
+            "policy_output": 0.03851526973481032,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.1317272418734066
+          },
+          "kmv_impact": {
+            "rr": -0.07817867496483465,
+            "IR": -0.004176602266073972,
+            "Y": 0.0033189321199900202
+          }
+        },
+        "q2": {
+          "Y_impact": 0.29743355452741516,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.116671316211953,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999956738862,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06444631075701976,
+            "Y_cumulative": -0.18822639774415123
+          },
+          "habits": {
+            "Y_impact": 0.12593672394397254,
+            "Y_cumulative": -0.004659553432101504
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.99125,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666667,
+        "q1": {
+          "Y_impact": -0.1974440509141063,
+          "Y_cumulative": -0.710466343899307,
+          "CR_impact": -0.07897762036614613,
+          "channels_impact": {
+            "shock_rate": -0.21666666670661625,
+            "policy_inflation": 0.18032892072176732,
+            "fisher": -0.06796070032094172,
+            "policy_output": 0.03848376266733554,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.13162936727143493
+          },
+          "kmv_impact": {
+            "rr": -0.0782282398269501,
+            "IR": -0.0036612240177464075,
+            "Y": 0.002911843513302418
+          }
+        },
+        "q2": {
+          "Y_impact": 0.2981554922237486,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.1350434392724196,
+          "real_rate_rule_backward_root": 0.7000000000000002,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.6999999949222845,
+          "Y_impact_real_rate_rule_closed_form": -0.7000000000000003
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.0643722206617579,
+            "Y_cumulative": -0.18798912068798607
+          },
+          "habits": {
+            "Y_impact": 0.12589639287754398,
+            "Y_cumulative": -0.004541270894222571
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      },
+      {
+        "value": 0.995,
+        "determinate": true,
+        "T": 300,
+        "s_H_chi0": 0.6666666666666664,
+        "q1": {
+          "Y_impact": -0.19700257919522207,
+          "Y_cumulative": -0.708717887522662,
+          "CR_impact": -0.07880103167859139,
+          "channels_impact": {
+            "shock_rate": -0.2166666666943783,
+            "policy_inflation": 0.18068184284098887,
+            "fisher": -0.06807175649279516,
+            "policy_output": 0.03838905394735849,
+            "habit": 0.0,
+            "htm_direct": 0.0,
+            "htm_income": -0.13133505279218904
+          },
+          "kmv_impact": {
+            "rr": -0.07837468107483438,
+            "IR": -0.0021036574829801156,
+            "Y": 0.0016773068609621346
+          }
+        },
+        "q2": {
+          "Y_impact": 0.3003340897994201,
+          "Y_peak_quarter": 2,
+          "real_rate_rule_well_posed": true,
+          "real_rate_rule_smin_ratio": 1.2214499266286396,
+          "real_rate_rule_backward_root": 0.6999999999999997,
+          "real_rate_rule_well_posed_closed_form": true,
+          "Y_impact_real_rate_rule": -0.7000000115175251,
+          "Y_impact_real_rate_rule_closed_form": -0.6999999999999992
+        },
+        "q3": {
+          "hand_to_mouth": {
+            "Y_impact": -0.06414956814246646,
+            "Y_cumulative": -0.18727631932012637
+          },
+          "habits": {
+            "Y_impact": 0.12577496244757386,
+            "Y_cumulative": -0.0041861145056915905
+          }
+        },
+        "findings": {
+          "F1_htm_amplifies_monetary": true,
+          "F2_policy_inflation_dampens": true,
+          "F3_kmv_real_rate_largest": true,
+          "F4_technology_sign_under_fixed_real_rate": true,
+          "F5_habits_dampen_impact": true,
+          "F6_htm_amplifies_cumulative": true
+        }
+      }
+    ]
+  },
+  "joint_lam_h": [
+    {
+      "lam": 0.0,
+      "h": 0.0,
+      "determinate": true,
+      "Y_impact_eps_m": -0.2590812759750089,
+      "CR_impact_eps_m": -0.2590812759750089,
+      "s_H_chi0": 0.0
+    },
+    {
+      "lam": 0.0,
+      "h": 0.1,
+      "determinate": true,
+      "Y_impact_eps_m": -0.2347378857658186,
+      "CR_impact_eps_m": -0.2347378857658187,
+      "s_H_chi0": 0.0
+    },
+    {
+      "lam": 0.0,
+      "h": 0.2,
+      "determinate": true,
+      "Y_impact_eps_m": -0.21033079789673517,
+      "CR_impact_eps_m": -0.21033079789673512,
+      "s_H_chi0": 0.0
+    },
+    {
+      "lam": 0.0,
+      "h": 0.3,
+      "determinate": true,
+      "Y_impact_eps_m": -0.1858372289216639,
+      "CR_impact_eps_m": -0.18583722892166393,
+      "s_H_chi0": 0.0
+    },
+    {
+      "lam": 0.0,
+      "h": 0.4,
+      "determinate": true,
+      "Y_impact_eps_m": -0.16122328951760542,
+      "CR_impact_eps_m": -0.16122328951760542,
+      "s_H_chi0": 0.0
+    },
+    {
+      "lam": 0.0,
+      "h": 0.5,
+      "determinate": true,
+      "Y_impact_eps_m": -0.13643649865427337,
+      "CR_impact_eps_m": -0.13643649865427337,
+      "s_H_chi0": 0.0
+    },
+    {
+      "lam": 0.0,
+      "h": 0.6,
+      "determinate": true,
+      "Y_impact_eps_m": -0.11139112400241136,
+      "CR_impact_eps_m": -0.11139112400241136,
+      "s_H_chi0": 0.0
+    },
+    {
+      "lam": 0.0,
+      "h": 0.7,
+      "determinate": true,
+      "Y_impact_eps_m": -0.08593610078808665,
+      "CR_impact_eps_m": -0.08593610078808665,
+      "s_H_chi0": 0.0
+    },
+    {
+      "lam": 0.0,
+      "h": 0.8,
+      "determinate": true,
+      "Y_impact_eps_m": -0.0597716614235438,
+      "CR_impact_eps_m": -0.0597716614235438,
+      "s_H_chi0": 0.0
+    },
+    {
+      "lam": 0.05,
+      "h": 0.0,
+      "determinate": true,
+      "Y_impact_eps_m": -0.27130566153496044,
+      "CR_impact_eps_m": -0.24771386487974653,
+      "s_H_chi0": 0.125
+    },
+    {
+      "lam": 0.05,
+      "h": 0.1,
+      "determinate": true,
+      "Y_impact_eps_m": -0.24644233560216267,
+      "CR_impact_eps_m": -0.22382202460486272,
+      "s_H_chi0": 0.12962962962962965
+    },
+    {
+      "lam": 0.05,
+      "h": 0.2,
+      "determinate": true,
+      "Y_impact_eps_m": -0.22157647840946876,
+      "CR_impact_eps_m": -0.19990051856506413,
+      "s_H_chi0": 0.13541666666666669
+    },
+    {
+      "lam": 0.05,
+      "h": 0.3,
+      "determinate": true,
+      "Y_impact_eps_m": -0.19670319906633704,
+      "CR_impact_eps_m": -0.1759332960593325,
+      "s_H_chi0": 0.14285714285714288
+    },
+    {
+      "lam": 0.05,
+      "h": 0.4,
+      "determinate": true,
+      "Y_impact_eps_m": -0.1718151992698833,
+      "CR_impact_eps_m": -0.1518945964559838,
+      "s_H_chi0": 0.15277777777777782
+    },
+    {
+      "lam": 0.05,
+      "h": 0.5,
+      "determinate": true,
+      "Y_impact_eps_m": -0.14690238314571272,
+      "CR_impact_eps_m": -0.1277412027354024,
+      "s_H_chi0": 0.16666666666666669
+    },
+    {
+      "lam": 0.05,
+      "h": 0.6,
+      "determinate": true,
+      "Y_impact_eps_m": -0.12195397330687664,
+      "CR_impact_eps_m": -0.10339575997756932,
+      "s_H_chi0": 0.18750000000000003
+    },
+    {
+      "lam": 0.05,
+      "h": 0.7,
+      "determinate": true,
+      "Y_impact_eps_m": -0.09697521343090242,
+      "CR_impact_eps_m": -0.07870452104537008,
+      "s_H_chi0": 0.22222222222222224
+    },
+    {
+      "lam": 0.05,
+      "h": 0.8,
+      "determinate": true,
+      "Y_impact_eps_m": -0.07210310565117062,
+      "CR_impact_eps_m": -0.0532935998291261,
+      "s_H_chi0": 0.29166666666666674
+    },
+    {
+      "lam": 0.1,
+      "h": 0.0,
+      "determinate": true,
+      "Y_impact_eps_m": -0.2860284047245074,
+      "CR_impact_eps_m": -0.23402324022914248,
+      "s_H_chi0": 0.25
+    },
+    {
+      "lam": 0.1,
+      "h": 0.1,
+      "determinate": true,
+      "Y_impact_eps_m": -0.26054570043666625,
+      "CR_impact_eps_m": -0.21054198015084147,
+      "s_H_chi0": 0.2592592592592593
+    },
+    {
+      "lam": 0.1,
+      "h": 0.2,
+      "determinate": true,
+      "Y_impact_eps_m": -0.2351511601677062,
+      "CR_impact_eps_m": -0.1870520592243118,
+      "s_H_chi0": 0.27083333333333337
+    },
+    {
+      "lam": 0.1,
+      "h": 0.3,
+      "determinate": true,
+      "Y_impact_eps_m": -0.20987264991166052,
+      "CR_impact_eps_m": -0.16353712980129395,
+      "s_H_chi0": 0.28571428571428575
+    },
+    {
+      "lam": 0.1,
+      "h": 0.4,
+      "determinate": true,
+      "Y_impact_eps_m": -0.18475563825475091,
+      "CR_impact_eps_m": -0.13996639261723554,
+      "s_H_chi0": 0.30555555555555564
+    },
+    {
+      "lam": 0.1,
+      "h": 0.5,
+      "determinate": true,
+      "Y_impact_eps_m": -0.15988342637150027,
+      "CR_impact_eps_m": -0.11627885554290927,
+      "s_H_chi0": 0.33333333333333337
+    },
+    {
+      "lam": 0.1,
+      "h": 0.6,
+      "determinate": true,
+      "Y_impact_eps_m": -0.13543534771451857,
+      "CR_impact_eps_m": -0.09234228253262626,
+      "s_H_chi0": 0.37500000000000006
+    },
+    {
+      "lam": 0.1,
+      "h": 0.7,
+      "determinate": true,
+      "Y_impact_eps_m": -0.11189993114037156,
+      "CR_impact_eps_m": -0.06781814008507368,
+      "s_H_chi0": 0.4444444444444445
+    },
+    {
+      "lam": 0.1,
+      "h": 0.8,
+      "determinate": true,
+      "Y_impact_eps_m": -0.09125850247920834,
+      "CR_impact_eps_m": -0.04148113749054922,
+      "s_H_chi0": 0.5833333333333335
+    },
+    {
+      "lam": 0.15,
+      "h": 0.0,
+      "determinate": true,
+      "Y_impact_eps_m": -0.30410258161642467,
+      "CR_impact_eps_m": -0.2172161297260176,
+      "s_H_chi0": 0.375
+    },
+    {
+      "lam": 0.15,
+      "h": 0.1,
+      "determinate": true,
+      "Y_impact_eps_m": -0.27785358470537574,
+      "CR_impact_eps_m": -0.19405647185772285,
+      "s_H_chi0": 0.3888888888888889
+    },
+    {
+      "lam": 0.15,
+      "h": 0.2,
+      "determinate": true,
+      "Y_impact_eps_m": -0.2518279305032157,
+      "CR_impact_eps_m": -0.1708832385557535,
+      "s_H_chi0": 0.40625
+    },
+    {
+      "lam": 0.15,
+      "h": 0.3,
+      "determinate": true,
+      "Y_impact_eps_m": -0.2261117762407084,
+      "CR_impact_eps_m": -0.14766483346331977,
+      "s_H_chi0": 0.4285714285714286
+    },
+    {
+      "lam": 0.15,
+      "h": 0.4,
+      "determinate": true,
+      "Y_impact_eps_m": -0.200850673301036,
+      "CR_impact_eps_m": -0.12433613109111755,
+      "s_H_chi0": 0.45833333333333337
+    },
+    {
+      "lam": 0.15,
+      "h": 0.5,
+      "determinate": true,
+      "Y_impact_eps_m": -0.17632016369694228,
+      "CR_impact_eps_m": -0.10075437925539558,
+      "s_H_chi0": 0.5
+    },
+    {
+      "lam": 0.15,
+      "h": 0.6,
+      "determinate": true,
+      "Y_impact_eps_m": -0.1531369418817068,
+      "CR_impact_eps_m": -0.07656847094085341,
+      "s_H_chi0": 0.5625
+    },
+    {
+      "lam": 0.15,
+      "h": 0.7,
+      "determinate": true,
+      "Y_impact_eps_m": -0.13310335215125824,
+      "CR_impact_eps_m": -0.05070603891476502,
+      "s_H_chi0": 0.6666666666666666
+    },
+    {
+      "lam": 0.15,
+      "h": 0.8,
+      "determinate": true,
+      "Y_impact_eps_m": -0.12508142860797034,
+      "CR_impact_eps_m": -0.017868775515424318,
+      "s_H_chi0": 0.8750000000000001
+    },
+    {
+      "lam": 0.2,
+      "h": 0.0,
+      "determinate": true,
+      "Y_impact_eps_m": -0.3268195333450914,
+      "CR_impact_eps_m": -0.19609172000705477,
+      "s_H_chi0": 0.5
+    },
+    {
+      "lam": 0.2,
+      "h": 0.1,
+      "determinate": true,
+      "Y_impact_eps_m": -0.2995630328223098,
+      "CR_impact_eps_m": -0.17308086340844575,
+      "s_H_chi0": 0.5185185185185186
+    },
+    {
+      "lam": 0.2,
+      "h": 0.2,
+      "determinate": true,
+      "Y_impact_eps_m": -0.2727321268227425,
+      "CR_impact_eps_m": -0.15000266975250826,
+      "s_H_chi0": 0.5416666666666667
+    },
+    {
+      "lam": 0.2,
+      "h": 0.3,
+      "determinate": true,
+      "Y_impact_eps_m": -0.24651598360825286,
+      "CR_impact_eps_m": -0.12677964871281577,
+      "s_H_chi0": 0.5714285714285715
+    },
+    {
+      "lam": 0.2,
+      "h": 0.4,
+      "determinate": true,
+      "Y_impact_eps_m": -0.2212475376830087,
+      "CR_impact_eps_m": -0.10324885091873735,
+      "s_H_chi0": 0.6111111111111113
+    },
+    {
+      "lam": 0.2,
+      "h": 0.5,
+      "determinate": true,
+      "Y_impact_eps_m": -0.19759086275975826,
+      "CR_impact_eps_m": -0.07903634510390331,
+      "s_H_chi0": 0.6666666666666667
+    },
+    {
+      "lam": 0.2,
+      "h": 0.6,
+      "determinate": true,
+      "Y_impact_eps_m": -0.17715113379996503,
+      "CR_impact_eps_m": -0.0531453401399895,
+      "s_H_chi0": 0.7500000000000001
+    },
+    {
+      "lam": 0.2,
+      "h": 0.7,
+      "determinate": true,
+      "Y_impact_eps_m": -0.16531867569190664,
+      "CR_impact_eps_m": -0.022042490092254233,
+      "s_H_chi0": 0.888888888888889
+    },
+    {
+      "lam": 0.2,
+      "h": 0.8,
+      "determinate": false,
+      "Y_impact_eps_m": null,
+      "CR_impact_eps_m": null,
+      "s_H_chi0": 1.166666666666667
+    },
+    {
+      "lam": 0.25,
+      "h": 0.0,
+      "determinate": true,
+      "Y_impact_eps_m": -0.3562317876441804,
+      "CR_impact_eps_m": -0.1687413730946118,
+      "s_H_chi0": 0.625
+    },
+    {
+      "lam": 0.25,
+      "h": 0.1,
+      "determinate": true,
+      "Y_impact_eps_m": -0.3275118877001894,
+      "CR_impact_eps_m": -0.145560838977862,
+      "s_H_chi0": 0.6481481481481481
+    },
+    {
+      "lam": 0.25,
+      "h": 0.2,
+      "determinate": true,
+      "Y_impact_eps_m": -0.2995184018614438,
+      "CR_impact_eps_m": -0.12217197970664151,
+      "s_H_chi0": 0.6770833333333334
+    },
+    {
+      "lam": 0.25,
+      "h": 0.3,
+      "determinate": true,
+      "Y_impact_eps_m": -0.2726234533551964,
+      "CR_impact_eps_m": -0.09839041925601072,
+      "s_H_chi0": 0.7142857142857144
+    },
+    {
+      "lam": 0.25,
+      "h": 0.4,
+      "determinate": true,
+      "Y_impact_eps_m": -0.24751128630486172,
+      "CR_impact_eps_m": -0.07381915556460791,
+      "s_H_chi0": 0.763888888888889
+    },
+    {
+      "lam": 0.25,
+      "h": 0.5,
+      "determinate": true,
+      "Y_impact_eps_m": -0.22563208687244288,
+      "CR_impact_eps_m": -0.047501491973145835,
+      "s_H_chi0": 0.8333333333333334
+    },
+    {
+      "lam": 0.25,
+      "h": 0.6,
+      "determinate": true,
+      "Y_impact_eps_m": -0.21085739493839628,
+      "CR_impact_eps_m": -0.016646636442504942,
+      "s_H_chi0": 0.9375
+    },
+    {
+      "lam": 0.25,
+      "h": 0.7,
+      "determinate": true,
+      "Y_impact_eps_m": -0.21911405704810177,
+      "CR_impact_eps_m": 0.030752850112014247,
+      "s_H_chi0": 1.1111111111111112
+    },
+    {
+      "lam": 0.25,
+      "h": 0.8,
+      "determinate": false,
+      "Y_impact_eps_m": null,
+      "CR_impact_eps_m": null,
+      "s_H_chi0": 1.4583333333333335
+    },
+    {
+      "lam": 0.3,
+      "h": 0.0,
+      "determinate": true,
+      "Y_impact_eps_m": -0.39581084907114844,
+      "CR_impact_eps_m": -0.1319369496903829,
+      "s_H_chi0": 0.75
+    },
+    {
+      "lam": 0.3,
+      "h": 0.1,
+      "determinate": true,
+      "Y_impact_eps_m": -0.36459735814633276,
+      "CR_impact_eps_m": -0.10802884685817273,
+      "s_H_chi0": 0.7777777777777778
+    },
+    {
+      "lam": 0.3,
+      "h": 0.2,
+      "determinate": true,
+      "Y_impact_eps_m": -0.3345437059517825,
+      "CR_impact_eps_m": -0.08363592648794553,
+      "s_H_chi0": 0.8125
+    },
+    {
+      "lam": 0.3,
+      "h": 0.3,
+      "determinate": true,
+      "Y_impact_eps_m": -0.30635378586039336,
+      "CR_impact_eps_m": -0.058353102068646426,
+      "s_H_chi0": 0.8571428571428572
+    },
+    {
+      "lam": 0.3,
+      "h": 0.4,
+      "determinate": true,
+      "Y_impact_eps_m": -0.28137417331399395,
+      "CR_impact_eps_m": -0.03126379703488815,
+      "s_H_chi0": 0.9166666666666667
+    },
+    {
+      "lam": 0.3,
+      "h": 0.5,
+      "determinate": true,
+      "Y_impact_eps_m": -0.26263994781218136,
+      "CR_impact_eps_m": 3.684285072016364e-17,
+      "s_H_chi0": 1.0
+    },
+    {
+      "lam": 0.3,
+      "h": 0.6,
+      "determinate": true,
+      "Y_impact_eps_m": -0.25929640758475747,
+      "CR_impact_eps_m": 0.04321606793079292,
+      "s_H_chi0": 1.125
+    },
+    {
+      "lam": 0.3,
+      "h": 0.7,
+      "determinate": false,
+      "Y_impact_eps_m": null,
+      "CR_impact_eps_m": null,
+      "s_H_chi0": 1.3333333333333333
+    },
+    {
+      "lam": 0.3,
+      "h": 0.8,
+      "determinate": false,
+      "Y_impact_eps_m": null,
+      "CR_impact_eps_m": null,
+      "s_H_chi0": 1.7500000000000002
+    },
+    {
+      "lam": 0.35,
+      "h": 0.0,
+      "determinate": true,
+      "Y_impact_eps_m": -0.45192964302437144,
+      "CR_impact_eps_m": -0.07975228994547746,
+      "s_H_chi0": 0.875
+    },
+    {
+      "lam": 0.35,
+      "h": 0.1,
+      "determinate": true,
+      "Y_impact_eps_m": -0.4153191521561501,
+      "CR_impact_eps_m": -0.05429008524916993,
+      "s_H_chi0": 0.9074074074074074
+    },
+    {
+      "lam": 0.35,
+      "h": 0.2,
+      "determinate": true,
+      "Y_impact_eps_m": -0.3804770999770831,
+      "CR_impact_eps_m": -0.027976257351256105,
+      "s_H_chi0": 0.9479166666666667
+    },
+    {
+      "lam": 0.35,
+      "h": 0.3,
+      "determinate": true,
+      "Y_impact_eps_m": -0.3487780093319135,
+      "CR_impact_eps_m": 2.908464723127369e-17,
+      "s_H_chi0": 1.0000000000000002
+    },
+    {
+      "lam": 0.35,
+      "h": 0.4,
+      "determinate": true,
+      "Y_impact_eps_m": -0.32283383093414036,
+      "CR_impact_eps_m": 0.03165037558177845,
+      "s_H_chi0": 1.0694444444444446
+    },
+    {
+      "lam": 0.35,
+      "h": 0.5,
+      "determinate": false,
+      "Y_impact_eps_m": null,
+      "CR_impact_eps_m": null,
+      "s_H_chi0": 1.1666666666666667
+    },
+    {
+      "lam": 0.35,
+      "h": 0.6,
+      "determinate": false,
+      "Y_impact_eps_m": null,
+      "CR_impact_eps_m": null,
+      "s_H_chi0": 1.3125
+    },
+    {
+      "lam": 0.35,
+      "h": 0.7,
+      "determinate": false,
+      "Y_impact_eps_m": null,
+      "CR_impact_eps_m": null,
+      "s_H_chi0": 1.5555555555555556
+    },
+    {
+      "lam": 0.35,
+      "h": 0.8,
+      "determinate": false,
+      "Y_impact_eps_m": null,
+      "CR_impact_eps_m": null,
+      "s_H_chi0": 2.041666666666667
+    },
+    {
+      "lam": 0.4,
+      "h": 0.0,
+      "determinate": true,
+      "Y_impact_eps_m": -0.5376943552717262,
+      "CR_impact_eps_m": 1.1996180223914806e-16,
+      "s_H_chi0": 1.0
+    },
+    {
+      "lam": 0.4,
+      "h": 0.1,
+      "determinate": true,
+      "Y_impact_eps_m": -0.48487765089083185,
+      "CR_impact_eps_m": 0.026937647271712814,
+      "s_H_chi0": 1.0370370370370372
+    },
+    {
+      "lam": 0.4,
+      "h": 0.2,
+      "determinate": true,
+      "Y_impact_eps_m": -0.4358315900964845,
+      "CR_impact_eps_m": 0.054478948762060664,
+      "s_H_chi0": 1.0833333333333335
+    },
+    {
+      "lam": 0.4,
+      "h": 0.3,
+      "determinate": false,
+      "Y_impact_eps_m": null,
+      "CR_impact_eps_m": null,
+      "s_H_chi0": 1.142857142857143
+    },
+    {
+      "lam": 0.4,
+      "h": 0.4,
+      "determinate": false,
+      "Y_impact_eps_m": null,
+      "CR_impact_eps_m": null,
+      "s_H_chi0": 1.2222222222222225
+    },
+    {
+      "lam": 0.4,
+      "h": 0.5,
+      "determinate": false,
+      "Y_impact_eps_m": null,
+      "CR_impact_eps_m": null,
+      "s_H_chi0": 1.3333333333333335
+    },
+    {
+      "lam": 0.4,
+      "h": 0.6,
+      "determinate": false,
+      "Y_impact_eps_m": null,
+      "CR_impact_eps_m": null,
+      "s_H_chi0": 1.5000000000000002
+    },
+    {
+      "lam": 0.4,
+      "h": 0.7,
+      "determinate": false,
+      "Y_impact_eps_m": null,
+      "CR_impact_eps_m": null,
+      "s_H_chi0": 1.777777777777778
+    },
+    {
+      "lam": 0.4,
+      "h": 0.8,
+      "determinate": false,
+      "Y_impact_eps_m": null,
+      "CR_impact_eps_m": null,
+      "s_H_chi0": 2.333333333333334
+    }
+  ]
+}

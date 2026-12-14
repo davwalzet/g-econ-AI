@@ -1,0 +1,652 @@
+{
+  "T": 300,
+  "window": 20,
+  "definitions": {
+    "kind": "counterfactual: the equilibrium is solved again without the channel",
+    "difference": "counterfactual minus baseline, in output units"
+  },
+  "counterfactuals": {
+    "no_htm_income": {
+      "label": "hand-to-mouth consumption does not respond to income",
+      "modify": {
+        "hand_to_mouth <- W": "cut",
+        "hand_to_mouth <- N": "cut"
+      },
+      "replace": null,
+      "shocks": {
+        "eps_a": {
+          "well_posed": true,
+          "smin_ratio": 1.001007072243161,
+          "response_change": 2.9738116732787372e-15,
+          "message": "well posed: the responses and the smallest singular value of H_U settle",
+          "Y": {
+            "impact": 0.3458544615708304,
+            "cumulative": 4.709527943229803,
+            "difference_impact": 0.04842090704341523,
+            "difference_cumulative": 0.07186282226413088
+          },
+          "CR": {
+            "impact": 0.4150253538822782,
+            "cumulative": 5.651433531838743,
+            "difference_impact": 0.01605193208461958,
+            "difference_cumulative": 0.42511712056856155
+          },
+          "CH": {
+            "impact": 0.0,
+            "cumulative": 0.0,
+            "difference_impact": 0.21026578183082587,
+            "difference_cumulative": -1.6944086692232172
+          },
+          "Pi": {
+            "impact": -1.0029539979416122,
+            "cumulative": -8.605659404704014,
+            "difference_impact": 0.04546205960900207,
+            "difference_cumulative": -0.3255671118118393
+          },
+          "rr": {
+            "impact": -0.44411766373153305,
+            "cumulative": -2.8325280789453537,
+            "difference_impact": 0.09686167701824389,
+            "difference_cumulative": -0.07418395237752806
+          }
+        },
+        "eps_m": {
+          "well_posed": true,
+          "smin_ratio": 1.001007072243161,
+          "response_change": 7.211571692188197e-16,
+          "message": "well posed: the responses and the smallest singular value of H_U settle",
+          "Y": {
+            "impact": -0.1323009674628828,
+            "cumulative": -0.4140136114055302,
+            "difference_impact": 0.06528989535418617,
+            "difference_cumulative": 0.29703439762044853
+          },
+          "CR": {
+            "impact": -0.15876116095441922,
+            "cumulative": -0.4968163336833816,
+            "difference_impact": -0.07972481582708775,
+            "difference_cumulative": -0.07018814054631378
+          },
+          "CH": {
+            "impact": 0.0,
+            "cumulative": 0.0,
+            "difference_impact": 0.7903634512404394,
+            "difference_cumulative": 2.1331470883952184
+          },
+          "Pi": {
+            "impact": -0.2813059316196743,
+            "cumulative": -0.5808936039788486,
+            "difference_impact": 0.20069964127929318,
+            "difference_cumulative": 0.528098164786619
+          },
+          "rr": {
+            "impact": 0.6583858280436011,
+            "cumulative": 1.221238861786866,
+            "difference_impact": 0.1988982005538335,
+            "difference_cumulative": 0.6132651467648805
+          }
+        }
+      },
+      "well_posed": true
+    },
+    "no_habit_feedback": {
+      "label": "the habit stock does not respond (Ricardian consumption and the union's MRS)",
+      "modify": {
+        "ricardian <- Y": "cut",
+        "union <- Y": "contemporaneous"
+      },
+      "replace": null,
+      "shocks": {
+        "eps_a": {
+          "well_posed": true,
+          "smin_ratio": 1.0000219716574632,
+          "response_change": 3.1899513230977162e-15,
+          "message": "well posed: the responses and the smallest singular value of H_U settle",
+          "Y": {
+            "impact": 0.37522804495455514,
+            "cumulative": 3.2960907454041997,
+            "difference_impact": 0.07779449042713998,
+            "difference_cumulative": -1.3415743755614726
+          },
+          "CR": {
+            "impact": 0.4300912179687138,
+            "cumulative": 3.778021665192939,
+            "difference_impact": 0.0311177961710552,
+            "difference_cumulative": -1.4482947460772424
+          },
+          "CH": {
+            "impact": 0.1009121798667742,
+            "cumulative": 0.8864361463112743,
+            "difference_impact": 0.31117796169760004,
+            "difference_cumulative": -0.8079725229119429
+          },
+          "Pi": {
+            "impact": -0.8640890342934511,
+            "cumulative": -7.590359802356567,
+            "difference_impact": 0.18432702325716321,
+            "difference_cumulative": 0.689732490535607
+          },
+          "rr": {
+            "impact": -0.3308393983912241,
+            "cumulative": -2.9061705112806586,
+            "difference_impact": 0.21013994235855282,
+            "difference_cumulative": -0.14782638471283294
+          }
+        },
+        "eps_m": {
+          "well_posed": true,
+          "smin_ratio": 1.0000219716574632,
+          "response_change": 2.1223390150885794e-16,
+          "message": "well posed: the responses and the smallest singular value of H_U settle",
+          "Y": {
+            "impact": -0.24520919566172641,
+            "cumulative": -0.4904179236240286,
+            "difference_impact": -0.04761833284465744,
+            "difference_cumulative": 0.22063008540195017
+          },
+          "CR": {
+            "impact": -0.09808367826531598,
+            "cumulative": -0.19616716945086232,
+            "difference_impact": -0.019047333137984512,
+            "difference_cumulative": 0.23046102368620547
+          },
+          "CH": {
+            "impact": -0.9808367826123608,
+            "cumulative": -1.961671694427025,
+            "difference_impact": -0.19047333137192146,
+            "difference_cumulative": 0.17147539396819345
+          },
+          "Pi": {
+            "impact": -0.5001504859026825,
+            "cumulative": -1.0003000178440193,
+            "difference_impact": -0.018144913003715013,
+            "difference_cumulative": 0.10869175092144823
+          },
+          "rr": {
+            "impact": 0.3772449163523308,
+            "cumulative": 0.7544891131670862,
+            "difference_impact": -0.08224271113743681,
+            "difference_cumulative": 0.14651539814510084
+          }
+        }
+      },
+      "well_posed": true
+    },
+    "no_policy_output": {
+      "label": "policy does not respond to output (phi_y = 0)",
+      "modify": {
+        "policy <- Y": "cut"
+      },
+      "replace": null,
+      "shocks": {
+        "eps_a": {
+          "well_posed": true,
+          "smin_ratio": 1.0001684201768724,
+          "response_change": 9.51619735449196e-15,
+          "message": "well posed: the responses and the smallest singular value of H_U settle",
+          "Y": {
+            "impact": 0.3022034370426118,
+            "cumulative": 5.146895788527548,
+            "difference_impact": 0.004769882515196666,
+            "difference_cumulative": 0.5092306675618756
+          },
+          "CR": {
+            "impact": 0.4008813748037499,
+            "cumulative": 5.529674242943898,
+            "difference_impact": 0.001907953006091312,
+            "difference_cumulative": 0.30335783167371666
+          },
+          "CH": {
+            "impact": -0.19118625177071127,
+            "cumulative": 3.233003516171706,
+            "difference_impact": 0.01907953006011459,
+            "difference_cumulative": 1.5385948469484887
+          },
+          "Pi": {
+            "impact": -0.6733154983155069,
+            "cumulative": -4.291787961361858,
+            "difference_impact": 0.37510055923510743,
+            "difference_cumulative": 3.9883043315303164
+          },
+          "rr": {
+            "impact": -0.5009719208956172,
+            "cumulative": -2.7663106620867186,
+            "difference_impact": 0.04000741985415979,
+            "difference_cumulative": -0.007966535518892925
+          }
+        },
+        "eps_m": {
+          "well_posed": true,
+          "smin_ratio": 1.0001684201768724,
+          "response_change": 9.416808176230562e-16,
+          "message": "well posed: the responses and the smallest singular value of H_U settle",
+          "Y": {
+            "impact": -0.22105878470583332,
+            "cumulative": -0.8717944640331035,
+            "difference_impact": -0.023467921888764343,
+            "difference_cumulative": -0.1607464550071247
+          },
+          "CR": {
+            "impact": -0.08842351388289718,
+            "cumulative": -0.5230752019596234,
+            "difference_impact": -0.009387168755565709,
+            "difference_cumulative": -0.09644700882255564
+          },
+          "CH": {
+            "impact": -0.8842351387921905,
+            "cumulative": -2.6153907743081617,
+            "difference_impact": -0.09387168755175113,
+            "difference_cumulative": -0.4822436859129433
+          },
+          "Pi": {
+            "impact": -0.5899652141368107,
+            "cumulative": -1.459701755892378,
+            "difference_impact": -0.10795964123784318,
+            "difference_cumulative": -0.35070998712691037
+          },
+          "rr": {
+            "impact": 0.4809766014625874,
+            "cumulative": 0.680184932216104,
+            "difference_impact": 0.02148897397281979,
+            "difference_cumulative": 0.0722112171941186
+          }
+        }
+      },
+      "well_posed": true
+    },
+    "no_fisher": {
+      "label": "households ignore expected inflation (they respond to the nominal rate)",
+      "modify": {
+        "fisher <- Pi": "cut"
+      },
+      "replace": null,
+      "shocks": {
+        "eps_a": {
+          "well_posed": true,
+          "smin_ratio": 1.0001980886329214,
+          "response_change": 5.336739588300896e-15,
+          "message": "well posed: the responses and the smallest singular value of H_U settle",
+          "Y": {
+            "impact": 0.35222089043064864,
+            "cumulative": 5.357088440347078,
+            "difference_impact": 0.05478733590323348,
+            "difference_cumulative": 0.7194233193814057
+          },
+          "CR": {
+            "impact": 0.4208883561590931,
+            "cumulative": 5.655625895467986,
+            "difference_impact": 0.02191493436143449,
+            "difference_cumulative": 0.42930948419780446
+          },
+          "CH": {
+            "impact": 0.008883561774389523,
+            "cumulative": 3.8644011644461855,
+            "difference_impact": 0.21914934360521537,
+            "difference_cumulative": 2.169992495222968
+          },
+          "Pi": {
+            "impact": -0.5285007552387898,
+            "cumulative": -3.732167283227971,
+            "difference_impact": 0.5199153023118245,
+            "difference_cumulative": 4.547925009664203
+          },
+          "rr": {
+            "impact": -0.6166406878603556,
+            "cumulative": -2.9197067075905903,
+            "difference_impact": -0.0756613471105787,
+            "difference_cumulative": -0.16136258102276457
+          }
+        },
+        "eps_m": {
+          "well_posed": true,
+          "smin_ratio": 1.0001980886329214,
+          "response_change": 3.1409654598319827e-16,
+          "message": "well posed: the responses and the smallest singular value of H_U settle",
+          "Y": {
+            "impact": -0.15533153225497703,
+            "cumulative": -0.5447861823585504,
+            "difference_impact": 0.04225933056209194,
+            "difference_cumulative": 0.1662618266674284
+          },
+          "CR": {
+            "impact": -0.06213261290238703,
+            "cumulative": -0.32687130807859444,
+            "difference_impact": 0.016903732224944443,
+            "difference_cumulative": 0.09975688505847335
+          },
+          "CH": {
+            "impact": -0.6213261289980251,
+            "cumulative": -1.6343605537006258,
+            "difference_impact": 0.1690373222424143,
+            "difference_cumulative": 0.49878653469459255
+          },
+          "Pi": {
+            "impact": -0.3694670805728702,
+            "cumulative": -0.8331070751768246,
+            "difference_impact": 0.1125384923260973,
+            "difference_cumulative": 0.275884693588643
+          },
+          "rr": {
+            "impact": 0.3681336130782311,
+            "cumulative": 0.4779443889415619,
+            "difference_impact": -0.09135401441153651,
+            "difference_cumulative": -0.1300293260804235
+          }
+        }
+      },
+      "well_posed": true
+    },
+    "real_rate_rule": {
+      "label": "no endogenous policy response: the real rate follows the shock",
+      "modify": {},
+      "replace": "policy -> real_rate_rule",
+      "shocks": {
+        "eps_a": {
+          "well_posed": true,
+          "smin_ratio": 1.116671316211953,
+          "response_change": 1.3254449251968299e-15,
+          "message": "well posed: the responses and the smallest singular value of H_U settle",
+          "Y": {
+            "impact": -0.6999999956738862,
+            "cumulative": -19.510184965835645,
+            "difference_impact": -0.9974335502013013,
+            "difference_cumulative": -24.147850086801316
+          },
+          "CR": {
+            "impact": 1.7145964436529434e-09,
+            "cumulative": -9.161980500891545,
+            "difference_impact": -0.39897342008306214,
+            "difference_cumulative": -14.388296912161726
+          },
+          "CH": {
+            "impact": -4.1999999824955125,
+            "cumulative": -71.25120728820707,
+            "difference_impact": -3.9897342006646865,
+            "difference_cumulative": -72.94561595743029
+          },
+          "Pi": {
+            "impact": -18.8465152939919,
+            "cumulative": -189.03426683007103,
+            "difference_impact": -17.798099236441285,
+            "difference_cumulative": -180.75417453717887
+          },
+          "rr": {
+            "impact": -1.1852891168562252e-09,
+            "cumulative": -1.1505006385081895e-08,
+            "difference_impact": 0.5409793395644878,
+            "difference_cumulative": 2.7583441150628194
+          }
+        },
+        "eps_m": {
+          "well_posed": true,
+          "smin_ratio": 1.116671316211953,
+          "response_change": 8.006416044188461e-16,
+          "message": "well posed: the responses and the smallest singular value of H_U settle",
+          "Y": {
+            "impact": -0.6499999999239623,
+            "cumulative": -4.327285519775465,
+            "difference_impact": -0.45240913710689334,
+            "difference_cumulative": -3.616237510749486
+          },
+          "CR": {
+            "impact": -0.25999999997124296,
+            "cumulative": -2.595853282082607,
+            "difference_impact": -0.18096365484391147,
+            "difference_cumulative": -2.1692250889455393
+          },
+          "CH": {
+            "impact": -2.5999999996042775,
+            "cumulative": -12.984446707781352,
+            "difference_impact": -1.8096365483638381,
+            "difference_cumulative": -10.851299619386133
+          },
+          "Pi": {
+            "impact": -2.8934349721544588,
+            "cumulative": -11.107259675392354,
+            "difference_impact": -2.4114293992554914,
+            "difference_cumulative": -9.998267906626888
+          },
+          "rr": {
+            "impact": 0.9999999998737036,
+            "cumulative": 1.9999980921510978,
+            "difference_impact": 0.540512372383936,
+            "difference_cumulative": 1.3920243771291125
+          }
+        }
+      },
+      "well_posed": true
+    },
+    "myopic_ricardian": {
+      "label": "Ricardian households respond only to the current real rate",
+      "modify": {
+        "ricardian <- rr": "no_anticipation"
+      },
+      "replace": null,
+      "shocks": {
+        "eps_a": {
+          "well_posed": true,
+          "smin_ratio": 1.0004157339390907,
+          "response_change": 4.0010796342532745e-15,
+          "message": "well posed: the responses and the smallest singular value of H_U settle",
+          "Y": {
+            "impact": 0.04552019164134436,
+            "cumulative": 0.7923858581770387,
+            "difference_impact": -0.2519133628860708,
+            "difference_cumulative": -3.8452792627886336
+          },
+          "CR": {
+            "impact": 0.29820807664258786,
+            "cumulative": 2.9322199403594507,
+            "difference_impact": -0.10076534515507074,
+            "difference_cumulative": -2.2940964709107305
+          },
+          "CH": {
+            "impact": -1.2179192333396198,
+            "cumulative": -9.906784552546187,
+            "difference_impact": -1.007653451508794,
+            "difference_cumulative": -11.601193221769403
+          },
+          "Pi": {
+            "impact": -3.834438657581492,
+            "cumulative": -33.40891365116997,
+            "difference_impact": -2.7860226000308774,
+            "difference_cumulative": -25.128821358277794
+          },
+          "rr": {
+            "impact": -2.2939082815454226,
+            "cumulative": -19.681441444754178,
+            "difference_impact": -1.7529289407956457,
+            "difference_cumulative": -16.92309731818635
+          }
+        },
+        "eps_m": {
+          "well_posed": true,
+          "smin_ratio": 1.0004157339390907,
+          "response_change": 6.19743135943007e-16,
+          "message": "well posed: the responses and the smallest singular value of H_U settle",
+          "Y": {
+            "impact": -0.16794604494311988,
+            "cumulative": -0.6775655814405023,
+            "difference_impact": 0.029644817873949098,
+            "difference_cumulative": 0.03348242758547648
+          },
+          "CR": {
+            "impact": -0.06717841797767636,
+            "cumulative": -0.4065379580151413,
+            "difference_impact": 0.011857927149655112,
+            "difference_cumulative": 0.02009023512192648
+          },
+          "CH": {
+            "impact": -0.6717841797488192,
+            "cumulative": -2.032703698495539,
+            "difference_impact": 0.11857927149162018,
+            "difference_cumulative": 0.10044338989967949
+          },
+          "Pi": {
+            "impact": -0.4583207895209486,
+            "cumulative": -1.1548745293966665,
+            "difference_impact": 0.02368478337801888,
+            "difference_cumulative": -0.04588276063119889
+          },
+          "rr": {
+            "impact": 0.5167570612945097,
+            "cumulative": 0.6254601302131662,
+            "difference_impact": 0.05726943380474209,
+            "difference_cumulative": 0.01748641519118077
+          }
+        }
+      },
+      "well_posed": true
+    },
+    "myopic_pricing": {
+      "label": "firms price on current marginal cost only",
+      "modify": {
+        "pricing <- MC": "no_anticipation"
+      },
+      "replace": null,
+      "shocks": {
+        "eps_a": {
+          "well_posed": true,
+          "smin_ratio": 1.0000867354531817,
+          "response_change": 9.664887938155897e-16,
+          "message": "well posed: the responses and the smallest singular value of H_U settle",
+          "Y": {
+            "impact": 0.036550163167557916,
+            "cumulative": 0.5952047833163634,
+            "difference_impact": -0.2608833913598572,
+            "difference_cumulative": -4.042460337649309
+          },
+          "CR": {
+            "impact": 0.2946200652530505,
+            "cumulative": 2.814647691243324,
+            "difference_impact": -0.10435335654460809,
+            "difference_cumulative": -2.4116687200268574
+          },
+          "CH": {
+            "impact": -1.2537993472335016,
+            "cumulative": -10.50200975610864,
+            "difference_impact": -1.0435335654026758,
+            "difference_cumulative": -12.196418425331856
+          },
+          "Pi": {
+            "impact": -0.4430384581559794,
+            "cumulative": -3.8102024139456363,
+            "difference_impact": 0.6053775993946349,
+            "difference_cumulative": 4.469889878946538
+          },
+          "rr": {
+            "impact": -0.25264405379345395,
+            "cumulative": -1.9981106138215776,
+            "difference_impact": 0.288335286956323,
+            "difference_cumulative": 0.7602335127462481
+          }
+        },
+        "eps_m": {
+          "well_posed": true,
+          "smin_ratio": 1.0000867354531817,
+          "response_change": 7.57891916473828e-16,
+          "message": "well posed: the responses and the smallest singular value of H_U settle",
+          "Y": {
+            "impact": -0.27466557249095147,
+            "cumulative": -1.0339182156256186,
+            "difference_impact": -0.0770747096738825,
+            "difference_cumulative": -0.32287020659963983
+          },
+          "CR": {
+            "impact": -0.10986622899708119,
+            "cumulative": -0.6203497151705847,
+            "difference_impact": -0.03082988386974972,
+            "difference_cumulative": -0.1937215220335169
+          },
+          "CH": {
+            "impact": -1.0986622899251113,
+            "cumulative": -3.1017607177912745,
+            "difference_impact": -0.3082988386846719,
+            "difference_cumulative": -0.9686136293960561
+          },
+          "Pi": {
+            "impact": -0.28291732765513633,
+            "cumulative": -0.709988841405341,
+            "difference_impact": 0.19908824524383117,
+            "difference_cumulative": 0.39900292736012655
+          },
+          "rr": {
+            "impact": 0.6180455387838474,
+            "cumulative": 0.8451283532268133,
+            "difference_impact": 0.15855791129407976,
+            "difference_cumulative": 0.23715463820482796
+          }
+        }
+      },
+      "well_posed": true
+    }
+  },
+  "ill_posed_check": {
+    "peg": {
+      "label": "an interest-rate peg (expected to be ill-posed)",
+      "modify": {},
+      "replace": "policy -> peg",
+      "shocks": {
+        "eps_a": {
+          "well_posed": false,
+          "smin_ratio": "inf",
+          "response_change": "nan",
+          "message": "ill-posed: H_U is singular, so the equilibrium conditions do not pin down the unknowns (an indeterminate model, or a cut or replacement that removed what determines an unknown). Do not interpret this solution"
+        },
+        "eps_m": {
+          "well_posed": false,
+          "smin_ratio": 0.056012980918235755,
+          "response_change": 0.9981547713018488,
+          "message": "ill-posed: the smallest singular value of H_U falls by 5.6e-02 as the horizon grows (unbounded inverse). Either the equilibrium is indeterminate, or a block has a unit root (a representative household's decision rule with beta(1+r) = 1: solve with its Euler equation and use the decision rule for accounting). Do not interpret this solution"
+        }
+      },
+      "well_posed": false
+    }
+  },
+  "baseline": {
+    "eps_a": {
+      "Y": {
+        "impact": 0.29743355452741516,
+        "cumulative": 4.637665120965672
+      },
+      "CR": {
+        "impact": 0.3989734217976586,
+        "cumulative": 5.226316411270181
+      },
+      "CH": {
+        "impact": -0.21026578183082587,
+        "cumulative": 1.6944086692232172
+      },
+      "Pi": {
+        "impact": -1.0484160575506143,
+        "cumulative": -8.280092292892174
+      },
+      "rr": {
+        "impact": -0.5409793407497769,
+        "cumulative": -2.7583441265678257
+      }
+    },
+    "eps_m": {
+      "Y": {
+        "impact": -0.19759086281706897,
+        "cumulative": -0.7110480090259788
+      },
+      "CR": {
+        "impact": -0.07903634512733147,
+        "cumulative": -0.4266281931370678
+      },
+      "CH": {
+        "impact": -0.7903634512404394,
+        "cumulative": -2.1331470883952184
+      },
+      "Pi": {
+        "impact": -0.4820055728989675,
+        "cumulative": -1.1089917687654676
+      },
+      "rr": {
+        "impact": 0.4594876274897676,
+        "cumulative": 0.6079737150219854
+      }
+    }
+  }
+}

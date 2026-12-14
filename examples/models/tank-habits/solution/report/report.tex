@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+\title{TANK-H: solution report}
+\author{Prepared with the dev-solve-dsge skill}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We solve a two-agent New Keynesian model with external habits to first order. The
+steady state is in closed form; the dynamics follow from a QZ decomposition of the
+linearized system, whose Jacobians are derived symbolically. The solution reproduces the
+three-equation model's closed form when the hand-to-mouth share and the habit are zero,
+and agrees with an independent sequence-space solution to $3\times10^{-17}$.
+\end{abstract}
+
+\section{Summary}
+\begin{itemize}
+  \item \textbf{Solution concept:} first-order perturbation, chosen because the questions
+        concern the transmission of small shocks.
+  \item \textbf{Method:} QZ decomposition with Blanchard--Kahn diagnostics; analytical
+        Jacobians.
+  \item \textbf{Accuracy:} steady-state residual $2\times10^{-16}$; analytical and
+        finite-difference Jacobians agree to $1.4\times10^{-10}$; QZ and sequence-space
+        impulse responses agree to $3\times10^{-17}$.
+\end{itemize}
+
+\section{The model}
+The specification is in \texttt{model.tex}; the solver uses its conditions (1)--(11)
+unchanged. The calibration is in Table~\ref{tab:cal}.
+\begin{table}[ht]
+  \centering
+  \caption{Calibration}\label{tab:cal}
+  \begin{tabular}{llll}
+    \toprule
+    Parameter & Meaning & Value & Source or target \\
+    \midrule
+    $\beta$ & discount factor & 0.99 & 4\% annual real rate \\
+    $\varphi$ & inverse Frisch elasticity & 1 & standard \\
+    $\chi$ & weight of hours & 1.667 & $N = 1$ \\
+    $\varepsilon$ & elasticity of substitution & 6 & 20\% markup \\
+    $\psi$ & Rotemberg cost & 58.25 & slope of Calvo with $\theta = 0.75$ \\
+    $\lambda$ & hand-to-mouth share & 0.2 & Bilbiie (2008) \\
+    $h$ & external habit & 0.5 & moderate \\
+    $\phi_\pi, \phi_y$ & Taylor rule & 1.5, 0.125 & Taylor (1993) \\
+    $\rho_a, \sigma_a$ & technology & 0.9, 0.007 & standard \\
+    $\rho_m, \sigma_m$ & policy shock & 0.5, 0.0025 & Gal\'i (2015, ch.~3) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Analytical results}
+\subsection{Steady state}
+At zero inflation, the Phillips curve gives $MC = (\varepsilon-1)/\varepsilon$, so
+$W = MC$; the union's wage gives $N = [MC/(\chi(1-h))]^{1/(1+\varphi)}$, and
+$Y = C = N$, $C^H = MC\,N$, $C^R = N(1-\lambda MC)/(1-\lambda)$, $R = 1/\beta$. Choosing
+$\chi = MC/(1-h)$ sets $N = 1$. Percent responses do not depend on $\chi$, which only
+scales the steady-state quantities.
+
+\subsection{Dynamics}
+Determinacy requires $\phi_\pi > 0.9927$, the bound of the three-equation model. Without
+habits, the hand-to-mouth share must satisfy $\lambda\, MC\,(2+\varphi) < 1$, so
+$\lambda < 0.4$: beyond it the income of hand-to-mouth households responds so strongly
+to output that aggregate demand logic is inverted (Bilbiie 2008). With $h = 0.5$ the bound
+falls to $\lambda < 0.344$. With $\lambda = h = 0$, the responses to a policy shock equal
+Gal\'i's (2015) closed form.
+
+\section{Computational structure}
+Figure~\ref{fig:dag} shows the computational graph: given paths of technology and the
+policy shock, and guesses of Ricardian consumption, inflation and output, the blocks
+compute all other variables; the solution sets the Euler, Phillips-curve and aggregation
+residuals to zero.
+\begin{figure}[ht]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/dag-dynamic.tex}}
+  \caption{Computational DAG of the dynamic model. Orange: exogenous inputs; blue:
+    unknowns; grey: blocks, with the equations they evaluate; green: targets.}
+  \label{fig:dag}
+\end{figure}
+
+\section{Solution method}
+\begin{algorithm}[ht]
+  \caption{First-order solution}
+  \begin{algorithmic}[1]
+    \Require parameters (with $\chi$ calibrated unless given)
+    \State compute the closed-form steady state
+    \State evaluate the symbolic Jacobians $A, B, C, D$ of conditions (1)--(11)
+    \State QZ-decompose the companion pencil; count stable roots (Blanchard--Kahn)
+    \State \Return $P, Q$ with $x_t = P x_{t-1} + Q \varepsilon_t$
+  \end{algorithmic}
+\end{algorithm}
+
+\section{Results}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{irf-eps_m.pdf}
+  \caption{Responses to a one-standard-deviation monetary policy shock (100 basis points
+    annualized). Quantities in \% deviations; rates in annualized percentage points.}
+\end{figure}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{irf-eps_a.pdf}
+  \caption{Responses to a one-standard-deviation technology shock (0.7\%).}
+\end{figure}
+
+\section{Accuracy}
+\begin{table}[ht]
+  \centering
+  \caption{Verification at the default calibration (\texttt{results/accuracy.json})}
+  \begin{tabular}{lll}
+    \toprule
+    Check & Tolerance & Result \\
+    \midrule
+    Steady-state residual & $10^{-12}$ & $2.2\times10^{-16}$ \\
+    Analytical vs finite-difference Jacobians & $10^{-7}$ & $1.4\times10^{-10}$ \\
+    QZ vs sequence space & $10^{-10}$ & $2.8\times10^{-17}$ \\
+    Three-equation closed form ($\lambda = h = 0$) & $10^{-12}$ & passed \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Over 50 random draws from the validated parameter ranges, 44 solve with the same accuracy
+and 6, all with high $\lambda$ and $h$, are indeterminate.
+
+\section{Limitations}
+First order only. Jointly high $\lambda$ and $h$ are indeterminate.
+
+\begin{thebibliography}{9}
+  \bibitem{bilbiie} Bilbiie, F.\ O.\ (2008). Limited asset markets participation,
+    monetary policy and (inverted) aggregate demand logic. \emph{Journal of Economic
+    Theory} 140(1), 162--196.
+  \bibitem{gali} Gal\'i, J.\ (2015). \emph{Monetary Policy, Inflation, and the Business
+    Cycle}, 2nd ed. Princeton University Press.
+  \bibitem{klein} Klein, P.\ (2000). Using the generalized Schur form to solve a
+    multivariate linear rational expectations model. \emph{Journal of Economic Dynamics
+    and Control} 24(10), 1405--1423.
+\end{thebibliography}
+\end{document}

@@ -129,7 +129,8 @@ How to build it:
    C_{t+1} in a block downstream of the one that computes C_t, and let a block that
    accumulates a stock (K_t from K_{t-1} and I_t) take only the flow as input.
 4. Check it: no cycles, every input resolved, as many unknowns as targets.
-   `<skill-dir>/scripts/dag.py` checks all three.
+   `<skill-dir>/scripts/dag.py` checks all three. With `--structure` it also checks that
+   the system is not structurally singular, and shows its causal ordering (below).
 
 The same blocks serve several DAGs; draw the ones the solution uses:
 
@@ -168,9 +169,20 @@ python3 <skill-dir>/scripts/dag.py solution/dag/dynamic.json \
   --tikz solution/report/figures/dag-dynamic.tex
 ```
 
+Add `--structure` for the causal ordering (Simon 1953). Exit status 1 means the system
+is structurally singular: no assignment of conditions to unknowns exists for any
+parameter values, so fix the DAG. Otherwise it lists blocks of variables that can be
+solved one after another; solving the early ones first and separately shrinks the
+numerical problem. Incidence is block-level, so coarse blocks hide this structure. An RBC
+steady state written in levels, with one firm block, leaves five of its six variables in
+one simultaneous block. Written in the capital-labor ratio k, with the rental rate and the wage in
+separate blocks, it is solved in sequence: the Euler equation gives r, then k, then w,
+leaving two equations in L and C.
+
 Put the text summary and the Mermaid diagram in the technical report, and `\input` the
-TikZ file in the human report (`--plot file.png` draws it with matplotlib for a quick
-look). If the automatic layout of a large DAG is cluttered, draw a simplified version for
+TikZ file in the human report. `--plot file.png` draws it with matplotlib for a quick
+look; run it with the Python of the model's environment. Without matplotlib, dag.py
+writes every other output, says the drawing is missing and exits 1. If the automatic layout of a large DAG is cluttered, draw a simplified version for
 the human report (minor blocks grouped) and keep the full one in the technical report.
 
 In the code, write one function per block, named as in the spec. The steady-state solver,

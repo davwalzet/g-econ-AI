@@ -1,0 +1,33 @@
+DAG: TANK-H: dynamics (computational DAG)
+Exogenous inputs (2): A, m
+Unknowns (3): CR, Pi, Y
+Targets (3): euler_res, nkpc_res, agg_res
+Blocks in computation order:
+  1. production  [eq. (5)]
+       in:  Y, A
+       out: N
+  2. goods_market  [eq. (8): C = Y]
+       in:  Y
+       out: C
+  3. policy  [eq. (9)]
+       in:  Pi, Y, m
+       out: R
+  4. union  [eq. (4)]
+       in:  N, C, C(-1)
+       out: W
+  5. euler  [eq. (1)]
+       in:  CR, CR(+1), C, C(-1), R, Pi(+1)
+       out: euler_res
+  6. marginal_cost  [eq. (6)]
+       in:  W, A
+       out: MC
+  7. hand_to_mouth  [eq. (2)]
+       in:  W, N
+       out: CH
+  8. phillips  [eq. (7)]
+       in:  Pi, Pi(+1), MC, Y, Y(+1)
+       out: nkpc_res
+  9. aggregation  [eq. (3)]
+       in:  C, CR, CH
+       out: agg_res
+Valid: acyclic, every input resolved, 3 unknowns = 3 targets.

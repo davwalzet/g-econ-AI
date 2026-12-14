@@ -1,0 +1,51 @@
+flowchart LR
+  n0(["A"]):::exo
+  n1(["m"]):::exo
+  n2[["Y"]]:::unk
+  n3[["Pi"]]:::unk
+  n4["labor_demand<br/><small>eq. (5): N = Y/A</small>"]:::blk
+  n5["policy<br/><small>eq. (9), Taylor rule</small>"]:::blk
+  n6["union<br/><small>eq. (4), C = Y taken as given</small>"]:::blk
+  n7["fisher<br/><small>real rate R/Pi(+1)</small>"]:::blk
+  n8["marginal_cost<br/><small>eq. (6)</small>"]:::blk
+  n9["hand_to_mouth<br/><small>eq. (2)</small>"]:::blk
+  n10["ricardian_income<br/><small>budget; accounting only</small>"]:::blk
+  n11["ricardian<br/><small>eq. (1) solved forward</small>"]:::blk
+  n12["pricing<br/><small>eq. (7) solved forward</small>"]:::blk
+  n13["aggregation<br/><small>eq. (3)</small>"]:::blk
+  n14["phillips<br/><small>Pi_f - Pi</small>"]:::blk
+  n15["goods_market<br/><small>eq. (8): C - Y</small>"]:::blk
+  n16{{"goods = 0 ⇒ Y"}}:::tgt
+  n17{{"nkpc = 0 ⇒ Pi"}}:::tgt
+  n2 --> n4
+  n0 --> n4
+  n3 --> n5
+  n2 --> n5
+  n1 --> n5
+  n4 -->|"N"| n6
+  n2 -->|"Y, Y(-1)"| n6
+  n5 -->|"R"| n7
+  n3 -->|"Pi(+1)"| n7
+  n6 -->|"W"| n8
+  n0 --> n8
+  n6 -->|"W"| n9
+  n4 -->|"N"| n9
+  n6 -->|"W"| n10
+  n4 -->|"N"| n10
+  n2 --> n10
+  n7 -->|"rr"| n11
+  n2 --> n11
+  n8 -->|"MC"| n12
+  n2 --> n12
+  n11 -->|"CR"| n13
+  n9 -->|"CH"| n13
+  n12 -->|"Pi_f"| n14
+  n3 --> n14
+  n13 -->|"C"| n15
+  n2 --> n15
+  n15 --> n16
+  n14 --> n17
+  classDef exo fill:#fde7d3,stroke:#b5651d
+  classDef unk fill:#dfe9f7,stroke:#2b5c9e
+  classDef blk fill:#f4f4f4,stroke:#444
+  classDef tgt fill:#e1f3e1,stroke:#2e7d32

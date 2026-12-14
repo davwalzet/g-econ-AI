@@ -1,0 +1,202 @@
+% Model specification for the dsge plugin (template of setup-dsge).
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[margin=1in]{geometry}
+
+\title{A two-agent New Keynesian model with external habits (TANK-H)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Overview}
+A small New Keynesian model for studying how monetary policy and technology shocks
+reach aggregate demand when some households cannot smooth consumption. A share
+$\lambda$ of households is hand-to-mouth and consumes its labor income; the others
+trade bonds, own the firms, and have external habits in consumption. Prices are sticky
+(Rotemberg), wages are set by a union, and monetary policy follows a Taylor rule. The
+model is quarterly.
+
+\section{Ancestry}
+\paragraph{Parent.} The basic New Keynesian model of Gal\'i (2015, ch.~3), with a
+representative household and Calvo pricing, written here with Rotemberg (1982) price
+adjustment costs, which give the same Phillips curve to first order.
+\paragraph{Closest relative.} The New Keynesian model with limited asset market
+participation of Bilbiie (2008), which has the hand-to-mouth households but no habits.
+\paragraph{Modifications from the parent.}
+\begin{itemize}
+  \item \textbf{Hand-to-mouth households}: a share $\lambda$ of households has no access
+        to asset markets and consumes its labor income each period. All households
+        supply the same hours, and a union sets the real wage equal to the average
+        marginal rate of substitution (Gal\'i, L\'opez-Salido and Vall\'es 2007). With
+        $\lambda = 0$ the parent's representative household is recovered.
+  \item \textbf{External habits}: utility depends on consumption relative to a habit
+        stock $h C_{t-1}$ given by last period's aggregate consumption (``catching up
+        with the Joneses'', Abel 1990). With $h = 0$ the parent's preferences are
+        recovered.
+\end{itemize}
+
+\section{Environment}
+\paragraph{Time.} Discrete, quarterly, infinite horizon.
+\paragraph{Agents.} Ricardian households (mass $1-\lambda$), hand-to-mouth households
+(mass $\lambda$), a labor union, a continuum of monopolistically competitive firms
+$j \in [0,1]$, and a central bank.
+\paragraph{Information and timing.} All shocks of period $t$ are observed at the start
+of $t$, before decisions. $C_{t-1}$ is last period's aggregate consumption. Bonds
+$B_t$ are chosen at $t$ and pay $R_t B_t$ in $t+1$.
+\paragraph{Markets.} Goods: monopolistic competition with Rotemberg price adjustment
+costs. Labor: one wage for all households, set by the union; firms choose hours at that
+wage. Assets: one-period nominal bonds in zero net supply, traded by Ricardian households
+only; firms are owned by Ricardian households.
+\paragraph{Shocks.} Technology $A_t$ and a monetary policy shock $m_t$:
+\begin{align*}
+  \log A_t &= \rho_a \log A_{t-1} + \sigma_a \varepsilon^a_t, &
+  m_t &= \rho_m m_{t-1} + \sigma_m \varepsilon^m_t, &
+  \varepsilon^a_t, \varepsilon^m_t &\sim N(0,1)\ \text{i.i.d.}
+\end{align*}
+These are conditions (10) and (11) below.
+
+\section{Agents' problems}
+\subsection{Ricardian households}
+Each Ricardian household chooses consumption $C^R_t$ and nominal bonds $B_t$ to solve
+\begin{equation*}
+  \max\; E_0 \sum_{t=0}^\infty \beta^t \left[\log\!\left(C^R_t - h C_{t-1}\right)
+     - \chi \frac{N_t^{1+\varphi}}{1+\varphi}\right]
+  \quad\text{s.t.}\quad
+  C^R_t + \frac{B_t}{P_t} = \frac{R_{t-1} B_{t-1}}{P_t} + W_t N_t + \frac{D_t}{1-\lambda},
+\end{equation*}
+taking as given the price level $P_t$, the gross nominal rate $R_t$, the real wage
+$W_t$, hours $N_t$ (set by the union), real profits $D_t$ (shared equally among
+Ricardian households) and the habit stock $C_{t-1}$, and subject to a no-Ponzi
+condition. With $\Lambda^R_t = 1/(C^R_t - hC_{t-1})$ and $\Pi_t = P_t/P_{t-1}$, the
+optimality condition is the Euler equation (1) below.
+
+\subsection{Hand-to-mouth households}
+They have the same preferences, own no assets and receive no profits, so
+$C^H_t = W_t N_t$ (2).
+
+\subsection{Union}
+All households work the hours $N_t$ that firms demand. The union sets the real wage equal
+to the average marginal rate of substitution of its members. With log utility and a common
+habit stock, $MRS^i_t = \chi N_t^\varphi (C^i_t - hC_{t-1})$ for $i \in \{R, H\}$, and the
+average aggregates exactly: $W_t = \chi N_t^\varphi (C_t - h C_{t-1})$ (4), with
+aggregate consumption $C_t = (1-\lambda) C^R_t + \lambda C^H_t$ (3).
+
+\subsection{Firms}
+Firm $j$ produces $Y_t(j) = A_t N_t(j)$ and faces demand
+$Y_t(j) = (P_t(j)/P_t)^{-\varepsilon} Y_t$. It chooses $P_t(j)$ to maximize
+\begin{equation*}
+  E_0 \sum_{t=0}^\infty \beta^t \left[ \frac{P_t(j)}{P_t} Y_t(j) - MC_t\, Y_t(j)
+  - \frac{\psi}{2}\left(\frac{P_t(j)}{P_{t-1}(j)} - 1\right)^2 Y_t \right],
+\end{equation*}
+with real marginal cost $MC_t = W_t/A_t$ (6). In the symmetric equilibrium this gives the
+Phillips curve (7). Real profits are $D_t = Y_t - W_t N_t$.
+
+\subsection{Central bank}
+\begin{equation*}
+  R_t = \frac{1}{\beta}\, \Pi_t^{\phi_\pi} \left(\frac{Y_t}{Y}\right)^{\phi_y} e^{m_t},
+\end{equation*}
+where $Y$ is steady-state output (9).
+
+\section{Equilibrium}
+\subsection{Definition}
+A competitive equilibrium is a set of stochastic processes
+$\{C^R_t, C^H_t, C_t, Y_t, N_t, W_t, MC_t, \Pi_t, R_t\}$ such that, given the exogenous
+processes $\{A_t, m_t\}$ and $C_{-1}$: Ricardian households optimize, hand-to-mouth
+households consume their income, the union sets the wage as described, firms optimize,
+the central bank follows its rule, and the goods, labor and bond markets clear
+($B_t = 0$).
+
+\subsection{Equilibrium conditions}
+\begin{align}
+  \frac{1}{C^R_t - h C_{t-1}} &= \beta R_t\, E_t\!\left[\frac{1}{(C^R_{t+1} - h C_t)\,\Pi_{t+1}}\right] \\
+  C^H_t &= W_t N_t \\
+  C_t &= (1-\lambda) C^R_t + \lambda C^H_t \\
+  W_t &= \chi N_t^\varphi \left(C_t - h C_{t-1}\right) \\
+  Y_t &= A_t N_t \\
+  MC_t &= W_t / A_t \\
+  (\Pi_t - 1)\Pi_t &= \frac{\varepsilon}{\psi}\left(MC_t - \frac{\varepsilon-1}{\varepsilon}\right)
+     + \beta E_t\!\left[\frac{Y_{t+1}}{Y_t} (\Pi_{t+1}-1)\Pi_{t+1}\right] \\
+  Y_t &= C_t \\
+  R_t &= \frac{1}{\beta}\, \Pi_t^{\phi_\pi} \left(\frac{Y_t}{Y}\right)^{\phi_y} e^{m_t} \\
+  \log A_t &= \rho_a \log A_{t-1} + \sigma_a \varepsilon^a_t \\
+  m_t &= \rho_m m_{t-1} + \sigma_m \varepsilon^m_t
+\end{align}
+The Ricardian budget constraint holds by Walras' law. Steady state: $\Pi = 1$,
+$R = 1/\beta$, $MC = W = (\varepsilon-1)/\varepsilon$, $A = 1$, $m = 0$, and with $\chi$
+calibrated so that $N = 1$: $Y = C = N = 1$, $C^H = MC$,
+$C^R = (1 - \lambda MC)/(1-\lambda)$, $\chi = MC/(1-h)$.
+
+\section{Variables}
+\begin{tabular}{llll}
+  \toprule
+  Symbol & Meaning & Type & Notes \\
+  \midrule
+  $C^R_t$ & consumption of a Ricardian household & endogenous control & \\
+  $C^H_t$ & consumption of a hand-to-mouth household & endogenous control & \\
+  $C_t$ & aggregate consumption & endogenous state & $C_{t-1}$ is the habit stock \\
+  $Y_t$ & output & endogenous control & \\
+  $N_t$ & hours & endogenous control & same for all households \\
+  $W_t$ & real wage & endogenous control & \\
+  $MC_t$ & real marginal cost & endogenous control & \\
+  $\Pi_t$ & gross inflation, $P_t/P_{t-1}$ & endogenous control & \\
+  $R_t$ & gross nominal interest rate, $t$ to $t+1$ & endogenous control & \\
+  $A_t$ & technology & exogenous state & \\
+  $m_t$ & monetary policy shock & exogenous state & \\
+  \bottomrule
+\end{tabular}
+
+\section{Parameters}
+\begin{tabular}{lll}
+  \toprule
+  Symbol & Meaning & Value (if known) \\
+  \midrule
+  $\beta$ & discount factor & 0.99 \\
+  $\varphi$ & inverse Frisch elasticity & 1 \\
+  $\chi$ & weight of hours in utility & calibrated: $N = 1$ \\
+  $\varepsilon$ & elasticity of substitution between goods & 6 \\
+  $\psi$ & Rotemberg adjustment cost & 58.25 (Calvo $\theta = 0.75$ equivalent) \\
+  $\lambda$ & share of hand-to-mouth households & 0.2 \\
+  $h$ & external habit & 0.5 \\
+  $\phi_\pi$ & Taylor-rule response to inflation & 1.5 \\
+  $\phi_y$ & Taylor-rule response to output & 0.125 \\
+  $\rho_a$, $\sigma_a$ & technology persistence and volatility & 0.9, 0.007 \\
+  $\rho_m$, $\sigma_m$ & policy shock persistence and volatility & 0.5, 0.0025 \\
+  \bottomrule
+\end{tabular}
+
+\section{Equation count}
+Eleven equilibrium conditions, (1)--(11), in eleven variables: $C^R, C^H, C, Y, N, W,
+MC, \Pi, R, A, m$.
+
+\section{Assumptions}
+\begin{itemize}
+  \item Log utility in consumption ($\sigma = 1$), so that the union's average marginal
+        rate of substitution aggregates exactly.
+  \item Price adjustment costs are a utility cost of firm owners, not a use of goods,
+        so they do not enter the resource constraint (8); firm owners discount them at
+        $\beta$. Both choices matter only beyond first order around the zero-inflation
+        steady state.
+  \item No wage markup and no fiscal policy; profits go to Ricardian households only.
+  \item The Taylor rule responds to output relative to its steady state, not to the
+        output gap.
+  \item $\sigma_m = 0.0025$ is a 25 basis point quarterly (100 basis point annualized)
+        shock to the policy rate.
+\end{itemize}
+
+\begin{thebibliography}{9}
+  \bibitem{abel} Abel, A.\ B.\ (1990). Asset prices under habit formation and catching up
+    with the Joneses. \emph{American Economic Review} 80(2), 38--42.
+  \bibitem{bilbiie} Bilbiie, F.\ O.\ (2008). Limited asset markets participation,
+    monetary policy and (inverted) aggregate demand logic. \emph{Journal of Economic
+    Theory} 140(1), 162--196.
+  \bibitem{gali} Gal\'i, J.\ (2015). \emph{Monetary Policy, Inflation, and the Business
+    Cycle}, 2nd ed. Princeton University Press.
+  \bibitem{glv} Gal\'i, J., L\'opez-Salido, J.\ D.\ and Vall\'es, J.\ (2007).
+    Understanding the effects of government spending on consumption. \emph{Journal of
+    the European Economic Association} 5(1), 227--270.
+  \bibitem{rotemberg} Rotemberg, J.\ J.\ (1982). Sticky prices in the United States.
+    \emph{Journal of Political Economy} 90(6), 1187--1211.
+\end{thebibliography}
+
+\end{document}

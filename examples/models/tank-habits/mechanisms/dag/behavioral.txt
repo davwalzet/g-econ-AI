@@ -1,0 +1,44 @@
+DAG: TANK-H: behavioral DAG
+Exogenous inputs (2): A, m
+Unknowns (2): Y, Pi
+Targets (2): goods, nkpc
+Equilibrium pairing (condition => unknown it determines): goods => Y, nkpc => Pi
+Blocks in computation order:
+  1. labor_demand  [eq. (5): N = Y/A]
+       in:  Y, A
+       out: N
+  2. policy  [eq. (9), Taylor rule]
+       in:  Pi, Y, m
+       out: R
+  3. union  [eq. (4), C = Y taken as given]
+       in:  N, Y, Y(-1)
+       out: W
+  4. fisher  [real rate R/Pi(+1)]
+       in:  R, Pi(+1)
+       out: rr
+  5. marginal_cost  [eq. (6)]
+       in:  W, A
+       out: MC
+  6. hand_to_mouth  [eq. (2)]
+       in:  W, N
+       out: CH
+  7. ricardian_income  [budget; accounting only]
+       in:  W, N, Y
+       out: IR
+  8. ricardian  [eq. (1) solved forward]
+       in:  rr, Y
+       out: CR
+  9. pricing  [eq. (7) solved forward]
+       in:  MC, Y
+       out: Pi_f
+  10. aggregation  [eq. (3)]
+       in:  CR, CH
+       out: C
+  11. phillips  [Pi_f - Pi]
+       in:  Pi_f, Pi
+       out: nkpc
+  12. goods_market  [eq. (8): C - Y]
+       in:  C, Y
+       out: goods
+Outputs used by no block and not targets: IR
+Valid: acyclic, every input resolved, 2 unknowns = 2 targets.

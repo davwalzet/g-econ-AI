@@ -1,0 +1,11 @@
+Causal structure of 'TANK-H: dynamics (computational DAG)' (Simon 1953)
+  9 equations (6 block outputs, 3 equilibrium conditions) in 9 variables (3 unknowns, 6 block outputs).
+  Variables are whole time paths. Incidence is block-level: each output is taken to
+  depend on every input of its block, so smaller blocks can only refine the ordering.
+
+C1  simultaneous, 9 equations
+      determines  CR, Pi, Y, N, C, R, W, MC, CH
+      equations   N (production); C (goods_market); R (policy); W (union); euler_res = 0 (euler); MC (marginal_cost); CH (hand_to_mouth); nkpc_res = 0 (phillips); agg_res = 0 (aggregation)
+      exogenous   A, m
+
+One simultaneous block: no variable can be determined before the others.

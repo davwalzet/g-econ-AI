@@ -1,0 +1,13 @@
+Feedback loops of 'RANK parent (Gali 2015, ch. 3): behavioral DAG'
+  Each loop runs from an unknown through the blocks that use it to an equilibrium
+  condition, which determines an unknown (=[t = 0]=>). An unknown entering its own
+  condition unshifted (the -u of F - u = 0) is how the condition determines it, not
+  a loop, so that edge is left out.
+
+  1. [1 condition] Y --> policy -[R]-> fisher -[rr]-> household -[C]-> goods_market =[goods = 0]=> Y
+  2. [2 conditions] Y --> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi -[Pi(+1)]-> fisher -[rr]-> household -[C]-> goods_market =[goods = 0]=> Y
+  3. [2 conditions] Y --> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi --> policy -[R]-> fisher -[rr]-> household -[C]-> goods_market =[goods = 0]=> Y
+  4. [2 conditions] Y --> labor_supply -[W]-> marginal_cost -[MC]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi -[Pi(+1)]-> fisher -[rr]-> household -[C]-> goods_market =[goods = 0]=> Y
+  5. [2 conditions] Y --> labor_demand -[N]-> labor_supply -[W]-> marginal_cost -[MC]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi -[Pi(+1)]-> fisher -[rr]-> household -[C]-> goods_market =[goods = 0]=> Y
+  6. [2 conditions] Y --> labor_supply -[W]-> marginal_cost -[MC]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi --> policy -[R]-> fisher -[rr]-> household -[C]-> goods_market =[goods = 0]=> Y
+  7. [2 conditions] Y --> labor_demand -[N]-> labor_supply -[W]-> marginal_cost -[MC]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi --> policy -[R]-> fisher -[rr]-> household -[C]-> goods_market =[goods = 0]=> Y

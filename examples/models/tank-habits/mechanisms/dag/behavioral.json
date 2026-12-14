@@ -1,0 +1,174 @@
+{
+  "title": "TANK-H: behavioral DAG",
+  "exogenous": [
+    "A",
+    "m"
+  ],
+  "unknowns": [
+    "Y",
+    "Pi"
+  ],
+  "targets": [
+    "goods",
+    "nkpc"
+  ],
+  "equilibrium": {
+    "goods": "Y",
+    "nkpc": "Pi"
+  },
+  "labels": {
+    "Y": "$Y$",
+    "Pi": "$\\Pi$",
+    "A": "$A$",
+    "m": "$m$",
+    "N": "$N$",
+    "W": "$W$",
+    "MC": "$MC$",
+    "Pi_f": "$\\Pi^f$",
+    "R": "$R$",
+    "rr": "$R/\\Pi_{+1}$",
+    "CR": "$C^R$",
+    "CH": "$C^H$",
+    "C": "$C$",
+    "IR": "$I^R$",
+    "goods": "goods",
+    "nkpc": "nkpc"
+  },
+  "blocks": [
+    {
+      "name": "labor_demand",
+      "inputs": [
+        "Y",
+        "A"
+      ],
+      "outputs": [
+        "N"
+      ],
+      "note": "eq. (5): N = Y/A"
+    },
+    {
+      "name": "union",
+      "inputs": [
+        "N",
+        "Y",
+        "Y(-1)"
+      ],
+      "outputs": [
+        "W"
+      ],
+      "note": "eq. (4), C = Y taken as given"
+    },
+    {
+      "name": "marginal_cost",
+      "inputs": [
+        "W",
+        "A"
+      ],
+      "outputs": [
+        "MC"
+      ],
+      "note": "eq. (6)"
+    },
+    {
+      "name": "pricing",
+      "inputs": [
+        "MC",
+        "Y"
+      ],
+      "outputs": [
+        "Pi_f"
+      ],
+      "note": "eq. (7) solved forward"
+    },
+    {
+      "name": "policy",
+      "inputs": [
+        "Pi",
+        "Y",
+        "m"
+      ],
+      "outputs": [
+        "R"
+      ],
+      "note": "eq. (9), Taylor rule"
+    },
+    {
+      "name": "fisher",
+      "inputs": [
+        "R",
+        "Pi(+1)"
+      ],
+      "outputs": [
+        "rr"
+      ],
+      "note": "real rate R/Pi(+1)"
+    },
+    {
+      "name": "ricardian",
+      "inputs": [
+        "rr",
+        "Y"
+      ],
+      "outputs": [
+        "CR"
+      ],
+      "note": "eq. (1) solved forward"
+    },
+    {
+      "name": "hand_to_mouth",
+      "inputs": [
+        "W",
+        "N"
+      ],
+      "outputs": [
+        "CH"
+      ],
+      "note": "eq. (2)"
+    },
+    {
+      "name": "aggregation",
+      "inputs": [
+        "CR",
+        "CH"
+      ],
+      "outputs": [
+        "C"
+      ],
+      "note": "eq. (3)"
+    },
+    {
+      "name": "ricardian_income",
+      "inputs": [
+        "W",
+        "N",
+        "Y"
+      ],
+      "outputs": [
+        "IR"
+      ],
+      "note": "budget; accounting only"
+    },
+    {
+      "name": "goods_market",
+      "inputs": [
+        "C",
+        "Y"
+      ],
+      "outputs": [
+        "goods"
+      ],
+      "note": "eq. (8): C - Y"
+    },
+    {
+      "name": "phillips",
+      "inputs": [
+        "Pi_f",
+        "Pi"
+      ],
+      "outputs": [
+        "nkpc"
+      ],
+      "note": "Pi_f - Pi"
+    }
+  ]
+}

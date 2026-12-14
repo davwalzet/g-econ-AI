@@ -1,0 +1,18 @@
+{
+  "title": "TANK-H: dynamics (computational DAG)",
+  "exogenous": ["A", "m"],
+  "unknowns": ["CR", "Pi", "Y"],
+  "targets": ["euler_res", "nkpc_res", "agg_res"],
+  "labels": {"CR": "$C^R$", "CH": "$C^H$", "Pi": "$\\Pi$", "MC": "$MC$"},
+  "blocks": [
+    {"name": "production", "inputs": ["Y", "A"], "outputs": ["N"], "note": "eq. (5)"},
+    {"name": "goods_market", "inputs": ["Y"], "outputs": ["C"], "note": "eq. (8): C = Y"},
+    {"name": "union", "inputs": ["N", "C", "C(-1)"], "outputs": ["W"], "note": "eq. (4)"},
+    {"name": "marginal_cost", "inputs": ["W", "A"], "outputs": ["MC"], "note": "eq. (6)"},
+    {"name": "hand_to_mouth", "inputs": ["W", "N"], "outputs": ["CH"], "note": "eq. (2)"},
+    {"name": "policy", "inputs": ["Pi", "Y", "m"], "outputs": ["R"], "note": "eq. (9)"},
+    {"name": "euler", "inputs": ["CR", "CR(+1)", "C", "C(-1)", "R", "Pi(+1)"], "outputs": ["euler_res"], "note": "eq. (1)"},
+    {"name": "phillips", "inputs": ["Pi", "Pi(+1)", "MC", "Y", "Y(+1)"], "outputs": ["nkpc_res"], "note": "eq. (7)"},
+    {"name": "aggregation", "inputs": ["C", "CR", "CH"], "outputs": ["agg_res"], "note": "eq. (3)"}
+  ]
+}

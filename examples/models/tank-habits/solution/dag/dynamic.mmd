@@ -1,0 +1,47 @@
+flowchart LR
+  n0(["A"]):::exo
+  n1(["m"]):::exo
+  n2[["CR"]]:::unk
+  n3[["Pi"]]:::unk
+  n4[["Y"]]:::unk
+  n5["production<br/><small>eq. (5)</small>"]:::blk
+  n6["goods_market<br/><small>eq. (8): C = Y</small>"]:::blk
+  n7["policy<br/><small>eq. (9)</small>"]:::blk
+  n8["union<br/><small>eq. (4)</small>"]:::blk
+  n9["euler<br/><small>eq. (1)</small>"]:::blk
+  n10["marginal_cost<br/><small>eq. (6)</small>"]:::blk
+  n11["hand_to_mouth<br/><small>eq. (2)</small>"]:::blk
+  n12["phillips<br/><small>eq. (7)</small>"]:::blk
+  n13["aggregation<br/><small>eq. (3)</small>"]:::blk
+  n14{{"euler_res = 0"}}:::tgt
+  n15{{"nkpc_res = 0"}}:::tgt
+  n16{{"agg_res = 0"}}:::tgt
+  n4 --> n5
+  n0 --> n5
+  n4 --> n6
+  n3 --> n7
+  n4 --> n7
+  n1 --> n7
+  n5 -->|"N"| n8
+  n6 -->|"C, C(-1)"| n8
+  n2 -->|"CR, CR(+1)"| n9
+  n6 -->|"C, C(-1)"| n9
+  n7 -->|"R"| n9
+  n3 -->|"Pi(+1)"| n9
+  n8 -->|"W"| n10
+  n0 --> n10
+  n8 -->|"W"| n11
+  n5 -->|"N"| n11
+  n3 -->|"Pi, Pi(+1)"| n12
+  n10 -->|"MC"| n12
+  n4 -->|"Y, Y(+1)"| n12
+  n6 -->|"C"| n13
+  n2 --> n13
+  n11 -->|"CH"| n13
+  n9 --> n14
+  n12 --> n15
+  n13 --> n16
+  classDef exo fill:#fde7d3,stroke:#b5651d
+  classDef unk fill:#dfe9f7,stroke:#2b5c9e
+  classDef blk fill:#f4f4f4,stroke:#444
+  classDef tgt fill:#e1f3e1,stroke:#2e7d32
