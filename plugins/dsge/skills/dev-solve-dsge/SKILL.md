@@ -255,3 +255,7 @@ Run the package's `check` and `solution_status.py` one last time. Then tell the
 user, briefly: what was solved and how, the key accuracy numbers, the verdict of the
 comparison, where each pillar is, the open issues, and that solve-dsge can now produce
 outputs from the solver.
+
+If the project's CLAUDE.md has a project map (between `<!-- project-map:start -->` and
+`<!-- project-map:end -->`), refresh it with the build-master-md skill, since the
+solution changed. If there is none, offer to build one.

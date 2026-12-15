@@ -13,6 +13,7 @@ folder.
 | Specification | setup-dsge | `model.tex` |
 | Solution | dev-solve-dsge | `solution/`: the solver package (`solution/code`), the technical report, the handoff for solve-dsge and the report (`report/report.pdf`) |
 | Mechanisms | mechanisms-dsge | `mechanisms/`: the behavioral DAG, the analysis code and results, the technical report and the report (`report/report.pdf`) |
+| Project map | build-master-md | `CLAUDE.md` in this folder: the map of the project that an agent reads in every session (about 2,000 tokens) |
 
 Start with the report on the mechanisms, `models/tank-habits/mechanisms/report/report.pdf`,
 or for the numbers at a glance with section 0 of

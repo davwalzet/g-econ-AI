@@ -14,3 +14,6 @@ __pycache__/
 *.synctex.gz
 *.bbl
 *.blg
+
+# Private learning record of teach-and-test
+learning/

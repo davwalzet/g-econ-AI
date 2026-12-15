@@ -299,3 +299,7 @@ the reports and to the user. Never loosen a test to make it pass.
 Run `code/run_all.py` and `mechanisms_status.py` one last time. Then tell the user,
 briefly: the mechanisms behind each answer, each with its number; what the modifications
 add relative to the parent; where each deliverable is; and the open issues.
+
+If the project's CLAUDE.md has a project map (between `<!-- project-map:start -->` and
+`<!-- project-map:end -->`), refresh it with the build-master-md skill, since the
+analysis changed. If there is none, offer to build one.
