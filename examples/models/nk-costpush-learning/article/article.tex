@@ -1,0 +1,440 @@
+% Short article on NK-CPL, written with the create-article skill from the outputs of
+% setup-dsge (model.tex), dev-solve-dsge (solution/) and mechanisms-dsge (mechanisms/).
+% Nothing was computed for it. Numbers: \val{key} from ../mechanisms/report/numbers.tex
+% (generated), or \quoted{value}{source} with the source's path relative to the model
+% folder. Pointers: \detailsin{path}{section}.
+% Check:   python3 <create-article>/scripts/article_status.py check models/nk-costpush-learning
+% Compile here:  tectonic article.tex
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array}
+\usepackage{graphicx}
+\usepackage[section]{placeins}  % floats stay in their section
+\usepackage[font=small]{caption}
+\usepackage{needspace}  % \needspace keeps a heading with what follows
+\captionsetup[table]{position=top}  % table captions above, with space before the rule
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/}\def\UrlBigBreaks{}  % paths break only after a slash
+
+% Generated numbers of the mechanism analysis: numbers.tex holds lines such as
+% \setval{q1.C.impact.total}{\ensuremath{-0.31}}. A missing key prints ?? and a warning.
+\newcommand{\setval}[2]{\expandafter\def\csname val@#1\endcsname{#2}}
+\DeclareRobustCommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname
+  \else\textbf{??}\PackageWarning{article}{No value for #1 in numbers.tex}\fi}
+\InputIfFileExists{../mechanisms/report/numbers.tex}{}{\PackageWarning{article}{%
+  ../mechanisms/report/numbers.tex not found}}
+% A number quoted from a source file; the source is for the check and the reader of the
+% .tex, and does not print.
+\DeclareRobustCommand{\quoted}[2]{\ensuremath{#1}}
+% A pointer to where the details are.
+\DeclareRobustCommand{\detailsin}[2]{{\small\textsf{[\nolinkurl{#1}%
+  \if\relax\detokenize{#2}\relax\else, \S\,#2\fi]}}}
+
+\title{Learning about cost-push shocks (NK-CPL):\\
+  firms price what they believe, and sticky wages absorb most of it}
+\author{Prepared with the create-article skill\\
+  from the project's specification, solution and mechanism analysis}
+\date{2026-12-18}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+NK-CPL is a quarterly New Keynesian model with habits and sticky prices and wages in which
+households, firms and the central bank observe a cost-push shock but not whether it is
+persistent or transitory, and learn its two components with a Kalman filter. It is solved
+to first order, which is exact for the learning because beliefs are just additional
+state variables; the solution matches an independent sequence-space solution to
+\quoted{3.5\times10^{-16}}{solution/technical-report.md §8}. Three results go beyond
+its full-information parent. Agents price both kinds of shock alike: learning halves the
+impact response of inflation to a persistent shock (\val{q1.learning.Pi.impact} against
+\val{q1.full.Pi.impact} annualized percentage points) and raises it after a transitory
+one (\val{q2.learning.Pi.impact} against \val{q2.full.Pi.impact}). Sticky wages, not
+policy, absorb most of the resulting gap in firms' expectations: expected real wages
+offset \val{q1.hyp.impact.offset.pct} of it. And monetary policy trims the learning
+effect on inflation by only about a tenth, yet it is the only channel through which
+learning moves output.
+\end{abstract}
+
+\noindent\textit{How to read this.} The abstract and Section~\ref{sec:intro} take five
+minutes; the whole article about 15. Each section ends with a pointer to the file and
+section that holds its details, and Section~\ref{sec:details} maps the questions a
+newcomer asks to their files. Paths are relative to
+\nolinkurl{models/nk-costpush-learning/}. Responses are to one-standard-deviation shocks:
+inflation and interest rates in annualized percentage points (pp), output in percent
+deviation from the steady state.
+
+\section{Introduction}\label{sec:intro}
+Cost-push shocks are the textbook source of the trade-off between stabilizing inflation
+and output, and how much they move inflation depends on how long price setters expect
+them to last. In the textbook New Keynesian model, and in this model's parent, agents know
+whether a cost push is persistent or transitory. NK-CPL asks what changes when they
+cannot tell. The cost-push shock is the sum of a persistent and a transitory component;
+everyone observes the sum, and learns the components by Bayesian updating. On impact,
+agents attribute $k = \val{param.k}$ of any surprise to the persistent part, the share
+implied by the Smets--Wouters (2007) estimate of the price-markup process. Three findings
+stand out (Section~\ref{sec:mechanisms}):
+\begin{itemize}
+  \item \textbf{Agents price both shocks alike.} Learning halves inflation's impact
+        response to a persistent shock (\val{q1.learning.Pi.impact} against
+        \val{q1.full.Pi.impact}~pp) and raises it after a transitory one
+        (\val{q2.learning.Pi.impact} against \val{q2.full.Pi.impact}). Beyond the
+        textbook: what governs the inflation response is not the persistence of the
+        shock but what agents believe about it. Relative to the parent, learning
+        accounts for \val{q3.eps_P.Pi.impact.share.learning} of the change in the impact
+        response to a persistent shock.
+  \item \textbf{Sticky wages, not policy, absorb most of the expectations gap.} Under
+        learning, the cost push that firms expect adds
+        \val{q1.effect.pricing.u_anticipation.impact.abs}~pp less to inflation on impact,
+        \val{q1.hyp.impact.gap_ratio} times the final effect on inflation; lower expected
+        inflation means less expected erosion of real wages, which offsets
+        \val{q1.hyp.impact.offset.pct} of the gap. Beyond the
+        textbook: the natural hypothesis, that learning works through firms' expected
+        marginal cost with wages second-order, holds for the first half and fails for
+        the second.
+  \item \textbf{For output, the learning effect is a policy effect.} Under a rule that
+        holds the real rate fixed, output does not respond to cost-push shocks at all,
+        so the whole learning effect on output runs through the Taylor rule. After a
+        transitory shock, learning nearly triples the 20-quarter output loss. Beyond
+        the textbook, which already ties the output cost to policy: after a persistent
+        shock, learning reverses the sign of the perceived real rate's impact response,
+        and smoothing, not learning, explains most of the change in the output loss
+        relative to the parent.
+\end{itemize}
+The evidence comes from the project's three stages: a specification, a first-order
+solution verified to machine precision, and a mechanism analysis that splits each
+response exactly into channels of agents' decisions, solves counterfactual models without
+a channel, and compares the model with its parent by switching each modification off.
+
+\section{The model}\label{sec:model}
+The parent is the New Keynesian model with staggered price and wage setting of Erceg,
+Henderson and Levin (2000), as presented in Gal\'i (2015, ch.~6), under full information.
+Its closest relative, the IMF working paper ``Monetary Policy and Inflation
+Scares'' (2024), has the same learning problem, with a Taylor rule on expected inflation
+and Kimball aggregators. In NK-CPL, households with external habits choose consumption
+and, organized by labor type, set sticky (Calvo) wages; firms set sticky prices and
+produce with labor alone; the central bank follows a Taylor rule with smoothing. The
+cost-push shock is a wedge on marginal cost, $u_t = u^P_t + u^T_t$, normalized to enter
+the price Phillips curve with coefficient one: an AR(1) with persistence
+$\rho_P = \val{param.rho_P}$ plus an i.i.d.\ part. Everyone observes $u_t$, and forms
+beliefs about its components with the stationary Kalman filter
+\begin{equation}
+  \hat u^P_t = \rho_P\hat u^P_{t-1} + k\,(u_t - \rho_P\hat u^P_{t-1}), \qquad
+  \hat u^T_t = u_t - \hat u^P_t, \qquad E_t u_{t+j} = \rho_P^{\,j}\hat u^P_t .
+  \tag{K1--K2}
+\end{equation}
+Information is common: firms know no more than households, and the central bank no more
+than either. Table~\ref{tab:modifications} lists what the model adds to its parent.
+
+\begin{table}[ht]
+  \centering\small
+  \caption{What NK-CPL adds to its parent, the Erceg--Henderson--Levin model. Each
+    modification is switched off by the value in the last column. The mechanism
+    analysis compares responses to the same cost-push shock, so its parent is the
+    full-information model without habits and smoothing.}
+  \label{tab:modifications}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.24\textwidth}
+                  >{\raggedright\arraybackslash}p{0.46\textwidth}
+                  >{\raggedright\arraybackslash}p{0.2\textwidth}}
+    \toprule
+    Modification & What it changes & Parent's value \\
+    \midrule
+    Learning & agents observe $u_t$ but not its components, and learn them with the
+      filter (K1--K2) & full information \\
+    Two-component cost push & $u_t$ is a persistent AR(1) plus an i.i.d.\ part &
+      $\sigma_P = \sigma_T = 0$ \\
+    External habits & utility from $C_t - hC_{t-1}$, $h = \val{param.h}$ & $h = 0$ \\
+    Interest-rate smoothing, policy shock & $r_t$ depends on $r_{t-1}$,
+      $\rho_R = \val{param.rho_R}$ & $\rho_R = 0$, $\sigma_m = 0$ \\
+    Demand shock & a discount-factor shock & $\sigma_b = 0$ \\
+    Indexation & prices and wages indexed to past inflation & $\iota_p = \iota_w = 0$,
+      the default \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The mechanisms run through four decision rules, the log-linear conditions of
+\texttt{model.tex} written as the agents' choices (lower-case letters are deviations from
+the steady state; $\iota_p = \iota_w = 0$):
+\begin{align}
+  \pi_t &= \sum_{j\ge0}\beta^j E_t\bigl(\kappa_p w_{t+j} + u_{t+j}\bigr), \tag{L3--L4}\\
+  \pi^w_t &= \beta E_t\pi^w_{t+1} - \kappa_w\Bigl(w_t - \varphi n_t
+    - \tfrac{c_t - hc_{t-1}}{1-h}\Bigr), \qquad w_t = w_{t-1} + \pi^w_t - \pi_t,
+    \tag{L5--L6}\\
+  c_t &= hc_{t-1} + (1-h)(z_t - \lambda_t), \qquad
+    \lambda_t = \sum_{k\ge0}E_t\bigl(r_{t+k} - \pi_{t+k+1}\bigr), \tag{L1--L2}\\
+  r_t &= \rho_R r_{t-1} + (1-\rho_R)(\phi_\pi\pi_t + \phi_y y_t) + m_t. \tag{L9}
+\end{align}
+Firms set inflation on the discounted sum of expected real marginal costs, the real wage
+plus the cost push. The wage Phillips curve is nearly flat, with slope $\kappa_w = \val{param.kappa_w}$
+against $\kappa_p = \val{param.kappa_p}$ for prices, so nominal wages barely move and the
+real wage falls with the price level. Households' consumption
+depends on the whole path of expected real rates and on the habit stock, and nothing
+else that a cost push moves. The few numbers that govern the results are
+$\beta\rho_P/(1-\beta\rho_P) = \val{bb.pv_anticipated_persistent}$, the weight of a
+believed persistent cost push in firms' prices beyond its current value; the gain $k = \val{param.k}$; and
+$\mu = \rho_P(1-k) = \val{bb.mu}$, the rate at which agents' belief error decays.
+\detailsin{model.tex}{2, 4.5, 5.3, 7}, \detailsin{mechanisms/technical-report.md}{4}
+
+\section{How the model is solved}\label{sec:solution}
+The model is solved to first order around its zero-inflation steady state, which is in
+closed form. First order suffices for the questions, which are about responses to small
+shocks, and it is exact for the learning: information is common and the components are
+linear and Gaussian, so the Kalman filter is the exact Bayesian update, and the
+equilibrium under learning is a rational-expectations model in which beliefs are
+additional state variables. The solver applies QZ to the model as agents perceive it,
+driven by the forecast innovation $a_t = u_t - \rho_P\hat u^P_{t-1}$, then feeds the
+true innovations through it. The calibration of the components makes agents' forecasts
+exactly the forecasts of the Smets--Wouters markup process, an ARMA(1,1) with
+autoregressive coefficient \val{param.rho_P} and moving-average coefficient \val{bb.mu}.
+
+The solution is verified to machine precision: QZ agrees with an independent
+sequence-space solution to \quoted{3.5\times10^{-16}}{solution/technical-report.md §8}
+and the symbolic linearization with a hand-derived one to
+\quoted{1.1\times10^{-15}}{solution/technical-report.md §0}. All
+\quoted{21}{solution/technical-report.md §8} roots are stable, the equilibrium is
+determinate for $\phi_\pi \ge \quoted{0.955}{solution/technical-report.md §3.5}$ (other
+parameters at their defaults), and a
+solve takes \quoted{1.4}{solution/technical-report.md §8}~ms, fast enough for
+likelihood estimation. The solution is validated at the default calibration only, the
+user's choice; \quoted{50}{solution/technical-report.md §8} random parameter draws pass
+every check but lie outside the validated range. To run it, from the
+\nolinkurl{examples/} folder (commands from the handoff), check the solver,
+\begin{verbatim}
+source .venv/bin/activate
+python -m nk_costpush_learning check
+\end{verbatim}
+then, in Python, solve it under both information regimes:
+\begin{verbatim}
+import nk_costpush_learning as m
+sol = m.solve()                     # learning (default)
+full = m.solve({"full_info": 1})    # full-information benchmark
+irf = sol.irf("eps_P", horizon=40)  # DataFrame, output units, 1 std. dev.
+\end{verbatim}
+\detailsin{solution/handoff.md}{Setup and check, Recipes},
+\detailsin{solution/technical-report.md}{3.5, 8, 10}
+
+\section{What the model reveals}\label{sec:mechanisms}
+The mechanism analysis rewrites the model as a graph of decisions: households choose
+consumption given the real rate, unions set wages given the real wage and hours, firms
+set prices given the path of marginal cost, and the central bank sets the rate given
+inflation and output. At first order, every response splits exactly into a direct
+effect and one channel for each variable that agents take as given and equilibrium
+determines (output, inflation, the real wage), and each agent's choice splits by input
+into its response to current values and to expected future values. These splits are
+\emph{accounting}: they hold the equilibrium paths fixed. \emph{Counterfactuals} instead
+change one decision rule and solve the model again. The \emph{learning effect} is the
+response under learning minus the response under full information. Some results are
+textbook and need no space here: per unit of cost push, a persistent shock raises
+inflation far more than a transitory one under full information; the Taylor rule turns
+a cost push into a fall in output; and habits, which shape output's hump, leave
+cost-push inflation unchanged (Shapley value \val{q3.eps_P.Pi.impact.phi.habits} on
+impact). \detailsin{mechanisms/technical-report.md}{2, 3}
+
+\subsection{Agents who cannot tell the shocks apart price them alike}\label{sec:alike}
+Firms set inflation on expected marginal costs, so at constant wages a unit cost push
+raises inflation on impact by the discounted sum of the cost push they expect:
+\begin{equation*}
+  \sum_{j\ge0}\beta^j\frac{E_0u_j}{u_0} =
+  \begin{cases}
+    1/(1-\beta\rho_P) = \val{bb.pv_persistent} & \text{full information, persistent shock,}\\
+    1 & \text{full information, transitory shock,}\\
+    1 + k\beta\rho_P/(1-\beta\rho_P) = \val{bb.direct_multiplier_learning} &
+      \text{learning, either shock.}
+  \end{cases}
+\end{equation*}
+This line is the whole mechanism. In the textbook the persistence of a shock decides how
+much firms raise prices. A learning firm cannot see the persistence, so it treats both
+shocks as the same mixture, and the multiplier becomes \val{bb.direct_multiplier_learning}
+for both. In equilibrium, a persistent shock (\val{param.sigma_P.ann}~pp) raises inflation
+by \val{q1.learning.Pi.impact}~pp on impact under learning against
+\val{q1.full.Pi.impact} under full information, and a transitory one
+(\val{param.sigma_T.ann}~pp) by \val{q2.learning.Pi.impact} against
+\val{q2.full.Pi.impact} (Figure~\ref{fig:alike}).
+
+Learning changes what agents believe, not how they respond to their beliefs. Their
+decision rules are identical under learning and full information: the solver's
+transition matrix of the perceived model is the same in both (largest difference
+\val{check.ce}). Learning adds no
+feedback loop and one mode, the belief error $u^P_t - \hat u^P_t$, which decays at
+$\mu = \val{prop.mu}$. The learning effect is therefore the economy's response to the
+belief error, and the learning effects of the two shocks are proportional at every
+horizon and in every variable, with factor \val{prop.factor}. After a persistent shock,
+beliefs catch up slowly: agents are surprised upward every quarter, which shows up as
+serially correlated forecast errors, and these revisions make
+\val{q1.fi.Pi.rev.share} of the price-level response under learning after eight
+quarters. Relative to the parent, whose impact response to a persistent shock is
+\val{q3.eps_P.Pi.impact.parent}~pp, learning's Shapley value is
+\val{q3.eps_P.Pi.impact.phi.learning}, \val{q3.eps_P.Pi.impact.share.learning} of the
+change. Both signs of the learning effect hold at all \val{rob.points} points of the
+robustness grid.
+\detailsin{mechanisms/technical-report.md}{4, 5.1, 8}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{../mechanisms/report/figures/first-impression.pdf}
+  \caption{Responses to a persistent (left) and a transitory (right) cost-push shock
+    under full information (dashed) and learning (solid). Learning lowers inflation's
+    impact response to the persistent shock and raises it for the transitory one. The
+    dotted and dash-dotted lines split the learning response into the response to the
+    first news and to the later revisions of beliefs.}
+  \label{fig:alike}
+\end{figure}
+
+\subsection{Sticky wages, not policy, absorb most of the gap in firms' expectations}
+\label{sec:wages}
+The analysis tested a natural hypothesis: learning works through firms' expected
+marginal cost, with policy and wages second-order. Splitting impact inflation by the
+inputs of price setting (L3--L4), an accounting exercise, shows where the effect of a
+persistent shock comes from. The current cost push contributes the same
+\val{q1.learning.pricing.u_surprise.impact}~pp in both regimes, since $u_t$ is observed.
+The expected cost push contributes \val{q1.full.pricing.u_anticipation.impact}~pp under
+full information but only \val{q1.learning.pricing.u_anticipation.impact} under learning,
+a gap of \val{q1.effect.pricing.u_anticipation.impact}~pp, \val{q1.hyp.impact.gap_ratio}
+times the learning effect on inflation of \val{q1.effect.Pi.impact}. Expected real wages
+close most of the gap: they contribute \val{q1.full.pricing.w_anticipation.impact}~pp
+under full information and \val{q1.learning.pricing.w_anticipation.impact} under
+learning, an offset of \val{q1.hyp.impact.offset.pct} (Figure~\ref{fig:wages}).
+
+The chain runs through the price--wage loop. A fully informed firm expects a persistent
+cost push, so it expects persistent inflation. With nominal wages this sticky, expected
+inflation means lower expected real wages, hence lower expected marginal cost, which
+undoes most of the expected cost push. A learning firm expects less cost push, so less
+inflation and less erosion of real wages. Expected inflation over the next four quarters
+barely moves under learning (\val{q1.learning.Epi4.impact}~pp) while it rises by
+\val{q1.full.Epi4.impact} under full information.
+
+The verdict on the hypothesis is split. Expected marginal cost carries
+\val{q1.hyp.impact.share.pct} of the learning effect, but wages are first-order inside
+it. Two counterfactuals, each solving the model again, confirm both halves. If price
+setters ignored the expected cost push, the learning effect would reverse sign
+(\val{cf.myopic_cost_push.eps_P.kept.Pi.impact} times the baseline's); if they ignored
+expected real wages, it would be \val{cf.myopic_wages.eps_P.kept.Pi.impact} times as
+large. Across the robustness grid, the wage offset ranges from \val{rob.offset.min} to
+\val{rob.offset.max}, and is largest with very persistent shocks and flexible prices,
+which raise expected inflation and so the expected erosion of real wages.
+\detailsin{mechanisms/technical-report.md}{5.1, 6, 10}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{../mechanisms/report/figures/learning-effect.pdf}
+  \caption{The learning effect on inflation (learning minus full information) by input
+    of price setting, for a persistent (left) and a transitory (right) shock. The
+    expected cost push (orange) and expected real wages (blue) nearly cancel; the black
+    line, their net with the current real wage, is the learning effect. The two panels
+    are proportional.}
+  \label{fig:wages}
+\end{figure}
+
+\subsection{For output, the learning effect is a policy effect}\label{sec:policy}
+In the textbook, a cost push lowers output because the central bank raises the real rate
+to fight inflation. Here the logic is exact. Households' consumption depends only on
+expected real rates and the habit stock, and learning leaves every decision rule
+unchanged, so learning can move output only by changing the path of the real rate.
+Under a counterfactual rule that holds the perceived real rate at its steady state,
+output does not respond to cost-push shocks at all, and the learning effect on inflation
+is \val{cf.real_rate_rule.eps_P.kept.Pi.impact} times the baseline's on impact and
+\val{cf.real_rate_rule.eps_P.kept.Pi.cumulative} times over eight quarters. Policy is
+second-order for inflation, dampening the learning effect by
+\quoted{10}{mechanisms/technical-report.md §0}\,\% on impact, and the only channel for
+output (Figure~\ref{fig:policy}).
+
+What learning does to policy depends on the shock. After a persistent shock, policy
+tightens less under learning: the rate peaks at \val{q1.learning.R.peak}~pp against
+\val{q1.full.R.peak}, and the cumulative output loss over 20 quarters (the sum of percent
+deviations) is \val{q1.learning.Y.cumulative.abs} against \val{q1.full.Y.cumulative.abs}.
+On impact, the perceived real rate even moves in opposite directions: under full
+information expected inflation jumps and the real rate falls (\val{q1.full.rr.impact}~pp),
+while under learning it rises (\val{q1.learning.rr.impact}). After a transitory shock,
+learning makes policy tighten more (\val{q2.learning.R.impact} against
+\val{q2.full.R.impact}~pp on impact), and the output loss nearly triples
+(\val{q2.learning.Y.cumulative.abs} against \val{q2.full.Y.cumulative.abs}). Relative to
+the parent, most of the change in the output loss comes from the rule's smoothing, not
+from learning: after a persistent shock the cumulative loss grows from
+\val{q3.eps_P.Y.cumulative.parent.abs} to \val{q3.eps_P.Y.cumulative.model.abs}, the
+Shapley value of smoothing is \val{q3.eps_P.Y.cumulative.phi.smoothing} and that of
+learning \val{q3.eps_P.Y.cumulative.phi.learning}. A smoothed rule raises rates later but
+for longer.
+\detailsin{mechanisms/technical-report.md}{5.1, 5.2, 6, 7}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{../mechanisms/report/figures/counterfactuals.pdf}
+  \caption{The learning effect after a persistent cost-push shock in the baseline (black)
+    and in counterfactual models, each solved again: inflation on impact (left) and
+    output summed over 20 quarters (right). Ignoring expected real wages multiplies the
+    effect; under the real-rate rule output does not move.}
+  \label{fig:policy}
+\end{figure}
+
+\section{Caveats and next steps}\label{sec:caveats}
+The results rest on a first-order solution: exact for the learning, but without risk,
+welfare or a zero lower bound. The filter is stationary, so agents have an infinite
+history and a constant gain. The solver is validated at the default calibration only;
+the mechanism analysis's robustness grid, on which every finding holds, is exploratory.
+The calibration of the demand and monetary shocks, the elasticities of substitution
+and the Frisch elasticity is provisional, and under it the monetary shock explains
+\quoted{96}{solution/technical-report.md §8}\,\% of output variance; it matters for the
+cost-push mechanisms only through the Frisch elasticity, which is on the grid. The
+``expected real wages'' channel is mostly the expected price level eroding sticky nominal
+wages; splitting it into the two was tried and dropped, as the pieces mostly cancel. The
+round-by-round account of feedback diverges here, so the analysis reports none.
+
+Natural next steps: a Taylor rule on expected inflation, as in the closest relative (a
+change to the model with setup-dsge, then a new solution with dev-solve-dsge and a new
+analysis with mechanisms-dsge); estimation with the state space the solver already
+provides; a time-varying gain or second-order welfare (dev-solve-dsge); and new
+responses, simulations or moments from the existing solver (solve-dsge).
+\detailsin{mechanisms/technical-report.md}{13}, \detailsin{solution/technical-report.md}{10, 12}
+
+\needspace{0.5\textheight}  % keep the heading with the map
+\section{Where the details are}\label{sec:details}
+\begin{center}\small
+  \captionsetup{type=table}% a table that does not float, so it stays with its heading
+  \caption{Where to read more. Paths are relative to
+    \nolinkurl{models/nk-costpush-learning/}.}
+  \label{tab:details}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.42\textwidth}
+                  >{\raggedright\arraybackslash}p{0.5\textwidth}}
+    \toprule
+    To find & Read \\
+    \midrule
+    The full specification: agents, information, timing, equations &
+      \detailsin{model.tex}{} \\
+    The learning problem and the Kalman filter & \detailsin{model.tex}{4.5},
+      \detailsin{solution/technical-report.md}{3.5} \\
+    Parameter values and calibration targets & \detailsin{model.tex}{7},
+      \detailsin{solution/technical-report.md}{2.4} \\
+    How to run the solver; names, units, expected results &
+      \detailsin{solution/handoff.md}{} \\
+    Why first order is exact; how the solver works &
+      \detailsin{solution/technical-report.md}{3.5, 5} \\
+    Accuracy and verification & \detailsin{solution/technical-report.md}{7, 8} \\
+    Every mechanism number, with its definition and file &
+      \detailsin{mechanisms/technical-report.md}{0, 5} \\
+    Counterfactuals and the policy channel & \detailsin{mechanisms/technical-report.md}{6} \\
+    What each modification adds (ladder, Shapley values) &
+      \detailsin{mechanisms/technical-report.md}{7} \\
+    How to decompose a new shock or add a question &
+      \detailsin{mechanisms/technical-report.md}{12} \\
+    Decisions taken, and by whom & \detailsin{solution/technical-report.md}{13},
+      \detailsin{mechanisms/technical-report.md}{14} \\
+    The full reports, for economists & \detailsin{solution/report/report.pdf}{},
+      \detailsin{mechanisms/report/report.pdf}{} \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{ehl} Erceg, C. J., D. W. Henderson and A. T. Levin (2000), ``Optimal monetary
+  policy with staggered wage and price contracts'', \emph{Journal of Monetary Economics}
+  46(2), 281--313.
+\bibitem{gali} Gal\'i, J. (2015), \emph{Monetary Policy, Inflation, and the Business
+  Cycle}, 2nd ed., Princeton University Press, ch.~6.
+\bibitem{imf} IMF Working Paper WP/24/260 (2024), ``Monetary Policy and Inflation
+  Scares''.
+\bibitem{sw} Smets, F. and R. Wouters (2007), ``Shocks and frictions in US business
+  cycles: a Bayesian DSGE approach'', \emph{American Economic Review} 97(3), 586--606.
+\end{thebibliography}
+
+\end{document}

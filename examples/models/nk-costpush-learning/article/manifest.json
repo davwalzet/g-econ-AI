@@ -1,0 +1,81 @@
+{
+  "model": "nk-costpush-learning",
+  "status": "complete",
+  "updated": "2026-12-18",
+  "reader": "an economist who knows New Keynesian models, new to this project",
+  "title": "Learning about cost-push shocks (NK-CPL): firms price what they believe, and sticky wages absorb most of it",
+  "insights": [
+    {
+      "claim": "Agents who cannot tell persistent from transitory cost-push shocks price them alike: the impact multiplier is 2.74 for both, against 8.74 and 1 under full information, so learning halves inflation's impact response to a persistent shock (0.152 vs 0.291 pp) and raises it after a transitory one (0.453 vs 0.333)",
+      "class": "beyond",
+      "evidence": "mechanisms/technical-report.md §4, §5.1, §8",
+      "numbers": [
+        "bb.pv_persistent",
+        "bb.direct_multiplier_learning",
+        "q1.learning.Pi.impact",
+        "q1.full.Pi.impact",
+        "q2.learning.Pi.impact",
+        "q2.full.Pi.impact",
+        "prop.mu",
+        "prop.factor",
+        "q3.eps_P.Pi.impact.share.learning"
+      ]
+    },
+    {
+      "claim": "Sticky wages, not policy, absorb most of the gap in firms' expected cost push: expected real wages offset 84% of it; firms that ignored expected real wages would show a learning effect 6.2 times as large",
+      "class": "beyond",
+      "evidence": "mechanisms/technical-report.md §5.1, §6, §10",
+      "numbers": [
+        "q1.effect.pricing.u_anticipation.impact",
+        "q1.hyp.impact.gap_ratio",
+        "q1.hyp.impact.offset.pct",
+        "q1.hyp.impact.share.pct",
+        "cf.myopic_cost_push.eps_P.kept.Pi.impact",
+        "cf.myopic_wages.eps_P.kept.Pi.impact",
+        "rob.offset.min",
+        "rob.offset.max"
+      ]
+    },
+    {
+      "claim": "For output, the learning effect is a policy effect: under a real-rate rule output does not respond to cost-push shocks, while policy dampens the learning effect on inflation by only about 10% on impact; after a persistent shock learning reverses the sign of the perceived real rate's impact response, and smoothing, not learning, explains most of the change in the output loss relative to the parent",
+      "class": "sharpened",
+      "evidence": "mechanisms/technical-report.md §5.1, §5.2, §6, §7",
+      "numbers": [
+        "cf.real_rate_rule.eps_P.kept.Pi.impact",
+        "cf.real_rate_rule.eps_P.kept.Pi.cumulative",
+        "q1.full.rr.impact",
+        "q1.learning.rr.impact",
+        "q2.learning.Y.cumulative.abs",
+        "q2.full.Y.cumulative.abs",
+        "q3.eps_P.Y.cumulative.phi.smoothing",
+        "q3.eps_P.Y.cumulative.phi.learning"
+      ]
+    }
+  ],
+  "textbook": [
+    "Under full information, per unit of cost push, a persistent shock raises inflation far more than a transitory one",
+    "The Taylor rule turns a cost push into a fall in output",
+    "Habits shape output's hump but leave cost-push inflation unchanged (Shapley value 0.000290 on impact)"
+  ],
+  "gaps": [],
+  "source_issues": [],
+  "documents": {
+    "source": "article.tex",
+    "article": "article.pdf"
+  },
+  "sources": {
+    "mechanisms/manifest.json": "5225956c8760",
+    "mechanisms/report/figures/counterfactuals.pdf": "0e664620552b",
+    "mechanisms/report/figures/first-impression.pdf": "c72572c88588",
+    "mechanisms/report/figures/learning-effect.pdf": "92537881655e",
+    "mechanisms/report/numbers.tex": "b079ed3aca6c",
+    "mechanisms/report/report.pdf": "789ca6890d22",
+    "mechanisms/technical-report.md": "ece29c3bc9f9",
+    "model.tex": "63914ac53dd2",
+    "solution/handoff.md": "54b1b9833abe",
+    "solution/manifest.json": "52f9c4935f0f",
+    "solution/report/report.pdf": "f1c978817f9e",
+    "solution/technical-report.md": "87f627c40cd0"
+  },
+  "stamped": "2026-12-18"
+}
