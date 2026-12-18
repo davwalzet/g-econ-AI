@@ -1,0 +1,72 @@
+{
+  "blanchard_kahn": "21 of 21",
+  "matrix_quadratic_residual": 1.4068746168049984e-12,
+  "steady_state": {
+    "max_abs_residual": 3.552713678800501e-15,
+    "draws": 21
+  },
+  "jacobians": {
+    "max_rel_error": 2.966050736253394e-09
+  },
+  "qz_vs_sequence_space": {
+    "max_abs_diff": 3.4867941867133823e-16,
+    "T": 300,
+    "horizon": 40
+  },
+  "qz_vs_sequence_space_full_info": {
+    "max_abs_diff": 3.4867941867133823e-16,
+    "T": 300,
+    "horizon": 40
+  },
+  "linear_vs_handderived": {
+    "max_abs_diff": 1.0581813203458523e-15,
+    "draws": 22
+  },
+  "kalman": {
+    "k_closed_form": 0.22471910112359555,
+    "k_riccati": 0.22471910112359555,
+    "gain_T_riccati": 0.7752808988764045,
+    "k_vs_riccati": 0.0,
+    "gains_sum_to_one": 0.0,
+    "k_vs_1_minus_mu_over_rho": 5.551115123125783e-17,
+    "sigma_a_vs_arma_sigma": 2.7755575615628914e-17
+  },
+  "augmentation": {
+    "max_abs_diff": 3.2526065174565133e-18
+  },
+  "three_equation_closed_form": {
+    "max_abs_diff_learning": 5.551115123125783e-16,
+    "max_abs_diff_full": 9.43689570931383e-16
+  },
+  "full_info_limit": {
+    "sigma_T=0.01": 0.009559107886254914,
+    "sigma_T=0.0001": 1.054311366988081e-06,
+    "sigma_T=1e-06": 1.0543221851122553e-10
+  },
+  "rational_forecast_errors": {
+    "max_abs_corr_with_lagged_info": 1.770562466750523e-15,
+    "corr_fe_pi_lag_fe_pi": -2.0317503879614083e-17,
+    "corr_fe_pi_lag_u": -1.399771329119302e-15,
+    "corr_fe_pi_lag_Pi": 7.412083092853058e-16,
+    "corr_fe_pi_lag_uP_hat": -1.770562466750523e-15,
+    "corr_fe_pi_lag_Y": 1.1258676649344436e-15,
+    "corr_fe_pi_lag_R": -1.4067186204403538e-15
+  },
+  "determinacy": {
+    "phi_pi_min_determinate": 0.955
+  },
+  "timing": {
+    "solve_seconds_mean": 0.001373474374995567,
+    "solves": 200
+  },
+  "random_draws": {
+    "draws": 50,
+    "failed": [],
+    "worst": {
+      "qz_vs_sequence_space": 8.803726411071855e-12,
+      "jacobian_rel_error": 5.2905513188899224e-08,
+      "augmentation": 8.326672684688674e-17,
+      "forecast_error_corr": 1.362734182662583e-14
+    }
+  }
+}

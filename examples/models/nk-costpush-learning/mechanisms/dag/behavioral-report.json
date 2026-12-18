@@ -1,0 +1,174 @@
+{
+  "title": "NK-CPL: behavioral DAG (report rendering, short notes)",
+  "exogenous": [
+    "u",
+    "z",
+    "m"
+  ],
+  "unknowns": [
+    "Y",
+    "Pi",
+    "w"
+  ],
+  "targets": [
+    "goods",
+    "nkpc",
+    "wage"
+  ],
+  "equilibrium": {
+    "goods": "Y",
+    "nkpc": "Pi",
+    "wage": "w"
+  },
+  "labels": {
+    "Y": "$Y$",
+    "Pi": "$\\Pi$",
+    "w": "$w$",
+    "u": "$u$",
+    "z": "$z$",
+    "m": "$m$",
+    "C": "$C$",
+    "Lam": "$\\Lambda$",
+    "N": "$N$",
+    "Piw_f": "$\\Pi^{w,f}$",
+    "mc": "$mc$",
+    "Pi_f": "$\\Pi^f$",
+    "R": "$R$",
+    "rr": "$R/\\Pi_{+1}$",
+    "Piw": "$\\Pi^w$",
+    "goods": "goods",
+    "nkpc": "nkpc",
+    "wage": "wage"
+  },
+  "blocks": [
+    {
+      "name": "household",
+      "inputs": [
+        "rr",
+        "z",
+        "Y(-1)"
+      ],
+      "outputs": [
+        "C",
+        "Lam"
+      ],
+      "note": "(L1)-(L2)"
+    },
+    {
+      "name": "labor_demand",
+      "inputs": [
+        "Y"
+      ],
+      "outputs": [
+        "N"
+      ],
+      "note": "(L7)"
+    },
+    {
+      "name": "union",
+      "inputs": [
+        "w",
+        "N",
+        "C",
+        "Y(-1)",
+        "Pi(-1)"
+      ],
+      "outputs": [
+        "Piw_f"
+      ],
+      "note": "(L5)"
+    },
+    {
+      "name": "marginal_cost",
+      "inputs": [
+        "w",
+        "u"
+      ],
+      "outputs": [
+        "mc"
+      ],
+      "note": "(L4)"
+    },
+    {
+      "name": "pricing",
+      "inputs": [
+        "mc",
+        "Pi(-1)"
+      ],
+      "outputs": [
+        "Pi_f"
+      ],
+      "note": "(L3)"
+    },
+    {
+      "name": "policy",
+      "inputs": [
+        "Pi",
+        "Y",
+        "m"
+      ],
+      "outputs": [
+        "R"
+      ],
+      "note": "(L9)"
+    },
+    {
+      "name": "fisher",
+      "inputs": [
+        "R",
+        "Pi(+1)"
+      ],
+      "outputs": [
+        "rr"
+      ],
+      "note": "real rate"
+    },
+    {
+      "name": "wage_inflation",
+      "inputs": [
+        "w",
+        "w(-1)",
+        "Pi"
+      ],
+      "outputs": [
+        "Piw"
+      ],
+      "note": "(L6)"
+    },
+    {
+      "name": "goods_market",
+      "inputs": [
+        "C",
+        "Y"
+      ],
+      "outputs": [
+        "goods"
+      ],
+      "note": "(L8)"
+    },
+    {
+      "name": "phillips",
+      "inputs": [
+        "Pi_f",
+        "Pi"
+      ],
+      "outputs": [
+        "nkpc"
+      ],
+      "note": ""
+    },
+    {
+      "name": "wage_index",
+      "inputs": [
+        "Piw_f",
+        "w(-1)",
+        "Pi",
+        "w"
+      ],
+      "outputs": [
+        "wage"
+      ],
+      "note": "(L6)"
+    }
+  ]
+}

@@ -1,0 +1,486 @@
+% Model specification for the dsge plugin (template of setup-dsge).
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[margin=1in]{geometry}
+
+\title{A New Keynesian model with sticky prices and wages in which agents learn the
+persistent and transitory components of cost-push shocks (NK-CPL)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Overview}
+A medium-scale New Keynesian model without capital, built to study how inflation,
+output and monetary policy respond to cost-push shocks when agents cannot tell a
+persistent cost-push shock from a transitory one. Households have external habits,
+prices and wages are set in staggered Calvo contracts, and the central bank follows a
+Taylor rule with interest-rate smoothing. The cost-push shock is the sum of a
+persistent AR(1) component and an i.i.d.\ transitory component. All agents observe the
+sum but not the components, and learn about them by Bayesian updating (a stationary
+Kalman filter). A persistent shock is therefore at first partly mistaken for a
+transitory one, and vice versa. A demand (discount-factor) shock and a monetary policy
+shock are fully observed. The model is quarterly. It is written in nonlinear form,
+then log-linearized around a zero-inflation steady state; under the linear-Gaussian
+filter the learning problem is exact.
+
+\section{Ancestry}
+\paragraph{Parent.} The New Keynesian model with staggered price and wage setting of
+Erceg, Henderson and Levin (2000, \emph{Journal of Monetary Economics} 46(2)), as
+presented in Gal\'i (2015, \emph{Monetary Policy, Inflation, and the Business Cycle},
+2nd ed., ch.~6), with constant returns to labor, under full information.
+\paragraph{Closest relative.} ``Monetary Policy and Inflation Scares'', IMF Working
+Paper WP/24/260 (2024), attributed to Erceg, Lind\'e and Trabandt. Its linearized model
+has external habits, Calvo prices and wages (Kimball aggregators), no capital, a
+Taylor rule with smoothing, and a price-markup shock made of a persistent AR(1) and an
+i.i.d.\ transitory component that agents learn about with a stationary Kalman filter.
+Differences from this model: its Taylor rule responds to expected inflation four
+quarters ahead, $E_t\pi_{t+4}$; its nonlinear version has state-dependent indexation, a
+nonlinear Phillips curve and a zero lower bound; it uses Kimball aggregators. Learning
+about persistent and transitory shifts by signal extraction goes back to Erceg and Levin
+(2003, \emph{Journal of Monetary Economics} 50(4)) for the inflation target.
+\paragraph{Modifications from the parent.} Each modification comes with the switch that
+removes it.
+\begin{itemize}
+  \item \textbf{External habits}: utility depends on $C_t - hC_{t-1}$, with $C_{t-1}$
+        last period's aggregate consumption. Switch: $h = 0$.
+  \item \textbf{Cost-push shock with two unobserved components}: a wedge $\Phi_t$ on
+        firms' marginal cost (Section~3), with log-deviation $u_t/\kappa_p$, where
+        $u_t = u^P_t + u^T_t$ is the sum of a persistent AR(1) $u^P_t$ and an i.i.d.\
+        component $u^T_t$. $u_t$ is normalized to enter the price Phillips curve with
+        coefficient one. Switch: $\sigma_P = \sigma_T = 0$ removes the shock.
+  \item \textbf{Learning under common information}: households, firms and the central
+        bank observe $u_t$ but not $u^P_t$ or $u^T_t$, and form beliefs about them by
+        Bayesian updating, a stationary Kalman filter. Expectations are rational given
+        this information set; this is not adaptive learning. Switch: \texttt{info =
+        full} (agents also observe $u^P_t$ and $u^T_t$) gives the full-information
+        model.
+  \item \textbf{Discount-factor (demand) shock} $Z_t$, AR(1), observed. Switch:
+        $\sigma_b = 0$.
+  \item \textbf{Interest-rate smoothing and a monetary policy shock} in the Taylor rule.
+        Switch: $\rho_R = 0$ removes smoothing; $\sigma_m = 0$ removes the shock.
+  \item \textbf{Price and wage indexation} to last quarter's price inflation, with
+        weights $\iota_p$ and $\iota_w$. Default $\iota_p = \iota_w = 0$, which is the
+        parent.
+\end{itemize}
+
+\section{Environment}
+\paragraph{Time.} Discrete, quarterly, infinite horizon.
+\paragraph{Agents.} A continuum of households $j \in [0,1]$, each supplying a
+differentiated labor type and setting its wage; competitive labor packers;
+a continuum of monopolistically competitive firms $i \in [0,1]$ producing differentiated
+goods; competitive final-good producers; a government that collects the cost-push wedge
+and rebates it lump sum; a central bank.
+\paragraph{Information and timing.}
+\begin{itemize}
+  \item All shocks of period $t$ are realized at the start of $t$, before decisions.
+  \item \emph{Learning (default).} All agents share the information set
+        \[
+          \mathcal{I}_t = \{u_s,\ Z_s,\ m_s,\ \text{all endogenous variables}_s :
+          s \le t\},
+        \]
+        with an infinite history, so the Kalman filter has converged to its steady
+        state. The components $u^P_s$, $u^T_s$ are never observed. $E_t[\cdot]$ denotes
+        $E[\cdot \mid \mathcal{I}_t]$ in every condition. Information is common, and in
+        equilibrium every endogenous variable is a function of the history of
+        $(u, Z, m)$, so the endogenous variables carry no information beyond $u$,
+        $Z$ and $m$. Because $Z$ and $m$ are independent of the components, the
+        beliefs about $(u^P_t, u^T_t)$ depend only on the history of $u$.
+  \item \emph{Full information (switch).} $\mathcal{I}^{\text{full}}_t =
+        \mathcal{I}_t \cup \{u^P_s, u^T_s : s \le t\}$.
+  \item The central bank has the same information as the private sector. Its rule
+        responds only to aggregates, so its information does not affect the rule.
+  \item Stocks are end of period: bonds $B_t$ are chosen at $t$ and pay $R_t B_t$ in
+        $t+1$. The habit stock at $t$ is $C_{t-1}$, and lagged inflation and the lagged
+        real wage are predetermined.
+\end{itemize}
+\paragraph{Markets.}
+\begin{itemize}
+  \item Goods: monopolistic competition among firms, Calvo price setting, Dixit-Stiglitz
+        aggregation with elasticity $\varepsilon_p$.
+  \item Labor: monopolistic competition among labor types, Calvo wage setting,
+        Dixit-Stiglitz aggregation with elasticity $\varepsilon_w$.
+  \item Assets: one-period nominal bonds in zero net supply; complete state-contingent
+        claims among households, so all households have the same consumption despite
+        different wage histories.
+\end{itemize}
+\paragraph{Shocks.} With $\varepsilon^P_t, \varepsilon^T_t, \varepsilon^b_t,
+\varepsilon^m_t \sim N(0,1)$, i.i.d.\ and mutually independent:
+\begin{align*}
+  u^P_t &= \rho_P u^P_{t-1} + \sigma_P \varepsilon^P_t, &
+  u^T_t &= \sigma_T \varepsilon^T_t, &
+  u_t &= u^P_t + u^T_t, \\
+  \log Z_t &= \rho_b \log Z_{t-1} + \sigma_b \varepsilon^b_t, &
+  m_t &= \rho_m m_{t-1} + \sigma_m \varepsilon^m_t. &&
+\end{align*}
+The cost-push wedge is $\log \Phi_t = u_t / \kappa_p$, with $\kappa_p$ the slope of
+the price Phillips curve (equation (L3)). So $u_t$ is in units of quarterly inflation:
+$u_t = 1$ raises the Phillips curve by one percentage point. Units: all shocks and
+log-deviations are in percent (log points $\times 100$).
+
+\section{Agents' problems}
+\subsection{Households}
+Household $j$ chooses consumption $C_t(j)$, bonds $B_t(j)$, state-contingent claims and,
+when allowed, its nominal wage $W_t(j)$ to maximize
+\begin{equation*}
+  E_0 \sum_{t=0}^\infty \beta^t Z_t \left[\log\!\left(C_t(j) - h C_{t-1}\right)
+     - \psi \frac{N_t(j)^{1+\varphi}}{1+\varphi}\right]
+\end{equation*}
+subject to
+\begin{equation*}
+  P_t C_t(j) + B_t(j) = R_{t-1} B_{t-1}(j) + W_t(j) N_t(j) + D_t + T_t + \Xi_t(j),
+\end{equation*}
+the demand for its labor type
+$N_t(j) = \left(W_t(j)/W_t\right)^{-\varepsilon_w} N_t$, Calvo wage setting and a no-Ponzi
+condition.
+\begin{itemize}
+  \item $C_{t-1}$ is last period's aggregate consumption (external habit), $D_t$ are
+        nominal profits, $T_t$ are lump-sum transfers, and $\Xi_t(j)$ are the payoffs
+        of state-contingent claims net of their cost; these net to zero across
+        households.
+  \item Under complete markets, $C_t(j) = C_t$ for all $j$. The marginal utility of
+        consumption is $\Lambda_t = Z_t/(C_t - hC_{t-1})$.
+  \item The Euler equation is (N2): $\Lambda_t = \beta R_t E_t[\Lambda_{t+1}/\Pi_{t+1}]$,
+        with $\Pi_t = P_t/P_{t-1}$.
+\end{itemize}
+
+\paragraph{Wage setting.} Each period a household may reset its wage with probability
+$1-\xi_w$. Otherwise its wage is indexed: $W_t(j) = \Pi_{t-1}^{\iota_w} W_{t-1}(j)$.
+\begin{itemize}
+  \item A household that resets at $t$ chooses $W^*_t$, the same for all resetters, to
+        maximize
+        \begin{equation*}
+          E_t \sum_{k=0}^{\infty} (\beta\xi_w)^k \left[ \Lambda_{t+k}
+          \frac{W^*_t \Gamma^w_{t,t+k}}{P_{t+k}} N_{t+k|t}
+          - Z_{t+k}\psi \frac{N_{t+k|t}^{1+\varphi}}{1+\varphi} \right],
+        \end{equation*}
+        where $\Gamma^w_{t,t+k} = \prod_{s=0}^{k-1}\Pi_{t+s}^{\iota_w}$ and
+        $N_{t+k|t} = \left(W^*_t\Gamma^w_{t,t+k}/W_{t+k}\right)^{-\varepsilon_w} N_{t+k}$.
+  \item Write $w_t = W_t/P_t$ for the real wage, $w^*_t = W^*_t/W_t$ for the relative
+        reset wage, $\Pi^w_t = W_t/W_{t-1}$ for wage inflation and
+        $\mathcal{M}_w = \varepsilon_w/(\varepsilon_w-1)$ for the steady-state wage
+        markup. The first-order condition in recursive form is (N7)--(N9), and the wage
+        index is (N10).
+\end{itemize}
+
+\subsection{Labor packers and final-good producers}
+Competitive labor packers and final-good producers combine labor types and goods into
+\[
+  N_t = \left(\int_0^1 N_t(j)^{\frac{\varepsilon_w-1}{\varepsilon_w}}dj\right)^{\frac{\varepsilon_w}{\varepsilon_w-1}},
+  \qquad
+  Y_t = \left(\int_0^1 Y_t(i)^{\frac{\varepsilon_p-1}{\varepsilon_p}}di\right)^{\frac{\varepsilon_p}{\varepsilon_p-1}},
+\]
+which give the labor demand above and the goods demand
+$Y_t(i) = (P_t(i)/P_t)^{-\varepsilon_p} Y_t$.
+
+\subsection{Firms}
+Firm $i$ produces $Y_t(i) = N_t(i)$. It pays $\Phi_t W_t$ per unit of labor: the wage
+plus a cost-push wedge $(\Phi_t - 1)W_t$, which the government collects and rebates
+lump sum to households. The wedge stands for any exogenous shift in firms' costs or
+desired markups; at first order it is equivalent to the price-markup shock of Smets
+and Wouters (2007).
+\begin{itemize}
+  \item Real marginal cost is $MC_t = \Phi_t w_t$ (N12). Firms know $\Phi_t$, hence
+        $u_t$, when they set prices, but not its components.
+  \item Each period a firm may reset its price with probability $1-\xi_p$. Otherwise
+        its price is indexed: $P_t(i) = \Pi_{t-1}^{\iota_p} P_{t-1}(i)$.
+  \item A firm that resets at $t$ chooses $P^*_t$ to maximize
+        \begin{equation*}
+          E_t \sum_{k=0}^{\infty} (\beta\xi_p)^k \frac{\Lambda_{t+k}}{\Lambda_t}
+          \left[\frac{P^*_t \Gamma^p_{t,t+k}}{P_{t+k}} - MC_{t+k}\right] Y_{t+k|t},
+        \end{equation*}
+        with $\Gamma^p_{t,t+k} = \prod_{s=0}^{k-1}\Pi_{t+s}^{\iota_p}$ and
+        $Y_{t+k|t} = \left(P^*_t\Gamma^p_{t,t+k}/P_{t+k}\right)^{-\varepsilon_p} Y_{t+k}$.
+  \item With $p^*_t = P^*_t/P_t$ and $\mathcal{M}_p = \varepsilon_p/(\varepsilon_p-1)$,
+        the first-order condition in recursive form is (N3)--(N5), and the price index
+        is (N6).
+  \item Because future marginal costs contain $\Phi_{t+k}$, the reset price depends on
+        $E_t u_{t+k}$, which is where beliefs about the components enter.
+\end{itemize}
+
+\subsection{Government and central bank}
+The government rebates the wedge: $T_t = (\Phi_t - 1)W_t N_t$. There is no government
+spending and no employment subsidy. The central bank sets
+\begin{equation*}
+  \frac{R_t}{R} = \left(\frac{R_{t-1}}{R}\right)^{\rho_R}
+  \left[\Pi_t^{\phi_\pi}\left(\frac{Y_t}{Y}\right)^{\phi_y}\right]^{1-\rho_R} e^{m_t},
+\end{equation*}
+with $R = 1/\beta$ and $Y$ steady-state output (N16). Output in the rule is measured
+relative to steady state. With no technology shock this equals the efficient output
+gap, and it does not depend on the unobserved components.
+
+\subsection{Learning: the Kalman filter}
+Stack the unobserved components as $s_t = (u^P_t, u^T_t)'$, with
+$s_t = F s_{t-1} + e_t$, $F = \operatorname{diag}(\rho_P, 0)$,
+$e_t \sim N(0, Q)$, $Q = \operatorname{diag}(\sigma_P^2, \sigma_T^2)$. The observation
+is $u_t = H s_t$, $H = (1\ \ 1)$, with no measurement error.
+\begin{itemize}
+  \item Beliefs are $\hat s_{t} = E[s_t \mid \mathcal{I}_t] = (\hat u^P_t, \hat u^T_t)'$.
+        The prior covariance is $\Sigma_t = \operatorname{Var}(s_t \mid \mathcal{I}_{t-1})$.
+        The stationary filter has $\Sigma_t = \Sigma$, the fixed point of the Riccati
+        equation
+        \[
+          \Sigma = F\left[\Sigma - \Sigma H'(H\Sigma H')^{-1} H \Sigma\right]F' + Q,
+        \]
+        and gain $K = \Sigma H'(H \Sigma H')^{-1}$.
+  \item The update is
+        \[
+          \hat s_t = F\hat s_{t-1} + K a_t, \qquad
+          a_t = u_t - E[u_t\mid\mathcal{I}_{t-1}] = u_t - \rho_P \hat u^P_{t-1},
+        \]
+        and $a_t$ is i.i.d.\ $N(0, H\Sigma H')$ given $\mathcal{I}_{t-1}$.
+  \item \emph{Closed form.} The transitory component is i.i.d., so only the prior
+        variance of $u^P_t$, call it $\sigma_T^2 x$, matters. With signal-to-noise
+        ratio $q = \sigma_P^2/\sigma_T^2$, $x$ solves
+        $x^2 + (1-\rho_P^2-q)x - q = 0$, so
+        \[
+          x = \tfrac12\left[-(1-\rho_P^2-q) + \sqrt{(1-\rho_P^2-q)^2 + 4q}\right],
+        \]
+        and the gain is $K = (k,\ 1-k)'$ with $k = x/(1+x)$. Hence
+        \begin{equation*}
+          \hat u^P_t = \rho_P \hat u^P_{t-1} + k\left(u_t - \rho_P \hat u^P_{t-1}\right),
+          \qquad \hat u^T_t = u_t - \hat u^P_t, \qquad
+          E_t u_{t+n} = \rho_P^{\,n}\, \hat u^P_t\ \ (n \ge 1).
+        \end{equation*}
+  \item \emph{ARMA representation.} $u_t$ is an ARMA(1,1),
+        $u_t = \rho_P u_{t-1} + a_t - \mu a_{t-1}$, whose innovation is the forecast
+        error $a_t$, and $k = 1 - \mu/\rho_P$. The calibration uses this link.
+  \item Under \texttt{info = full}, $\hat u^P_t = u^P_t$ and $\hat u^T_t = u^T_t$.
+\end{itemize}
+
+\section{Equilibrium}
+\subsection{Definition}
+Given the exogenous processes $\{u^P_t, u^T_t, Z_t, m_t\}$ and initial conditions, an
+equilibrium under learning is a set of stochastic processes for the variables of
+Section~6, each measurable with respect to $\mathcal{I}_t$, and beliefs
+$\{\hat u^P_t, \hat u^T_t\}$ such that:
+\begin{itemize}
+  \item households, firms and wage setters optimize, with expectations conditional on
+        $\mathcal{I}_t$;
+  \item beliefs are the Bayesian posterior means given $\mathcal{I}_t$, that is, the
+        stationary Kalman filter;
+  \item the central bank follows its rule;
+  \item goods, labor and bond markets clear ($B_t = 0$), and the government budget
+        balances.
+\end{itemize}
+The full-information equilibrium is the same with $\mathcal{I}^{\text{full}}_t$.
+
+\paragraph{Why learning reduces to extra states.} Every expectation in the equilibrium
+conditions concerns the future given $\mathcal{I}_t$. Since $u$ is exogenous and
+linear-Gaussian, agents' perceived law of motion of the cost-push states is
+\begin{equation*}
+  \hat u^P_{t+1} = \rho_P \hat u^P_t + k\, a_{t+1}, \qquad
+  \hat u^T_{t+1} = (1-k)\, a_{t+1}, \qquad
+  u_{t+1} = \hat u^P_{t+1} + \hat u^T_{t+1},
+\end{equation*}
+with $a_{t+1}$ i.i.d.\ given $\mathcal{I}_t$. This holds exactly, also for the
+nonlinear conditions. So the equilibrium under learning is a full-information
+rational-expectations equilibrium in which the exogenous states are the beliefs
+$(\hat u^P_t, \hat u^T_t)$, driven by the single innovation $a_t$, together with $Z_t$
+and $m_t$. The true components affect the economy only through $a_t$:
+\[
+  a_t = \rho_P\left(u^P_{t-1} - \hat u^P_{t-1}\right) + \sigma_P\varepsilon^P_t
+        + \sigma_T\varepsilon^T_t .
+\]
+
+\subsection{Equilibrium conditions (nonlinear)}
+\begin{align}
+  \Lambda_t &= \frac{Z_t}{C_t - h C_{t-1}} \tag{N1}\\
+  \Lambda_t &= \beta R_t\, E_t\!\left[\frac{\Lambda_{t+1}}{\Pi_{t+1}}\right] \tag{N2}\\
+  K^p_t &= \mathcal{M}_p \Lambda_t Y_t MC_t
+     + \beta\xi_p E_t\!\left[\left(\frac{\Pi_{t+1}}{\Pi_t^{\iota_p}}\right)^{\varepsilon_p} K^p_{t+1}\right] \tag{N3}\\
+  F^p_t &= \Lambda_t Y_t
+     + \beta\xi_p E_t\!\left[\left(\frac{\Pi_{t+1}}{\Pi_t^{\iota_p}}\right)^{\varepsilon_p-1} F^p_{t+1}\right] \tag{N4}\\
+  p^*_t &= K^p_t / F^p_t \tag{N5}\\
+  1 &= (1-\xi_p)\, (p^*_t)^{1-\varepsilon_p}
+     + \xi_p \left(\frac{\Pi_{t-1}^{\iota_p}}{\Pi_t}\right)^{1-\varepsilon_p} \tag{N6}\\
+  K^w_t &= \mathcal{M}_w \psi Z_t N_t^{1+\varphi}
+     + \beta\xi_w E_t\!\left[\left(\frac{\Pi^w_{t+1}}{\Pi_t^{\iota_w}}\right)^{\varepsilon_w(1+\varphi)} K^w_{t+1}\right] \tag{N7}\\
+  F^w_t &= \Lambda_t w_t N_t
+     + \beta\xi_w E_t\!\left[\left(\frac{\Pi^w_{t+1}}{\Pi_t^{\iota_w}}\right)^{\varepsilon_w-1} F^w_{t+1}\right] \tag{N8}\\
+  (w^*_t)^{1+\varepsilon_w\varphi} &= K^w_t / F^w_t \tag{N9}\\
+  1 &= (1-\xi_w)\, (w^*_t)^{1-\varepsilon_w}
+     + \xi_w \left(\frac{\Pi_{t-1}^{\iota_w}}{\Pi^w_t}\right)^{1-\varepsilon_w} \tag{N10}\\
+  \Pi^w_t &= \frac{w_t}{w_{t-1}}\,\Pi_t \tag{N11}\\
+  MC_t &= \Phi_t w_t, \qquad \log\Phi_t = u_t/\kappa_p \tag{N12}\\
+  Y_t\, \Delta^p_t &= N_t \tag{N13}\\
+  \Delta^p_t &= (1-\xi_p)\,(p^*_t)^{-\varepsilon_p}
+     + \xi_p \left(\frac{\Pi_{t-1}^{\iota_p}}{\Pi_t}\right)^{-\varepsilon_p}\Delta^p_{t-1} \tag{N14}\\
+  Y_t &= C_t \tag{N15}\\
+  \frac{R_t}{R} &= \left(\frac{R_{t-1}}{R}\right)^{\rho_R}
+     \left[\Pi_t^{\phi_\pi}\left(\frac{Y_t}{Y}\right)^{\phi_y}\right]^{1-\rho_R} e^{m_t} \tag{N16}
+\end{align}
+plus the exogenous processes (X1)--(X4) and the filter (K1)--(K2) below, and
+$E_t = E[\cdot\mid\mathcal{I}_t]$.
+\begin{itemize}
+  \item The household budget constraint holds by Walras' law.
+  \item In (N7), $N_t$ is the packed labor input. Households' total hours are
+        $N_t\Delta^w_t$, with wage dispersion $\Delta^w_t$; this matters only for
+        welfare, which is not part of this specification.
+  \item In (N16), $R_t$ and $\Pi_t$ are gross quarterly rates.
+\end{itemize}
+
+\paragraph{Steady state.} $\Pi = \Pi^w = 1$, $R = 1/\beta$, $Z = \Phi = 1$, $m = 0$,
+$p^* = w^* = \Delta^p = 1$, $MC = w = 1/\mathcal{M}_p$. The labor weight $\psi$ is set
+so that $N = 1$: $Y = C = N = 1$, $\Lambda = 1/(1-h)$, and from (N7)--(N9),
+$w = \mathcal{M}_w \psi N^{\varphi}(1-h)C$, so
+$\psi = 1/\left[\mathcal{M}_p\mathcal{M}_w(1-h)\right]$.
+$K^p = \mathcal{M}_p\Lambda Y MC/(1-\beta\xi_p) = F^p = \Lambda Y/(1-\beta\xi_p)$ and
+$K^w = F^w = \Lambda w N/(1-\beta\xi_w)$.
+
+\subsection{Equilibrium conditions (log-linear)}
+Lower-case letters are percent log-deviations from steady state:
+$c_t, y_t, n_t, w_t, mc_t, \lambda_t, z_t = \log Z_t$. Further, $\pi_t$ is quarterly
+price inflation, $\pi^w_t$ quarterly wage inflation and $r_t$ the quarterly nominal
+rate, each in percent deviation from steady state. Define
+\[
+  \kappa_p = \frac{(1-\xi_p)(1-\beta\xi_p)}{\xi_p}, \qquad
+  \kappa_w = \frac{(1-\xi_w)(1-\beta\xi_w)}{\xi_w(1+\varepsilon_w\varphi)}.
+\]
+Price dispersion is zero at first order. Then:
+\begin{align}
+  \lambda_t &= z_t - \frac{c_t - h c_{t-1}}{1-h} \tag{L1}\\
+  \lambda_t &= E_t\lambda_{t+1} + r_t - E_t\pi_{t+1} \tag{L2}\\
+  \pi_t - \iota_p\pi_{t-1} &= \beta E_t\!\left(\pi_{t+1} - \iota_p\pi_t\right)
+     + \kappa_p\, mc_t \tag{L3}\\
+  mc_t &= w_t + u_t/\kappa_p \tag{L4}\\
+  \pi^w_t - \iota_w\pi_{t-1} &= \beta E_t\!\left(\pi^w_{t+1} - \iota_w\pi_t\right)
+     - \kappa_w\left(w_t - \varphi n_t - \frac{c_t - hc_{t-1}}{1-h}\right) \tag{L5}\\
+  \pi^w_t &= w_t - w_{t-1} + \pi_t \tag{L6}\\
+  y_t &= n_t \tag{L7}\\
+  y_t &= c_t \tag{L8}\\
+  r_t &= \rho_R r_{t-1} + (1-\rho_R)\left(\phi_\pi\pi_t + \phi_y y_t\right) + m_t \tag{L9}
+\end{align}
+(L3)--(L4) combine to the price Phillips curve
+$\pi_t - \iota_p\pi_{t-1} = \beta E_t(\pi_{t+1}-\iota_p\pi_t) + \kappa_p w_t + u_t$.
+Exogenous processes, the same in the nonlinear and linear models:
+\begin{align}
+  u^P_t &= \rho_P u^P_{t-1} + \sigma_P\varepsilon^P_t \tag{X1}\\
+  u^T_t &= \sigma_T\varepsilon^T_t \tag{X2}\\
+  z_t &= \rho_b z_{t-1} + \sigma_b\varepsilon^b_t \tag{X3}\\
+  m_t &= \rho_m m_{t-1} + \sigma_m\varepsilon^m_t \tag{X4}\\
+  u_t &= u^P_t + u^T_t \tag{X5}
+\end{align}
+Beliefs (learning; under \texttt{info = full} replace by $\hat u^P_t = u^P_t$,
+$\hat u^T_t = u^T_t$):
+\begin{align}
+  \hat u^P_t &= \rho_P\hat u^P_{t-1} + k\left(u_t - \rho_P\hat u^P_{t-1}\right) \tag{K1}\\
+  \hat u^T_t &= u_t - \hat u^P_t \tag{K2}
+\end{align}
+Expectations of future cost-push shocks that enter (L2)--(L5) through
+$E_t\pi_{t+1}$, $E_t\lambda_{t+1}$ and $E_t\pi^w_{t+1}$ are
+$E_t u_{t+n} = \rho_P^{\,n}\hat u^P_t$. In the solution, agents' expectations use the
+perceived law of motion of Section~5.1, and the true components enter only through
+(X1), (X2), (X5) and the filter.
+
+\section{Variables}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{2.6cm}p{5.4cm}p{3.1cm}p{3.6cm}}
+  \toprule
+  Symbol & Meaning & Type & Notes \\
+  \midrule
+  $C_t$ / $c_t$ & consumption & endogenous state & $C_{t-1}$ is the habit stock \\
+  $Y_t$ / $y_t$ & output & endogenous control & \\
+  $N_t$ / $n_t$ & hours (packed labor) & endogenous control & \\
+  $w_t$ & real wage $W_t/P_t$ & endogenous state & $w_{t-1}$ in (N11), (L6) \\
+  $MC_t$ / $mc_t$ & real marginal cost incl.\ wedge & endogenous control & \\
+  $\Lambda_t$ / $\lambda_t$ & marginal utility of consumption & endogenous control & includes $Z_t$ \\
+  $\Pi_t$ / $\pi_t$ & price inflation & endogenous state & lagged if $\iota_p, \iota_w > 0$ \\
+  $\Pi^w_t$ / $\pi^w_t$ & wage inflation & endogenous control & \\
+  $R_t$ / $r_t$ & nominal interest rate, $t$ to $t+1$ & endogenous state & lagged via $\rho_R$ \\
+  $p^*_t$, $w^*_t$ & relative reset price, reset wage & endogenous control & nonlinear only \\
+  $K^p_t, F^p_t, K^w_t, F^w_t$ & auxiliary sums of pricing, wage FOCs & endogenous control & nonlinear only \\
+  $\Delta^p_t$ & price dispersion & endogenous state & nonlinear only; $=1$ at 1st order \\
+  $\hat u^P_t$ & belief about persistent cost-push component & endogenous state & (K1); posterior mean \\
+  $\hat u^T_t$ & belief about transitory cost-push component & endogenous control & (K2) \\
+  $u_t$ & cost-push shock (observed); $\log\Phi_t = u_t/\kappa_p$ & exogenous state & (X5) \\
+  $u^P_t$ & persistent cost-push component (unobserved) & exogenous state & (X1) \\
+  $u^T_t$ & transitory cost-push component (unobserved) & exogenous state & (X2), i.i.d. \\
+  $Z_t$ / $z_t$ & discount-factor (demand) shock & exogenous state & (X3) \\
+  $m_t$ & monetary policy shock & exogenous state & (X4) \\
+  \bottomrule
+\end{tabular}}
+
+\section{Parameters}
+Values marked $\dagger$ are defaults proposed in the interview, to be finalized at
+the calibration checkpoint of the solution stage.
+
+\medskip
+\begin{tabular}{lll}
+  \toprule
+  Symbol & Meaning & Value \\
+  \midrule
+  $\beta$ & discount factor & 0.995 \\
+  $h$ & external habit & 0.7 \\
+  $\varphi$ & inverse Frisch elasticity & 1$^\dagger$ \\
+  $\psi$ & labor disutility weight & $1/[\mathcal{M}_p\mathcal{M}_w(1-h)]$, so $N=1$ \\
+  $\varepsilon_p$ & elasticity of substitution, goods & 11$^\dagger$ (net markup 10\%) \\
+  $\varepsilon_w$ & elasticity of substitution, labor & 11$^\dagger$ (net markup 10\%) \\
+  $\xi_p$ & Calvo probability of not resetting a price & 2/3 \\
+  $\xi_w$ & Calvo probability of not resetting a wage & 0.75 \\
+  $\iota_p$ & price indexation to $\pi_{t-1}$ & 0 (switch) \\
+  $\iota_w$ & wage indexation to $\pi_{t-1}$ & 0 (switch) \\
+  $\rho_R$ & interest-rate smoothing & 0.85 \\
+  $\phi_\pi$ & response to inflation & 1.5 \\
+  $\phi_y$ & response to output & 0.125 \\
+  $\rho_P$ & persistence of $u^P$ & 0.89 \\
+  $\sigma_P$ & s.d.\ of $u^P$ innovation (pp of quarterly inflation) & 0.0412 \\
+  $\sigma_T$ & s.d.\ of $u^T$ (pp of quarterly inflation) & 0.1233 \\
+  $k$ & steady-state Kalman gain on $\hat u^P$ & 0.2247 (derived) \\
+  $\rho_b$ & persistence of demand shock & 0.9$^\dagger$ \\
+  $\sigma_b$ & s.d.\ of demand shock (\%) & 0.24$^\dagger$ \\
+  $\rho_m$ & persistence of monetary shock & 0$^\dagger$ \\
+  $\sigma_m$ & s.d.\ of monetary shock (pp, quarterly) & 0.24$^\dagger$ \\
+  \bottomrule
+\end{tabular}
+
+\medskip
+\noindent\textbf{Calibration of the cost-push components.} $(\rho_P, \sigma_P, \sigma_T)$
+are set so that $u_t$ has the ARMA(1,1) of the price-markup shock in Smets and Wouters
+(2007, Table~1B, posterior means): AR coefficient $0.89$, MA coefficient $\mu = 0.69$,
+innovation s.d.\ $0.14$. An AR(1) plus white noise has this ARMA form when
+$\mu/(1+\mu^2) = \rho_P\sigma_T^2/[\sigma_P^2 + \sigma_T^2(1+\rho_P^2)]$ and
+$\sigma^2(1+\mu^2) = \sigma_P^2 + \sigma_T^2(1+\rho_P^2)$. This gives
+$q = \sigma_P^2/\sigma_T^2 = 0.1119$ ($\sigma_P/\sigma_T = 0.334$), $\sigma_T = 0.1233$,
+$\sigma_P = 0.0412$ and $k = 1-\mu/\rho_P = 0.2247$: on impact agents attribute
+22.5\% of a cost-push surprise to the persistent component.
+
+\section{Equation count}
+\begin{itemize}
+  \item \emph{Nonlinear model.} 16 conditions (N1)--(N16) for 16 endogenous variables
+        \[\{C, Y, N, w, MC, \Lambda, \Pi, \Pi^w, R, p^*, w^*, K^p, F^p, K^w, F^w,
+        \Delta^p\}.\] In addition there are the 5 exogenous processes (X1)--(X5) for
+        $\{u^P, u^T, Z, m, u\}$ and the 2 filter equations (K1)--(K2) for
+        $\{\hat u^P, \hat u^T\}$. Total 23 = 23.
+  \item \emph{Log-linear model.} (L1)--(L9) for the 9 endogenous variables
+        $\{c, y, n, w, mc, \lambda, \pi, \pi^w, r\}$, plus (X1)--(X5) and (K1)--(K2).
+        Total 16 = 16.
+\end{itemize}
+
+\section{Assumptions}
+\begin{itemize}
+  \item \textbf{Common information.} Households, firms and the central bank have the same
+        information. Firms do not know the components either; if they did, households
+        could infer the components from inflation, and learning would vanish unless
+        more noise were added. Endogenous variables are uninformative in equilibrium.
+  \item \textbf{Rational (Bayesian) learning} with a stationary filter, i.e.\ an infinite
+        observed history; there is no prior uncertainty about parameters, only about
+        the realizations of the components.
+  \item \textbf{The cost-push shock is a wedge on marginal cost}, rebated lump sum, so it
+        uses no resources. Normalized: $u_t$ enters the price Phillips curve with
+        coefficient one, as Smets and Wouters' markup shock.
+  \item \textbf{Only the cost-push shock is split into unobserved components}; the
+        demand and monetary shocks are observed.
+  \item \textbf{Taylor rule} on current quarterly inflation and output relative to
+        steady state, with smoothing.
+  \item Dixit-Stiglitz aggregators (no Kimball), constant returns to labor, no capital,
+        no government spending, no zero lower bound, zero steady-state inflation, no
+        employment subsidy. The steady state is distorted, which does not matter at
+        first order.
+  \item Indexation is present as switches $\iota_p, \iota_w$, set to 0 by default, so
+        that besides habits and nominal rigidities, learning is the only source of
+        inflation persistence.
+  \item Complete consumption insurance across households with different wage histories.
+\end{itemize}
+
+\end{document}

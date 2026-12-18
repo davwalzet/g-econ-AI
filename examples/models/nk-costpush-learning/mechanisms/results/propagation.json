@@ -1,0 +1,151 @@
+{
+  "modes_learning": [
+    {
+      "eigenvalue": 0.8999999999999909,
+      "modulus": 0.8999999999999909,
+      "half_life": 6.578813478959953,
+      "period": null,
+      "owned_by": {
+        "z": 0.9999999999999869
+      }
+    },
+    {
+      "eigenvalue": 0.89,
+      "modulus": 0.89,
+      "half_life": 5.948034680659019,
+      "period": null,
+      "owned_by": {
+        "uP": 1.0
+      }
+    },
+    {
+      "eigenvalue": [
+        0.7306637088808594,
+        -0.10818626852930674
+      ],
+      "modulus": 0.7386296258435809,
+      "half_life": 2.2879265624999534,
+      "period": 42.74341902816653,
+      "owned_by": {
+        "R": 0.49369391067973684,
+        "C": 0.38767770275008717,
+        "w": 0.11862838657016785
+      }
+    },
+    {
+      "eigenvalue": 0.6900000000000012,
+      "modulus": 0.6900000000000012,
+      "half_life": 1.86800060292043,
+      "period": null,
+      "owned_by": {
+        "uP_hat": 0.999999999999969
+      }
+    },
+    {
+      "eigenvalue": 0.6666666666666656,
+      "modulus": 0.6666666666666656,
+      "half_life": 1.709511291351448,
+      "period": null,
+      "owned_by": {
+        "Dp": 0.9999999999999984
+      }
+    },
+    {
+      "eigenvalue": 0.6458852987842124,
+      "modulus": 0.6458852987842124,
+      "half_life": 1.5856653016192968,
+      "period": null,
+      "owned_by": {
+        "w": 0.7422503744811744,
+        "C": 0.24120415396350528
+      }
+    }
+  ],
+  "modes_full": [
+    {
+      "eigenvalue": 0.8999999999999915,
+      "modulus": 0.8999999999999915,
+      "half_life": 6.578813478959992,
+      "period": null,
+      "owned_by": {
+        "z": 0.9999999999999868
+      }
+    },
+    {
+      "eigenvalue": 0.8900000000000001,
+      "modulus": 0.8900000000000001,
+      "half_life": 5.948034680659025,
+      "period": null,
+      "owned_by": {
+        "uP_hat": 0.9999999999999998
+      }
+    },
+    {
+      "eigenvalue": 0.89,
+      "modulus": 0.89,
+      "half_life": 5.948034680659019,
+      "period": null,
+      "owned_by": {
+        "uP": 1.0
+      }
+    },
+    {
+      "eigenvalue": [
+        0.7306637088808587,
+        -0.10818626852930636
+      ],
+      "modulus": 0.7386296258435804,
+      "half_life": 2.2879265624999476,
+      "period": 42.74341902816663,
+      "owned_by": {
+        "R": 0.49369391067973795,
+        "C": 0.38767770275008945,
+        "w": 0.11862838657016452
+      }
+    },
+    {
+      "eigenvalue": 0.666666666666666,
+      "modulus": 0.666666666666666,
+      "half_life": 1.7095112913514503,
+      "period": null,
+      "owned_by": {
+        "Dp": 0.9999999999999918
+      }
+    },
+    {
+      "eigenvalue": 0.6458852987842155,
+      "modulus": 0.6458852987842155,
+      "half_life": 1.5856653016193143,
+      "period": null,
+      "owned_by": {
+        "w": 0.7422503744812005,
+        "C": 0.24120415396350584
+      }
+    }
+  ],
+  "mu": 0.69,
+  "belief_error_mode_learning": true,
+  "belief_error_mode_full": false,
+  "learning_effect_proportionality": {
+    "factor_closed_form": -0.8666686022287067,
+    "max_rel_diff": 8.57772747290327e-14
+  },
+  "flexible_wage_learning_effect": {
+    "A_P": 0.321602547187614,
+    "max_rel_diff": 2.4786439838782745e-14
+  },
+  "feedback_rounds_news_response": {
+    "contraction": 2.7851236550311316,
+    "remaining_share_after_30": 1536383596.5302143,
+    "round_norms_first_6": [
+      4.7105344536334,
+      17.66684773257919,
+      17.127172134063333,
+      62.30478408015383,
+      75.96729010417555,
+      210.26098609342
+    ],
+    "converges": false
+  },
+  "note_rounds": "the rounds of feedback (each unknown moved by its paired condition, dU = sum_k G_U^k G_Z dZ) diverge here: the price-wage loop's gain exceeds one round by round, so the equilibrium is not the limit of the rounds and the reports do not use them"
+}

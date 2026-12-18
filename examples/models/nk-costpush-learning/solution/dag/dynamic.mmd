@@ -1,0 +1,66 @@
+flowchart LR
+  n0(["uP"]):::exo
+  n1(["uT"]):::exo
+  n2(["z"]):::exo
+  n3(["m"]):::exo
+  n4[["Y"]]:::unk
+  n5[["Pi"]]:::unk
+  n6[["w"]]:::unk
+  n7["learning<br/><small>(X5), (K1)-(K2): agents observe u = uP + uT and filter it (stationary Kalman gain k); E_t u_{t+n} = rho_P^n uP_hat_t</small>"]:::blk
+  n8["goods_market<br/><small>(N15): C = Y</small>"]:::blk
+  n9["wage_inflation<br/><small>(N11)</small>"]:::blk
+  n10["policy<br/><small>(N16): Taylor rule with smoothing, recursive in R</small>"]:::blk
+  n11["marginal_cost<br/><small>(N12): MC = Phi w, log Phi = u/kappa_p</small>"]:::blk
+  n12["households<br/><small>(N1): marginal utility with external habit</small>"]:::blk
+  n13["pricing<br/><small>(N3)-(N5): forward recursions K^p, F^p; expected future MC uses beliefs uP_hat</small>"]:::blk
+  n14["euler<br/><small>(N2)</small>"]:::blk
+  n15["price_dispersion<br/><small>(N14), recursive; constant at first order</small>"]:::blk
+  n16["price_index<br/><small>(N6): the price Phillips curve</small>"]:::blk
+  n17["production<br/><small>(N13): N = Y Delta^p</small>"]:::blk
+  n18["wage_setting<br/><small>(N7)-(N9): forward recursions K^w, F^w</small>"]:::blk
+  n19["wage_index<br/><small>(N10): the wage Phillips curve</small>"]:::blk
+  n20{{"euler_res = 0"}}:::tgt
+  n21{{"price_index_res = 0"}}:::tgt
+  n22{{"wage_index_res = 0"}}:::tgt
+  n0 --> n7
+  n1 --> n7
+  n4 --> n8
+  n6 -->|"w, w(-1)"| n9
+  n5 --> n9
+  n5 --> n10
+  n4 --> n10
+  n3 --> n10
+  n6 --> n11
+  n7 -->|"u"| n11
+  n8 -->|"C, C(-1)"| n12
+  n2 --> n12
+  n12 -->|"Lam"| n13
+  n4 --> n13
+  n11 -->|"MC"| n13
+  n5 --> n13
+  n7 -->|"uP_hat"| n13
+  n12 -->|"Lam, Lam(+1)"| n14
+  n10 -->|"R"| n14
+  n5 -->|"Pi(+1)"| n14
+  n13 -->|"pstar"| n15
+  n5 --> n15
+  n13 -->|"pstar"| n16
+  n5 -->|"Pi, Pi(-1)"| n16
+  n4 --> n17
+  n15 -->|"Dp"| n17
+  n12 -->|"Lam"| n18
+  n6 --> n18
+  n17 -->|"N"| n18
+  n2 --> n18
+  n9 -->|"Piw"| n18
+  n5 --> n18
+  n18 -->|"wstar"| n19
+  n9 -->|"Piw"| n19
+  n5 -->|"Pi(-1)"| n19
+  n14 --> n20
+  n16 --> n21
+  n19 --> n22
+  classDef exo fill:#fde7d3,stroke:#b5651d
+  classDef unk fill:#dfe9f7,stroke:#2b5c9e
+  classDef blk fill:#f4f4f4,stroke:#444
+  classDef tgt fill:#e1f3e1,stroke:#2e7d32

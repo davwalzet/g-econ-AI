@@ -1,0 +1,25 @@
+Causal structure of 'NK-CPL: dynamics (computational DAG)' (Simon 1953)
+  15 equations (12 block outputs, 3 equilibrium conditions) in 15 variables (3 unknowns, 12 block outputs).
+  Variables are whole time paths. Incidence is block-level: each output is taken to
+  depend on every input of its block, so smaller blocks can only refine the ordering.
+
+C1  recursive
+      determines  u
+      equations   u (learning)
+      exogenous   uP, uT
+C2  recursive
+      determines  uP_hat
+      equations   uP_hat (learning)
+      exogenous   uP, uT
+C3  simultaneous, 12 equations
+      determines  Y, Pi, w, C, Piw, R, MC, Lam, pstar, Dp, N, wstar
+      equations   C (goods_market); Piw (wage_inflation); R (policy); MC (marginal_cost); Lam (households); pstar (pricing); euler_res = 0 (euler); Dp (price_dispersion); price_index_res = 0 (price_index); N (production); wstar (wage_setting); wage_index_res = 0 (wage_index)
+      exogenous   m, z
+      after       C1, C2
+C4  recursive
+      determines  uT_hat
+      equations   uT_hat (learning)
+      exogenous   uP, uT
+
+4 causal blocks, solvable in the order listed: none depends on a later one.
+Largest simultaneous block: C3 (12 of 15 variables).

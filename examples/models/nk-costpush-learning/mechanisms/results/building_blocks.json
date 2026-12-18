@@ -1,0 +1,67 @@
+{
+  "T": 300,
+  "tolerance": 1e-06,
+  "block_jacobians": {
+    "pricing: dPi_f/dmc": 3.2976921523519496e-16,
+    "marginal_cost: dmc/du": 1.4951003398285444e-16,
+    "marginal_cost: dmc/dw": 0.0,
+    "household: dC/drr": 0.0,
+    "household: dC/dz": 0.0,
+    "household: dC/dY": 0.0,
+    "union: dPiw_f/dw": 3.691628283852121e-16,
+    "union: dPiw_f/dN": 3.691628283852121e-16,
+    "union: dPiw_f/dC": 5.906605254163394e-16,
+    "policy: dR/dPi": 1.233581138472396e-16,
+    "policy: dR/dY": 1.850371707708594e-16,
+    "policy: dR/dm": 1.1102230246251565e-16,
+    "union: dPiw_f/dY": 7.383256567704244e-16
+  },
+  "block_max_rel_diff": 7.383256567704244e-16,
+  "learning": {
+    "mu": 0.69,
+    "k_closed_form_1_minus_mu_over_rho": 0.2247191011235956,
+    "k": 0.22471910112359555,
+    "eps_P": {
+      "news_vs_solver": 1.084797827024176e-15,
+      "belief_error_vs_solver": 5.830133249103362e-16,
+      "u_anticipation_vs_closed_form": 1.6554312985635061e-15
+    },
+    "eps_T": {
+      "news_vs_solver": 3.9579035730239843e-16,
+      "belief_error_vs_solver": 4.892408583321312e-16,
+      "u_anticipation_vs_closed_form": 8.09348187930934e-16
+    },
+    "max_rel_diff": 1.6554312985635061e-15
+  },
+  "news_mixture_max_rel_diff": 1.2741396697884055e-14,
+  "flexible_wage_closed_form": {
+    "A_u": 0.6901840490797546,
+    "B_u": -0.920245398773006,
+    "A_P": 0.321602547187614,
+    "B_P": -1.7060942766444185,
+    "Psi_P": 1.0117865962673684,
+    "Gamma_P": -2.6263396754174244,
+    "eps_P/learning": 1.3796567048254081e-15,
+    "eps_T/learning": 1.0273862947396743e-15,
+    "eps_P/full": 5.3283137902642086e-15,
+    "eps_T/full": 0.0,
+    "max_rel_diff": 5.3283137902642086e-15,
+    "horizon_check_ok": true
+  },
+  "sufficient_statistics": {
+    "kappa_p": 0.16833333333333336,
+    "kappa_w": 0.007048611111111112,
+    "k": 0.22471910112359555,
+    "mu": 0.69,
+    "pv_persistent": 8.737439930100486,
+    "pv_anticipated_persistent": 7.737439930100485,
+    "direct_multiplier_full_persistent": 8.737439930100486,
+    "direct_multiplier_full_transitory": 1.0,
+    "direct_multiplier_learning": 2.738750546089997,
+    "habit_h": 0.7,
+    "rho_R": 0.85,
+    "phi_pi": 1.5,
+    "phi_y": 0.125,
+    "note": "direct_multiplier: firms' inflation response on impact per unit of u, at constant wages, kappa_p sum_j b^j E_0 mc_j / u_0 = sum_j b^j E_0 u_j / u_0"
+  }
+}

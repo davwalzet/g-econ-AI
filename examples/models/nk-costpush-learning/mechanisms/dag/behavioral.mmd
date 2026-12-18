@@ -1,0 +1,55 @@
+flowchart LR
+  n0(["u"]):::exo
+  n1(["z"]):::exo
+  n2(["m"]):::exo
+  n3[["Y"]]:::unk
+  n4[["Pi"]]:::unk
+  n5[["w"]]:::unk
+  n6["labor_demand<br/><small>(L7): N = Y</small>"]:::blk
+  n7["marginal_cost<br/><small>(L4): mc = w + u/kappa_p</small>"]:::blk
+  n8["policy<br/><small>(L9): Taylor rule with smoothing</small>"]:::blk
+  n9["wage_inflation<br/><small>(L6): wage inflation implied by the real-wage path</small>"]:::blk
+  n10["pricing<br/><small>(L3) solved forward: Calvo price setting given the path of marginal cost</small>"]:::blk
+  n11["fisher<br/><small>ex-ante real rate R - Pi(+1)</small>"]:::blk
+  n12["phillips<br/><small>Pi_f - Pi</small>"]:::blk
+  n13["household<br/><small>(L1)-(L2): Euler equation solved forward given the real rate; external habit h Y(-1)</small>"]:::blk
+  n14["union<br/><small>(L5) solved forward: Calvo wage setting given real wage, hours, consumption, habit</small>"]:::blk
+  n15["goods_market<br/><small>(L8): C - Y</small>"]:::blk
+  n16["wage_index<br/><small>(L6): w(-1) + Piw_f - Pi - w, the real wage unions' wage setting implies</small>"]:::blk
+  n17{{"goods = 0 ⇒ Y"}}:::tgt
+  n18{{"nkpc = 0 ⇒ Pi"}}:::tgt
+  n19{{"wage = 0 ⇒ w"}}:::tgt
+  n3 --> n6
+  n5 --> n7
+  n0 --> n7
+  n4 --> n8
+  n3 --> n8
+  n2 --> n8
+  n5 -->|"w, w(-1)"| n9
+  n4 --> n9
+  n7 -->|"mc"| n10
+  n4 -->|"Pi(-1)"| n10
+  n8 -->|"R"| n11
+  n4 -->|"Pi(+1)"| n11
+  n10 -->|"Pi_f"| n12
+  n4 --> n12
+  n11 -->|"rr"| n13
+  n1 --> n13
+  n3 -->|"Y(-1)"| n13
+  n5 --> n14
+  n6 -->|"N"| n14
+  n13 -->|"C"| n14
+  n3 -->|"Y(-1)"| n14
+  n4 -->|"Pi(-1)"| n14
+  n13 -->|"C"| n15
+  n3 --> n15
+  n14 -->|"Piw_f"| n16
+  n5 -->|"w(-1), w"| n16
+  n4 --> n16
+  n15 --> n17
+  n12 --> n18
+  n16 --> n19
+  classDef exo fill:#fde7d3,stroke:#b5651d
+  classDef unk fill:#dfe9f7,stroke:#2b5c9e
+  classDef blk fill:#f4f4f4,stroke:#444
+  classDef tgt fill:#e1f3e1,stroke:#2e7d32

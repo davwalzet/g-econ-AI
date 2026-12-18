@@ -1,0 +1,660 @@
+{
+  "question": "Q1",
+  "impulse": "eps_P, one standard deviation at t = 0 (persistent cost-push shock)",
+  "T": 300,
+  "window": 20,
+  "units": {
+    "Pi, R, rr, Epi4, pricing components": "annualized percentage points; cumulative Pi: % price level after 8 quarters (sum / 4)",
+    "Y, w, household components": "% deviation; cumulative: sum over 20 quarters",
+    "R, rr cumulative": "sum over 20 quarters / 4"
+  },
+  "decompositions": "accounting: by origin (tk.decompose), price setting and consumption and the policy rate by input, superposed over news",
+  "learning": {
+    "info": "learning",
+    "totals": {
+      "Pi": {
+        "impact": 0.15164206346140888,
+        "peak": 0.15164206346140888,
+        "peak_quarter": 0,
+        "cumulative": 0.12022228273257912
+      },
+      "Y": {
+        "impact": -0.011303925689968198,
+        "peak": -0.0498661500812399,
+        "peak_quarter": 5,
+        "cumulative": -0.4425914990079734
+      },
+      "w": {
+        "impact": -0.03648772547505627,
+        "peak": -0.09629220475432791,
+        "peak_quarter": 5,
+        "cumulative": -1.2793824850247513
+      },
+      "R": {
+        "impact": 0.0332716698520694,
+        "peak": 0.061044179255318604,
+        "peak_quarter": 3,
+        "cumulative": 0.10679897300657842
+      },
+      "rr": {
+        "impact": 0.021913815005485046,
+        "peak": 0.058666488276479384,
+        "peak_quarter": 4,
+        "cumulative": 0.12590144809289266
+      },
+      "C": {
+        "impact": -0.011303925689968191,
+        "peak": -0.04986615008123988,
+        "peak_quarter": 5,
+        "cumulative": -0.4425914990079733
+      },
+      "Piw": {
+        "impact": 0.005691161561183794,
+        "peak": 0.02036927813407768,
+        "peak_quarter": 7,
+        "cumulative": 0.07667583613559696
+      },
+      "Epi4": {
+        "impact": 0.0029796845047859693,
+        "peak": -0.010215748928649798,
+        "peak_quarter": 7,
+        "cumulative": -0.010025505803387269
+      }
+    },
+    "by_origin": {
+      "Pi": {
+        "direct": {
+          "impact": 0.4516457085082045,
+          "peak": 0.4516457085082045,
+          "cumulative": 1.2288251444758405
+        },
+        "Y": {
+          "impact": 0.0,
+          "peak": 0.0,
+          "cumulative": 0.0
+        },
+        "Pi": {
+          "impact": 0.0,
+          "peak": 0.0,
+          "cumulative": 0.0
+        },
+        "w": {
+          "impact": -0.3000036450467955,
+          "peak": -0.3000036450467955,
+          "cumulative": -1.1086028617432622
+        }
+      },
+      "w": {
+        "direct": {
+          "impact": 0.0,
+          "peak": 0.0,
+          "cumulative": 0.0
+        },
+        "Y": {
+          "impact": -8.441668792636726e-05,
+          "peak": -7.735811739416304e-05,
+          "cumulative": 0.0006145873451729209
+        },
+        "Pi": {
+          "impact": -0.03954381724136356,
+          "peak": -0.0070704731521375125,
+          "cumulative": -0.1139732454943719
+        },
+        "w": {
+          "impact": 0.0031405084542336756,
+          "peak": -0.08914437348479623,
+          "cumulative": -1.1660238268755523
+        }
+      },
+      "Y": {
+        "direct": {
+          "impact": 0.0,
+          "peak": 0.0,
+          "cumulative": 0.0
+        },
+        "Y": {
+          "impact": 0.004559292622452743,
+          "peak": -0.023687029755425415,
+          "cumulative": -0.18806906959484915
+        },
+        "Pi": {
+          "impact": -0.015863218312420938,
+          "peak": -0.026179120325814473,
+          "cumulative": -0.25452242941312414
+        },
+        "w": {
+          "impact": 0.0,
+          "peak": 0.0,
+          "cumulative": 0.0
+        }
+      }
+    },
+    "pricing": {
+      "u_surprise": {
+        "impact": 0.16490939970892973,
+        "peak": 0.16490939970892973,
+        "cumulative": 0.22725306823638058
+      },
+      "u_anticipation": {
+        "impact": 0.286736308799275,
+        "peak": 0.286736308799275,
+        "cumulative": 1.0015720762394602
+      },
+      "w_surprise": {
+        "impact": -0.024568401819871227,
+        "peak": -0.024568401819871227,
+        "cumulative": -0.10885144464899846
+      },
+      "w_anticipation": {
+        "impact": -0.27543524322692425,
+        "peak": -0.27543524322692425,
+        "cumulative": -0.9997514170942637
+      },
+      "Pi_lag": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      }
+    },
+    "household": {
+      "R": {
+        "impact": -0.008910898035993032,
+        "peak": -0.005850906202835923,
+        "cumulative": -0.01581209890728942
+      },
+      "Epi": {
+        "impact": -0.0023930276539751603,
+        "peak": -0.009198247421545725,
+        "cumulative": -0.11493063362238622
+      },
+      "habit": {
+        "impact": 0.0,
+        "peak": -0.03481699645685823,
+        "cumulative": -0.3118487664782977
+      },
+      "z": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      }
+    },
+    "policy": {
+      "Pi": {
+        "impact": 0.034119464278817006,
+        "peak": 0.06876786985822725,
+        "cumulative": 0.15599387311215815
+      },
+      "Y": {
+        "impact": -0.000847794426747615,
+        "peak": -0.007723690602908649,
+        "cumulative": -0.04919490010557973
+      },
+      "m": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      }
+    },
+    "Epi4_by_pricing_input": {
+      "u_surprise": 0.027927975778136258,
+      "u_anticipation": 0.2160910349526305,
+      "w_surprise": -0.024117203781489,
+      "w_anticipation": -0.21692212244449174
+    },
+    "household_surprise": {
+      "R": {
+        "impact": -0.002495375238905205,
+        "peak": -0.003679899506294073,
+        "cumulative": -0.03203969190197353
+      },
+      "Epi": {
+        "impact": 0.0008518391134938261,
+        "peak": -0.00043437334463264214,
+        "cumulative": -0.005730742525894278
+      }
+    },
+    "first_impression": {
+      "Pi": {
+        "first_impression": {
+          "impact": 0.15164206346140888,
+          "peak": 0.15164206346140888,
+          "peak_quarter": 0,
+          "cumulative": 0.03780590834846283
+        },
+        "revisions": {
+          "impact": 0.0,
+          "peak": 0.10463302378837212,
+          "peak_quarter": 1,
+          "cumulative": 0.08241637438411628
+        }
+      },
+      "Y": {
+        "first_impression": {
+          "impact": -0.0113039256899682,
+          "peak": -0.020036685762206494,
+          "peak_quarter": 2,
+          "cumulative": -0.13519771490793714
+        },
+        "revisions": {
+          "impact": 0.0,
+          "peak": -0.03440764355605552,
+          "peak_quarter": 6,
+          "cumulative": -0.30739378410003626
+        }
+      }
+    },
+    "news": {
+      "a_0": 0.16490939970892973,
+      "a_1": 0.11378748579916151,
+      "units": "annualized pp (400 a_t)"
+    },
+    "max_add_up_error": 8.222207413285657e-15
+  },
+  "full": {
+    "info": "full",
+    "totals": {
+      "Pi": {
+        "impact": 0.29057441637738757,
+        "peak": 0.29057441637738757,
+        "peak_quarter": 0,
+        "cumulative": 0.153407187679379
+      },
+      "Y": {
+        "impact": -0.021536825381013626,
+        "peak": -0.07089987774346332,
+        "peak_quarter": 4,
+        "cumulative": -0.5446236651440015
+      },
+      "w": {
+        "impact": -0.06743406040925976,
+        "peak": -0.12959766809599996,
+        "peak_quarter": 3,
+        "cumulative": -1.5718365717496627
+      },
+      "R": {
+        "impact": 0.06376398178133619,
+        "peak": 0.0931665438354439,
+        "peak_quarter": 2,
+        "cumulative": 0.1308416484087029
+      },
+      "rr": {
+        "impact": -0.10816628690613155,
+        "peak": -0.10816628690613155,
+        "peak_quarter": 0,
+        "cumulative": 0.07702581877538625
+      },
+      "C": {
+        "impact": -0.02153682538101362,
+        "peak": -0.07089987774346332,
+        "peak_quarter": 4,
+        "cumulative": -0.5446236651440012
+      },
+      "Piw": {
+        "impact": 0.020838174740348513,
+        "peak": 0.025754403781466283,
+        "peak_quarter": 6,
+        "cumulative": 0.09978789386806537
+      },
+      "Epi4": {
+        "impact": 0.08435749225374699,
+        "peak": 0.08435749225374699,
+        "peak_quarter": 0,
+        "cumulative": 0.0253473081706128
+      }
+    },
+    "by_origin": {
+      "Pi": {
+        "direct": {
+          "impact": 1.440885973865703,
+          "peak": 1.440885973865703,
+          "cumulative": 1.9856100326464001
+        },
+        "Y": {
+          "impact": 0.0,
+          "peak": 0.0,
+          "cumulative": 0.0
+        },
+        "Pi": {
+          "impact": 0.0,
+          "peak": 0.0,
+          "cumulative": 0.0
+        },
+        "w": {
+          "impact": -1.1503115574883145,
+          "peak": -1.1503115574883145,
+          "cumulative": -1.8322028449670227
+        }
+      },
+      "w": {
+        "direct": {
+          "impact": 0.0,
+          "peak": 0.0,
+          "cumulative": 0.0
+        },
+        "Y": {
+          "impact": 0.00018513178712831077,
+          "peak": -0.00018899699748197113,
+          "cumulative": 0.0020559907172840435
+        },
+        "Pi": {
+          "impact": -0.07966092312512815,
+          "peak": -0.016165692200346596,
+          "cumulative": -0.1480350596518125
+        },
+        "w": {
+          "impact": 0.012041730928740097,
+          "peak": -0.11324297889817136,
+          "cumulative": -1.4258575028151346
+        }
+      },
+      "Y": {
+        "direct": {
+          "impact": 0.0,
+          "peak": 0.0,
+          "cumulative": 0.0
+        },
+        "Y": {
+          "impact": 0.018245340975312246,
+          "peak": -0.032734506962078934,
+          "cumulative": -0.20908748497384397
+        },
+        "Pi": {
+          "impact": -0.039782166356325865,
+          "peak": -0.03816537078138438,
+          "cumulative": -0.33553618017015735
+        },
+        "w": {
+          "impact": 0.0,
+          "peak": 0.0,
+          "cumulative": 0.0
+        }
+      }
+    },
+    "pricing": {
+      "u_surprise": {
+        "impact": 0.16490939970892973,
+        "peak": 0.16490939970892973,
+        "cumulative": 0.22725306823638056
+      },
+      "u_anticipation": {
+        "impact": 1.2759765741567735,
+        "peak": 1.2759765741567735,
+        "cumulative": 1.7583569644100199
+      },
+      "w_surprise": {
+        "impact": -0.04540560067556825,
+        "peak": -0.04540560067556825,
+        "cumulative": -0.1509577504234758
+      },
+      "w_anticipation": {
+        "impact": -1.1049059568127464,
+        "peak": -1.1049059568127464,
+        "cumulative": -1.6812450945435469
+      },
+      "Pi_lag": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      }
+    },
+    "household": {
+      "R": {
+        "impact": -0.035721914408752976,
+        "peak": -0.01086380619256992,
+        "cumulative": -0.05691907293445682
+      },
+      "Epi": {
+        "impact": 0.014185089027739356,
+        "peak": -0.01112215864838474,
+        "cumulative": -0.1028661396715309
+      },
+      "habit": {
+        "impact": 0.0,
+        "peak": -0.04891391290250866,
+        "cumulative": -0.38483845253801363
+      },
+      "z": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      }
+    },
+    "policy": {
+      "Pi": {
+        "impact": 0.06537924368491221,
+        "peak": 0.10179487300363134,
+        "cumulative": 0.19348462500296065
+      },
+      "Y": {
+        "impact": -0.001615261903576022,
+        "peak": -0.008628329168187442,
+        "cumulative": -0.06264297659425776
+      },
+      "m": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      }
+    },
+    "Epi4_by_pricing_input": {
+      "u_surprise": 0.1242794922127063,
+      "u_anticipation": 0.9616051055392052,
+      "w_surprise": -0.08186488483758943,
+      "w_anticipation": -0.9196622206605755
+    },
+    "household_surprise": {
+      "R": {
+        "impact": -0.004782298633600215,
+        "peak": -0.005358508622349623,
+        "cumulative": -0.03925249452261087
+      },
+      "Epi": {
+        "impact": 0.012894770151560084,
+        "peak": 0.0002336184187411171,
+        "cumulative": 0.016144748889995
+      }
+    },
+    "max_add_up_error": 1.5783134822362768e-14
+  },
+  "learning_effect": {
+    "totals": {
+      "Pi": {
+        "impact": -0.1389323529159787,
+        "peak": -0.1389323529159787,
+        "cumulative": -0.033184904946799876
+      },
+      "Y": {
+        "impact": 0.010232899691045428,
+        "peak": 0.021033727662223417,
+        "cumulative": 0.10203216613602811
+      },
+      "w": {
+        "impact": 0.030946334934203484,
+        "peak": 0.033305463341672045,
+        "cumulative": 0.29245408672491147
+      },
+      "R": {
+        "impact": -0.03049231192926679,
+        "peak": -0.032122364580125295,
+        "cumulative": -0.024042675402124486
+      },
+      "rr": {
+        "impact": 0.1300801019116166,
+        "peak": 0.16683277518261092,
+        "cumulative": 0.048875629317506414
+      },
+      "C": {
+        "impact": 0.010232899691045428,
+        "peak": 0.021033727662223438,
+        "cumulative": 0.10203216613602789
+      },
+      "Piw": {
+        "impact": -0.015147013179164719,
+        "peak": -0.005385125647388602,
+        "cumulative": -0.02311205773246841
+      },
+      "Epi4": {
+        "impact": -0.08137780774896101,
+        "peak": -0.09457324118239678,
+        "cumulative": -0.03537281397400007
+      }
+    },
+    "by_origin": {
+      "Pi": {
+        "direct": {
+          "impact": -0.9892402653574984,
+          "peak": -0.9892402653574984,
+          "cumulative": -0.7567848881705597
+        },
+        "Y": {
+          "impact": 0.0,
+          "peak": 0.0,
+          "cumulative": 0.0
+        },
+        "Pi": {
+          "impact": 0.0,
+          "peak": 0.0,
+          "cumulative": 0.0
+        },
+        "w": {
+          "impact": 0.8503079124415189,
+          "peak": 0.8503079124415189,
+          "cumulative": 0.7235999832237605
+        }
+      },
+      "w": {
+        "direct": {
+          "impact": 0.0,
+          "peak": 0.0,
+          "cumulative": 0.0
+        },
+        "Y": {
+          "impact": -0.00026954847505467804,
+          "peak": 0.0001116388800878081,
+          "cumulative": -0.0014414033721111227
+        },
+        "Pi": {
+          "impact": 0.04011710588376459,
+          "peak": 0.009095219048209084,
+          "cumulative": 0.034061814157440584
+        },
+        "w": {
+          "impact": -0.008901222474506422,
+          "peak": 0.024098605413375135,
+          "cumulative": 0.2598336759395823
+        }
+      },
+      "Y": {
+        "direct": {
+          "impact": 0.0,
+          "peak": 0.0,
+          "cumulative": 0.0
+        },
+        "Y": {
+          "impact": -0.013686048352859503,
+          "peak": 0.009047477206653519,
+          "cumulative": 0.02101841537899482
+        },
+        "Pi": {
+          "impact": 0.023918948043904927,
+          "peak": 0.011986250455569905,
+          "cumulative": 0.08101375075703321
+        },
+        "w": {
+          "impact": 0.0,
+          "peak": 0.0,
+          "cumulative": 0.0
+        }
+      }
+    },
+    "pricing": {
+      "u_surprise": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 2.7755575615628914e-17
+      },
+      "u_anticipation": {
+        "impact": -0.9892402653574985,
+        "peak": -0.9892402653574985,
+        "cumulative": -0.7567848881705597
+      },
+      "w_surprise": {
+        "impact": 0.020837198855697025,
+        "peak": 0.020837198855697025,
+        "cumulative": 0.042106305774477354
+      },
+      "w_anticipation": {
+        "impact": 0.8294707135858221,
+        "peak": 0.8294707135858221,
+        "cumulative": 0.6814936774492831
+      },
+      "Pi_lag": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      }
+    },
+    "household": {
+      "R": {
+        "impact": 0.026811016372759944,
+        "peak": 0.005012899989733997,
+        "cumulative": 0.0411069740271674
+      },
+      "Epi": {
+        "impact": -0.016578116681714515,
+        "peak": 0.001923911226839015,
+        "cumulative": -0.01206449395085532
+      },
+      "habit": {
+        "impact": 0.0,
+        "peak": 0.014096916445650434,
+        "cumulative": 0.07298968605971595
+      },
+      "z": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      }
+    },
+    "policy": {
+      "Pi": {
+        "impact": -0.03125977940609521,
+        "peak": -0.03302700314540409,
+        "cumulative": -0.037490751890802504
+      },
+      "Y": {
+        "impact": 0.0007674674768284069,
+        "peak": 0.0009046385652787927,
+        "cumulative": 0.013448076488678025
+      },
+      "m": {
+        "impact": 0.0,
+        "peak": 0.0,
+        "cumulative": 0.0
+      }
+    }
+  },
+  "hypothesis_expected_marginal_cost": {
+    "impact": {
+      "learning_effect": -0.1389323529159787,
+      "expected_marginal_cost": -0.1597695517716764,
+      "expected_cost_push": -0.9892402653574985,
+      "expected_real_wages": 0.8294707135858221,
+      "current_marginal_cost": 0.020837198855697025,
+      "share_expected_marginal_cost": 1.1499808965900067,
+      "wage_offset_of_expected_cost_push": 0.8384926722387935
+    },
+    "cumulative": {
+      "learning_effect": -0.033184904946799876,
+      "expected_marginal_cost": -0.07529121072127654,
+      "expected_cost_push": -0.7567848881705597,
+      "expected_real_wages": 0.6814936774492831,
+      "current_marginal_cost": 0.04210630577447738,
+      "share_expected_marginal_cost": 2.26883912555962,
+      "wage_offset_of_expected_cost_push": 0.9005117413175567
+    }
+  },
+  "checks": {
+    "max_add_up_error_relative": 1.5783134822362768e-14
+  }
+}

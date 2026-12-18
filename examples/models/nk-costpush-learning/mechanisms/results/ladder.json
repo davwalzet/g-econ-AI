@@ -1,0 +1,390 @@
+{
+  "players": {
+    "habits": "external habits",
+    "learning": "learning (Kalman filter)",
+    "smoothing": "interest-rate smoothing"
+  },
+  "parent": "full information, h = 0, rho_R = 0 (EHL 2000 / Gali 2015 ch. 6)",
+  "calibration_policy": "held fixed (psi does not enter the first-order dynamics)",
+  "kind": "counterfactual: each variant re-solved",
+  "horizon_check_switched_off": {
+    "none": true,
+    "habits": true,
+    "smoothing": true,
+    "habits+smoothing": true
+  },
+  "shocks": {
+    "eps_P": {
+      "values": {
+        "Pi.impact": {
+          "parent": 0.30772123932157525,
+          "habits": 0.30805419889892327,
+          "learning": 0.1563046653882902,
+          "smoothing": 0.28967211059292924,
+          "habits+learning": 0.15624253056007115,
+          "habits+smoothing": 0.29057441637738757,
+          "learning+smoothing": 0.1515236983775366,
+          "habits+learning+smoothing": 0.15164206346140888
+        },
+        "Pi.cumulative": {
+          "parent": 0.18135802490351796,
+          "habits": 0.18058283294216912,
+          "learning": 0.13749068518294236,
+          "smoothing": 0.15358690077004913,
+          "habits+learning": 0.13672805523051276,
+          "habits+smoothing": 0.153407187679379,
+          "learning+smoothing": 0.12067025608407879,
+          "habits+learning+smoothing": 0.12022228273257912
+        },
+        "Y.peak": {
+          "parent": -0.1283756360785013,
+          "habits": -0.04879825083104857,
+          "learning": -0.053224989989493834,
+          "smoothing": -0.09721652319177759,
+          "habits+learning": -0.023873032556381187,
+          "habits+smoothing": -0.07089987774346332,
+          "learning+smoothing": -0.06410553406615632,
+          "habits+learning+smoothing": -0.0498661500812399
+        },
+        "Y.cumulative": {
+          "parent": -0.20422568846471748,
+          "habits": -0.16748531044327056,
+          "learning": -0.12343063504290093,
+          "smoothing": -0.580716000829192,
+          "habits+learning": -0.09790702642330831,
+          "habits+smoothing": -0.5446236651440015,
+          "learning+smoothing": -0.4780619879050619,
+          "habits+learning+smoothing": -0.4425914990079734
+        }
+      },
+      "ladder": {
+        "Pi.impact": {
+          "parent": 0.30772123932157525,
+          "steps": [
+            {
+              "add": "habits",
+              "value": 0.30805419889892327,
+              "step": 0.0003329595773480243
+            },
+            {
+              "add": "learning",
+              "value": 0.15624253056007115,
+              "step": -0.15181166833885212
+            },
+            {
+              "add": "smoothing",
+              "value": 0.15164206346140888,
+              "step": -0.00460046709866227
+            }
+          ]
+        },
+        "Pi.cumulative": {
+          "parent": 0.18135802490351796,
+          "steps": [
+            {
+              "add": "habits",
+              "value": 0.18058283294216912,
+              "step": -0.0007751919613488423
+            },
+            {
+              "add": "learning",
+              "value": 0.13672805523051276,
+              "step": -0.043854777711656356
+            },
+            {
+              "add": "smoothing",
+              "value": 0.12022228273257912,
+              "step": -0.01650577249793364
+            }
+          ]
+        },
+        "Y.peak": {
+          "parent": -0.1283756360785013,
+          "steps": [
+            {
+              "add": "habits",
+              "value": -0.04879825083104857,
+              "step": 0.07957738524745273
+            },
+            {
+              "add": "learning",
+              "value": -0.023873032556381187,
+              "step": 0.024925218274667385
+            },
+            {
+              "add": "smoothing",
+              "value": -0.0498661500812399,
+              "step": -0.025993117524858715
+            }
+          ]
+        },
+        "Y.cumulative": {
+          "parent": -0.20422568846471748,
+          "steps": [
+            {
+              "add": "habits",
+              "value": -0.16748531044327056,
+              "step": 0.03674037802144692
+            },
+            {
+              "add": "learning",
+              "value": -0.09790702642330831,
+              "step": 0.06957828401996224
+            },
+            {
+              "add": "smoothing",
+              "value": -0.4425914990079734,
+              "step": -0.34468447258466506
+            }
+          ]
+        }
+      },
+      "shapley": {
+        "Pi.impact": {
+          "phi": {
+            "habits": 0.0002904700464466484,
+            "learning": -0.14510965570879536,
+            "smoothing": -0.011259990197817638
+          },
+          "full": 0.15164206346140888,
+          "empty": 0.30772123932157525
+        },
+        "Pi.cumulative": {
+          "phi": {
+            "habits": -0.0005647789447994581,
+            "learning": -0.03847931862206294,
+            "smoothing": -0.022091644604076435
+          },
+          "full": 0.12022228273257912,
+          "empty": 0.18135802490351796
+        },
+        "Y.peak": {
+          "phi": {
+            "habits": 0.04055035689102753,
+            "learning": 0.04173415915045841,
+            "smoothing": -0.0037750300442245394
+          },
+          "full": -0.0498661500812399,
+          "empty": -0.1283756360785013
+        },
+        "Y.cumulative": {
+          "phi": {
+            "habits": 0.0343396130236423,
+            "learning": 0.08964778934329692,
+            "smoothing": -0.3623532129101952
+          },
+          "full": -0.4425914990079734,
+          "empty": -0.20422568846471748
+        }
+      },
+      "interactions": {
+        "Pi.impact": {
+          "habitsxlearning": -0.00039509440556706465,
+          "habitsxsmoothing": 0.0005693462071102995,
+          "learningxsmoothing": 0.013268161717892413
+        },
+        "Pi.cumulative": {
+          "habitsxlearning": 1.2562008919247969e-05,
+          "habitsxsmoothing": 0.0005954788706787062,
+          "learningxsmoothing": 0.010950695034605246
+        },
+        "Y.peak": {
+          "habitsxlearning": -0.050225427814340085,
+          "habitsxsmoothing": -0.05326073979913845,
+          "learningxsmoothing": -0.0420396569633862
+        },
+        "Y.cumulative": {
+          "habitsxlearning": -0.011216769401854315,
+          "habitsxsmoothing": -0.0006480423362565102,
+          "learningxsmoothing": 0.021858959502313507
+        }
+      }
+    },
+    "eps_T": {
+      "values": {
+        "Pi.impact": {
+          "parent": 0.33612400277991933,
+          "habits": 0.3355958033124047,
+          "learning": 0.46735199326493804,
+          "smoothing": 0.3333279786621447,
+          "habits+learning": 0.46716620971364614,
+          "habits+smoothing": 0.33300247426212165,
+          "learning+smoothing": 0.4530568699769739,
+          "habits+learning+smoothing": 0.4534107823681572
+        },
+        "Pi.cumulative": {
+          "parent": 0.014198652782755707,
+          "habits": 0.013648843432910066,
+          "learning": 0.05221709878187868,
+          "smoothing": 0.013561716586935228,
+          "habits+learning": 0.051656402333322,
+          "habits+smoothing": 0.01285191924442836,
+          "learning+smoothing": 0.042089539026983924,
+          "habits+learning+smoothing": 0.04161223442976373
+        },
+        "Y.peak": {
+          "parent": -0.0940123700859746,
+          "habits": -0.02806915332688442,
+          "learning": -0.1591430754885187,
+          "smoothing": -0.08214340032898931,
+          "habits+learning": -0.048543549641993214,
+          "habits+smoothing": -0.029012067225088967,
+          "learning+smoothing": -0.1080942107399742,
+          "habits+learning+smoothing": -0.04578403595565517
+        },
+        "Y.cumulative": {
+          "parent": 0.03774480434343347,
+          "habits": 0.03688693236827259,
+          "learning": -0.03227773167264549,
+          "smoothing": -0.05922513562523124,
+          "habits+learning": -0.023414381788780116,
+          "habits+smoothing": -0.04940545437578096,
+          "learning+smoothing": -0.14819214551935433,
+          "habits+learning+smoothing": -0.1378335291832595
+        }
+      },
+      "ladder": {
+        "Pi.impact": {
+          "parent": 0.33612400277991933,
+          "steps": [
+            {
+              "add": "habits",
+              "value": 0.3355958033124047,
+              "step": -0.0005281994675146451
+            },
+            {
+              "add": "learning",
+              "value": 0.46716620971364614,
+              "step": 0.13157040640124146
+            },
+            {
+              "add": "smoothing",
+              "value": 0.4534107823681572,
+              "step": -0.013755427345488958
+            }
+          ]
+        },
+        "Pi.cumulative": {
+          "parent": 0.014198652782755707,
+          "steps": [
+            {
+              "add": "habits",
+              "value": 0.013648843432910066,
+              "step": -0.0005498093498456404
+            },
+            {
+              "add": "learning",
+              "value": 0.051656402333322,
+              "step": 0.038007558900411936
+            },
+            {
+              "add": "smoothing",
+              "value": 0.04161223442976373,
+              "step": -0.01004416790355827
+            }
+          ]
+        },
+        "Y.peak": {
+          "parent": -0.0940123700859746,
+          "steps": [
+            {
+              "add": "habits",
+              "value": -0.02806915332688442,
+              "step": 0.06594321675909018
+            },
+            {
+              "add": "learning",
+              "value": -0.048543549641993214,
+              "step": -0.020474396315108796
+            },
+            {
+              "add": "smoothing",
+              "value": -0.04578403595565517,
+              "step": 0.002759513686338047
+            }
+          ]
+        },
+        "Y.cumulative": {
+          "parent": 0.03774480434343347,
+          "steps": [
+            {
+              "add": "habits",
+              "value": 0.03688693236827259,
+              "step": -0.0008578719751608788
+            },
+            {
+              "add": "learning",
+              "value": -0.023414381788780116,
+              "step": -0.060301314157052706
+            },
+            {
+              "add": "smoothing",
+              "value": -0.1378335291832595,
+              "step": -0.11441914739447939
+            }
+          ]
+        }
+      },
+      "shapley": {
+        "Pi.impact": {
+          "phi": {
+            "habits": -0.0001433103506629507,
+            "learning": 0.12576198248302986,
+            "smoothing": -0.008331892544129055
+          },
+          "full": 0.4534107823681572,
+          "empty": 0.33612400277991933
+        },
+        "Pi.cumulative": {
+          "phi": {
+            "habits": -0.0005541202808658705,
+            "learning": 0.03334881728489622,
+            "smoothing": -0.005381115357022327
+          },
+          "full": 0.04161223442976373,
+          "empty": 0.014198652782755707
+        },
+        "Y.peak": {
+          "phi": {
+            "habits": 0.07003960700620737,
+            "learning": -0.03503842583205237,
+            "smoothing": 0.013227152956164435
+          },
+          "full": -0.04578403595565517,
+          "empty": -0.0940123700859746
+        },
+        "Y.cumulative": {
+          "phi": {
+            "habits": 0.00628075330919726,
+            "learning": -0.07769492428304847,
+            "smoothing": -0.10416416255284176
+          },
+          "full": -0.1378335291832595,
+          "empty": 0.03774480434343347
+        }
+      },
+      "interactions": {
+        "Pi.impact": {
+          "habitsxlearning": 0.00034241591622274914,
+          "habitsxsmoothing": 0.00020269506749159838,
+          "learningxsmoothing": -0.011499099170189486
+        },
+        "Pi.cumulative": {
+          "habitsxlearning": -1.0887098711040433e-05,
+          "habitsxsmoothing": -0.00015998799266122785,
+          "learningxsmoothing": -0.00949062355907428
+        },
+        "Y.peak": {
+          "habitsxlearning": 0.044656309087435286,
+          "habitsxsmoothing": -0.012811883655189843,
+          "learningxsmoothing": 0.03917989499155919
+        },
+        "Y.cumulative": {
+          "habitsxlearning": 0.009721221859026255,
+          "habitsxsmoothing": 0.010677553224611155,
+          "learningxsmoothing": -0.018944473878044127
+        }
+      }
+    }
+  }
+}

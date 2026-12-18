@@ -1,0 +1,27 @@
+{
+  "title": "NK-CPL: dynamics (computational DAG)",
+  "exogenous": ["uP", "uT", "z", "m"],
+  "unknowns": ["Y", "Pi", "w"],
+  "targets": ["euler_res", "price_index_res", "wage_index_res"],
+  "labels": {"uP": "$u^P$", "uT": "$u^T$", "uP_hat": "$\\hat u^P$", "uT_hat": "$\\hat u^T$",
+             "Pi": "$\\Pi$", "Piw": "$\\Pi^w$", "Lam": "$\\Lambda$", "MC": "$MC$",
+             "pstar": "$p^*$", "wstar": "$w^*$", "Dp": "$\\Delta^p$"},
+  "blocks": [
+    {"name": "learning", "inputs": ["uP", "uT"], "outputs": ["u", "uP_hat", "uT_hat"],
+     "note": "(X5), (K1)-(K2): agents observe u = uP + uT and filter it (stationary Kalman gain k); E_t u_{t+n} = rho_P^n uP_hat_t"},
+    {"name": "goods_market", "inputs": ["Y"], "outputs": ["C"], "note": "(N15): C = Y"},
+    {"name": "households", "inputs": ["C", "C(-1)", "z"], "outputs": ["Lam"], "note": "(N1): marginal utility with external habit"},
+    {"name": "marginal_cost", "inputs": ["w", "u"], "outputs": ["MC"], "note": "(N12): MC = Phi w, log Phi = u/kappa_p"},
+    {"name": "wage_inflation", "inputs": ["w", "w(-1)", "Pi"], "outputs": ["Piw"], "note": "(N11)"},
+    {"name": "policy", "inputs": ["Pi", "Y", "m"], "outputs": ["R"], "note": "(N16): Taylor rule with smoothing, recursive in R"},
+    {"name": "pricing", "inputs": ["Lam", "Y", "MC", "Pi", "uP_hat"], "outputs": ["pstar"],
+     "note": "(N3)-(N5): forward recursions K^p, F^p; expected future MC uses beliefs uP_hat"},
+    {"name": "price_dispersion", "inputs": ["pstar", "Pi"], "outputs": ["Dp"], "note": "(N14), recursive; constant at first order"},
+    {"name": "production", "inputs": ["Y", "Dp"], "outputs": ["N"], "note": "(N13): N = Y Delta^p"},
+    {"name": "wage_setting", "inputs": ["Lam", "w", "N", "z", "Piw", "Pi"], "outputs": ["wstar"],
+     "note": "(N7)-(N9): forward recursions K^w, F^w"},
+    {"name": "euler", "inputs": ["Lam", "Lam(+1)", "R", "Pi(+1)"], "outputs": ["euler_res"], "note": "(N2)"},
+    {"name": "price_index", "inputs": ["pstar", "Pi", "Pi(-1)"], "outputs": ["price_index_res"], "note": "(N6): the price Phillips curve"},
+    {"name": "wage_index", "inputs": ["wstar", "Piw", "Pi(-1)"], "outputs": ["wage_index_res"], "note": "(N10): the wage Phillips curve"}
+  ]
+}

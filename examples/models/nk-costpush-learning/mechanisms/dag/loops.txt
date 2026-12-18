@@ -1,0 +1,19 @@
+Feedback loops of 'NK-CPL: behavioral DAG (the agents' perceived model)'
+  Each loop runs from an unknown through the blocks that use it to an equilibrium
+  condition, which determines an unknown (=[t = 0]=>). An unknown entering its own
+  condition unshifted (the -u of F - u = 0) is how the condition determines it, not
+  a loop, so that edge is left out.
+
+  1. [1 condition] w -[w(-1), w]-> wage_index =[wage = 0]=> w
+  2. [1 condition] Pi -[Pi(-1)]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi
+  3. [1 condition] Y -[Y(-1)]-> household -[C]-> goods_market =[goods = 0]=> Y
+  4. [1 condition] w --> union -[Piw_f]-> wage_index =[wage = 0]=> w
+  5. [1 condition] Y --> policy -[R]-> fisher -[rr]-> household -[C]-> goods_market =[goods = 0]=> Y
+  6. [2 conditions] Pi --> wage_index =[wage = 0]=> w --> marginal_cost -[mc]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi
+  7. [2 conditions] Pi -[Pi(-1)]-> union -[Piw_f]-> wage_index =[wage = 0]=> w --> marginal_cost -[mc]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi
+  8. [2 conditions] Pi -[Pi(+1)]-> fisher -[rr]-> household -[C]-> union -[Piw_f]-> wage_index =[wage = 0]=> w --> marginal_cost -[mc]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi
+  9. [2 conditions] Pi --> policy -[R]-> fisher -[rr]-> household -[C]-> union -[Piw_f]-> wage_index =[wage = 0]=> w --> marginal_cost -[mc]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi
+ 10. [3 conditions] Y -[Y(-1)]-> union -[Piw_f]-> wage_index =[wage = 0]=> w --> marginal_cost -[mc]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi -[Pi(+1)]-> fisher -[rr]-> household -[C]-> goods_market =[goods = 0]=> Y
+ 11. [3 conditions] Y --> labor_demand -[N]-> union -[Piw_f]-> wage_index =[wage = 0]=> w --> marginal_cost -[mc]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi -[Pi(+1)]-> fisher -[rr]-> household -[C]-> goods_market =[goods = 0]=> Y
+ 12. [3 conditions] Y -[Y(-1)]-> union -[Piw_f]-> wage_index =[wage = 0]=> w --> marginal_cost -[mc]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi --> policy -[R]-> fisher -[rr]-> household -[C]-> goods_market =[goods = 0]=> Y
+ 13. [3 conditions] Y --> labor_demand -[N]-> union -[Piw_f]-> wage_index =[wage = 0]=> w --> marginal_cost -[mc]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi --> policy -[R]-> fisher -[rr]-> household -[C]-> goods_market =[goods = 0]=> Y

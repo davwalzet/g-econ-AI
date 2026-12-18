@@ -1,0 +1,38 @@
+{
+  "model": "nk-costpush-learning",
+  "model_tex_sha256": "63914ac53dd2336833e74ec2a72224779456d96a743580823a170043644d4655",
+  "status": "complete",
+  "updated": "2026-12-18",
+  "brief": {
+    "purpose": "responses of inflation, output and policy to persistent and transitory cost-push shocks when agents observe only their sum and learn the components (stationary Kalman filter), compared with full information",
+    "target": "first_order",
+    "inputs": "all parameters in calibration.DEFAULTS, incl. the switches full_info, iota_p, iota_w, h; validated at the defaults only",
+    "outputs": "IRFs to eps_P, eps_T, eps_b, eps_m; beliefs, inflation expectations and forecast errors; simulations; moments; variance decompositions; state space for estimation",
+    "downstream": "mechanisms-dsge; likelihood estimation (Kalman filter); simulations",
+    "accuracy_target": "machine precision (< 1e-10) in all cross-checks"
+  },
+  "language": "python",
+  "package": {"path": "code", "import": "nk_costpush_learning", "check": "python -m nk_costpush_learning check"},
+  "solutions": [
+    {"concept": "steady_state", "method": "closed_form", "status": "verified", "default": true,
+     "accuracy": {"max_residual_21_draws": 3.6e-15}},
+    {"concept": "first_order", "method": "first_order", "status": "verified", "default": true,
+     "proposed_by": "agent", "solve_seconds": 0.0014,
+     "information_regimes": ["learning (full_info=0, default)", "full information (full_info=1)"],
+     "accuracy": {"stable_roots": "21 of 21", "qz_vs_sequence_space": 3.5e-16,
+                  "sympy_vs_handderived_linearization": 1.1e-15,
+                  "jacobian_analytical_vs_fd_rel": 3.0e-9,
+                  "augmentation_vs_superposition": 3.3e-18,
+                  "three_equation_closed_form": 9.4e-16,
+                  "forecast_error_corr_with_lagged_info": 1.8e-15}}
+  ],
+  "comparison": "not applicable: one method; the user declined a comparison method",
+  "documents": {"technical_report": "technical-report.md", "report": "report/report.pdf",
+                "handoff": "handoff.md", "dag": ["dag/dynamic.json", "dag/dynamic-report.json"]},
+  "steps_done": ["read", "status", "brief", "analytics", "dag", "methods", "code",
+                 "verification", "reports"],
+  "open_issues": [
+    "validated at the default calibration only (user's choice)",
+    "provisional calibration of phi, eps_p, eps_w, rho_b, sigma_b, rho_m, sigma_m accepted as is; the monetary shock explains 96% of output variance"
+  ]
+}

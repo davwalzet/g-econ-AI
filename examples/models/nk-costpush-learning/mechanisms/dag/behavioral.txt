@@ -1,0 +1,41 @@
+DAG: NK-CPL: behavioral DAG (the agents' perceived model)
+Exogenous inputs (3): u, z, m
+Unknowns (3): Y, Pi, w
+Targets (3): goods, nkpc, wage
+Equilibrium pairing (condition => unknown it determines): goods => Y, nkpc => Pi, wage => w
+Blocks in computation order:
+  1. labor_demand  [(L7): N = Y]
+       in:  Y
+       out: N
+  2. marginal_cost  [(L4): mc = w + u/kappa_p]
+       in:  w, u
+       out: mc
+  3. policy  [(L9): Taylor rule with smoothing]
+       in:  Pi, Y, m
+       out: R
+  4. wage_inflation  [(L6): wage inflation implied by the real-wage path]
+       in:  w, w(-1), Pi
+       out: Piw
+  5. pricing  [(L3) solved forward: Calvo price setting given the path of marginal cost]
+       in:  mc, Pi(-1)
+       out: Pi_f
+  6. fisher  [ex-ante real rate R - Pi(+1)]
+       in:  R, Pi(+1)
+       out: rr
+  7. phillips  [Pi_f - Pi]
+       in:  Pi_f, Pi
+       out: nkpc
+  8. household  [(L1)-(L2): Euler equation solved forward given the real rate; external habit h Y(-1)]
+       in:  rr, z, Y(-1)
+       out: C, Lam
+  9. union  [(L5) solved forward: Calvo wage setting given real wage, hours, consumption, habit]
+       in:  w, N, C, Y(-1), Pi(-1)
+       out: Piw_f
+  10. goods_market  [(L8): C - Y]
+       in:  C, Y
+       out: goods
+  11. wage_index  [(L6): w(-1) + Piw_f - Pi - w, the real wage unions' wage setting implies]
+       in:  Piw_f, w(-1), Pi, w
+       out: wage
+Outputs used by no block and not targets: Lam, Piw
+Valid: acyclic, every input resolved, 3 unknowns = 3 targets.

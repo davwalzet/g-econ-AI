@@ -1,0 +1,1664 @@
+{
+  "grid": {
+    "rho_P": [
+      0.5,
+      0.58,
+      0.66,
+      0.74,
+      0.8200000000000001,
+      0.9,
+      0.98
+    ],
+    "sigma_T": [
+      0.02,
+      0.06666666666666667,
+      0.11333333333333333,
+      0.15999999999999998,
+      0.20666666666666664,
+      0.2533333333333333,
+      0.3
+    ],
+    "xi_p": [
+      0.4,
+      0.47500000000000003,
+      0.55,
+      0.625,
+      0.7,
+      0.775,
+      0.85
+    ],
+    "xi_w": [
+      0.4,
+      0.47500000000000003,
+      0.55,
+      0.625,
+      0.7,
+      0.775,
+      0.85
+    ],
+    "h": [
+      0.0,
+      0.15,
+      0.3,
+      0.44999999999999996,
+      0.6,
+      0.75,
+      0.9
+    ],
+    "phi_pi": [
+      1.2,
+      1.5,
+      1.7999999999999998,
+      2.0999999999999996,
+      2.4,
+      2.7,
+      3.0
+    ],
+    "rho_R": [
+      0.0,
+      0.15833333333333333,
+      0.31666666666666665,
+      0.475,
+      0.6333333333333333,
+      0.7916666666666666,
+      0.95
+    ],
+    "phi": [
+      0.25,
+      0.875,
+      1.5,
+      2.125,
+      2.75,
+      3.375,
+      4.0
+    ]
+  },
+  "findings": {
+    "F1": "learning lowers inflation on impact after a persistent cost-push shock",
+    "F2": "learning raises inflation on impact after a transitory cost-push shock",
+    "F3": "the learning effect on impact inflation runs through firms' expected marginal cost: at least all of it (share >= 1)",
+    "F4": "expected real wages offset more than half of the expected cost-push gap",
+    "F5": "learning lowers the 20-quarter output loss after a persistent shock and raises it after a transitory one",
+    "F6": "the Taylor rule dampens the learning effect on impact inflation (larger under the real-rate rule)"
+  },
+  "note": "exploratory: the user validated the solver at the defaults only; the grid spans the solver's accuracy-check draw ranges",
+  "points": {
+    "rho_P": [
+      {
+        "k": 0.1252346767426997,
+        "T": 300,
+        "consistency": 1.2293486080459282e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.1185316931490012,
+          "eps_P/full": 0.16854349660651932,
+          "eps_T/learning": 0.3544105540333014,
+          "eps_T/full": 0.33300247426212165
+        },
+        "share_expected_marginal_cost": 1.1612220997939895,
+        "wage_offset": 0.5933752402114719,
+        "dY_cumulative": {
+          "eps_P": 0.01535950418882806,
+          "eps_T": -0.0065747977114947245
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.5
+      },
+      {
+        "k": 0.13619737464048676,
+        "T": 300,
+        "consistency": 2.1748766446592375e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.12123812584772492,
+          "eps_P/full": 0.18381307756606183,
+          "eps_T/learning": 0.36250280587520123,
+          "eps_T/full": 0.33300247426212165
+        },
+        "share_expected_marginal_cost": 1.160379610691973,
+        "wage_offset": 0.6264684476982502,
+        "dY_cumulative": {
+          "eps_P": 0.022253600601310167,
+          "eps_T": -0.010491236178314343
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.58
+      },
+      {
+        "k": 0.15076283474622507,
+        "T": 300,
+        "consistency": 1.719759396406132e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.12507895666721813,
+          "eps_P/full": 0.20229038016069137,
+          "eps_T/learning": 0.37398691567335984,
+          "eps_T/full": 0.33300247426212165
+        },
+        "share_expected_marginal_cost": 1.1592071607636045,
+        "wage_offset": 0.6659011360408988,
+        "dY_cumulative": {
+          "eps_P": 0.03230525753007947,
+          "eps_T": -0.01714788919321575
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.66
+      },
+      {
+        "k": 0.1701413295376479,
+        "T": 300,
+        "consistency": 2.3881839259492878e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.13074798062368995,
+          "eps_P/full": 0.2252545773354554,
+          "eps_T/learning": 0.3909373351591897,
+          "eps_T/full": 0.33300247426212165
+        },
+        "share_expected_marginal_cost": 1.1574636606707995,
+        "wage_offset": 0.713730373376649,
+        "dY_cumulative": {
+          "eps_P": 0.04728802014042116,
+          "eps_T": -0.02898871575376466
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.74
+      },
+      {
+        "k": 0.19584487801654424,
+        "T": 300,
+        "consistency": 3.2455608061250605e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.1395021859937077,
+          "eps_P/full": 0.2550077899713369,
+          "eps_T/learning": 0.41711246767340404,
+          "eps_T/full": 0.33300247426212165
+        },
+        "share_expected_marginal_cost": 1.1545974339400191,
+        "wage_offset": 0.7730839289093883,
+        "dY_cumulative": {
+          "eps_P": 0.07023961510058507,
+          "eps_T": -0.05114776564837002
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.8200000000000001
+      },
+      {
+        "k": 0.22937592630087827,
+        "T": 300,
+        "consistency": 1.172162570162849e-14,
+        "Pi_impact": {
+          "eps_P/learning": 0.15391315683840975,
+          "eps_P/full": 0.2968374022975384,
+          "eps_T/learning": 0.46020136673104517,
+          "eps_T/full": 0.33300247426212165
+        },
+        "share_expected_marginal_cost": 1.1490080104871554,
+        "wage_offset": 0.8492033540002603,
+        "dY_cumulative": {
+          "eps_P": 0.10811555287944152,
+          "eps_T": -0.0962200537827098
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.9
+      },
+      {
+        "k": 0.2714134681555105,
+        "T": 684,
+        "consistency": 3.7356256942024155e-07,
+        "Pi_impact": {
+          "eps_P/learning": 0.18236846326185097,
+          "eps_P/full": 0.3729529658593849,
+          "eps_T/learning": 0.5452829229528221,
+          "eps_T/full": 0.33300247426212165
+        },
+        "share_expected_marginal_cost": 1.1332866508230424,
+        "wage_offset": 0.9540959491969405,
+        "dY_cumulative": {
+          "eps_P": 0.19711223131538436,
+          "eps_T": -0.2195512874119687
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.98
+      }
+    ],
+    "sigma_T": [
+      {
+        "k": 0.8307163894862183,
+        "T": 300,
+        "consistency": 1.5331575632465e-14,
+        "Pi_impact": {
+          "eps_P/learning": 0.2602383532125692,
+          "eps_P/full": 0.29057441637738757,
+          "eps_T/learning": 0.1262454917291061,
+          "eps_T/full": 0.05402812280486673
+        },
+        "share_expected_marginal_cost": 1.1499808965900238,
+        "wage_offset": 0.8384926722387914,
+        "dY_cumulative": {
+          "eps_P": 0.007752441343043426,
+          "eps_T": -0.018455292418541422
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.02
+      },
+      {
+        "k": 0.4158205148232575,
+        "T": 300,
+        "consistency": 1.6051199878918324e-14,
+        "Pi_impact": {
+          "eps_P/learning": 0.1858879336864359,
+          "eps_P/full": 0.29057441637738757,
+          "eps_T/learning": 0.3005899950955437,
+          "eps_T/full": 0.18009374268288902
+        },
+        "share_expected_marginal_cost": 1.1499808965900062,
+        "wage_offset": 0.8384926722387932,
+        "dY_cumulative": {
+          "eps_P": 0.04813738379827126,
+          "eps_T": -0.05540709936511001
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.06666666666666667
+      },
+      {
+        "k": 0.2469553228832963,
+        "T": 300,
+        "consistency": 7.49057221965476e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.1556268522179928,
+          "eps_P/full": 0.29057441637738757,
+          "eps_T/learning": 0.4278157569955453,
+          "eps_T/full": 0.3061593625609116
+        },
+        "share_expected_marginal_cost": 1.1499808965900082,
+        "wage_offset": 0.8384926722387936,
+        "dY_cumulative": {
+          "eps_P": 0.09266022409159763,
+          "eps_T": -0.08353399218954466
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.11333333333333333
+      },
+      {
+        "k": 0.16419788696703588,
+        "T": 300,
+        "consistency": 5.939003445958837e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.14079650452104459,
+          "eps_P/full": 0.29057441637738757,
+          "eps_T/learning": 0.5464198102261913,
+          "eps_T/full": 0.4322249824389338
+        },
+        "share_expected_marginal_cost": 1.1499808965900058,
+        "wage_offset": 0.8384926722387936,
+        "dY_cumulative": {
+          "eps_P": 0.13540245661036848,
+          "eps_T": -0.10323458260937121
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.15999999999999998
+      },
+      {
+        "k": 0.11693474808729938,
+        "T": 300,
+        "consistency": 5.591972532682844e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.13232682714311286,
+          "eps_P/full": 0.29057441637738757,
+          "eps_T/learning": 0.6633350027230126,
+          "eps_T/full": 0.5582906023169564
+        },
+        "share_expected_marginal_cost": 1.1499808965900093,
+        "wage_offset": 0.8384926722387936,
+        "dY_cumulative": {
+          "eps_P": 0.17347563631737556,
+          "eps_T": -0.11515274444427774
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.20666666666666664
+      },
+      {
+        "k": 0.08726134981430086,
+        "T": 300,
+        "consistency": 5.42061490069393e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.12700927701766068,
+          "eps_P/full": 0.29057441637738757,
+          "eps_T/learning": 0.780445106656911,
+          "eps_T/full": 0.6843562221949784
+        },
+        "share_expected_marginal_cost": 1.1499808965900067,
+        "wage_offset": 0.8384926722387936,
+        "dY_cumulative": {
+          "eps_P": 0.20570432749077905,
+          "eps_T": -0.12084420576997296
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.2533333333333333
+      },
+      {
+        "k": 0.06740548828808889,
+        "T": 300,
+        "consistency": 3.878327968548941e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.12345105500418364,
+          "eps_P/full": 0.29057441637738757,
+          "eps_T/learning": 0.8983191150200919,
+          "eps_T/full": 0.8104218420730012
+        },
+        "share_expected_marginal_cost": 1.1499808965900078,
+        "wage_offset": 0.8384926722387938,
+        "dY_cumulative": {
+          "eps_P": 0.23221617189102123,
+          "eps_T": -0.12213234628432926
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.3
+      }
+    ],
+    "xi_p": [
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 3.8089772488239144e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.07560142216682017,
+          "eps_P/full": 0.10704246671961998,
+          "eps_T/learning": 0.22604875712158023,
+          "eps_T/full": 0.19879979098639458
+        },
+        "share_expected_marginal_cost": 1.8080928067517694,
+        "wage_offset": 0.9425333475764505,
+        "dY_cumulative": {
+          "eps_P": 0.015728435243582098,
+          "eps_T": -0.0136313409878001
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.4
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 4.758986868562948e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.09331591410424782,
+          "eps_P/full": 0.14257531487942865,
+          "eps_T/learning": 0.2790152063063575,
+          "eps_T/full": 0.23632363028990577
+        },
+        "share_expected_marginal_cost": 1.5238053966538103,
+        "wage_offset": 0.9241218302916258,
+        "dY_cumulative": {
+          "eps_P": 0.02604340942853678,
+          "eps_T": -0.022571005246699936
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.47500000000000003
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 5.1451727797510555e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.1132842594173107,
+          "eps_P/full": 0.1879726806595077,
+          "eps_T/learning": 0.33872069213481615,
+          "eps_T/full": 0.2739905824941746
+        },
+        "share_expected_marginal_cost": 1.3328575435964387,
+        "wage_offset": 0.8993682028945769,
+        "dY_cumulative": {
+          "eps_P": 0.04338657338577459,
+          "eps_T": -0.037601780911742294
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.55
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 5.486281631053703e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.13659534672448967,
+          "eps_P/full": 0.24801836794790386,
+          "eps_T/learning": 0.40842099884747335,
+          "eps_T/full": 0.31185416478767747
+        },
+        "share_expected_marginal_cost": 1.2030153522774294,
+        "wage_offset": 0.8644984339770485,
+        "dY_cumulative": {
+          "eps_P": 0.07420685997154419,
+          "eps_T": -0.06431275560731985
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.625
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 1.445173612533486e-14,
+        "Pi_impact": {
+          "eps_P/learning": 0.16516904835811036,
+          "eps_P/full": 0.331163608563978,
+          "eps_T/learning": 0.4938565575382933,
+          "eps_T/full": 0.34999428406710453
+        },
+        "share_expected_marginal_cost": 1.1153456097490566,
+        "wage_offset": 0.812844957437178,
+        "dY_cumulative": {
+          "eps_P": 0.13360955871017577,
+          "eps_T": -0.11579520949174006
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.7
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 4.723881748876855e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.20270773267490652,
+          "eps_P/full": 0.4537519351690099,
+          "eps_T/learning": 0.6060974743171746,
+          "eps_T/full": 0.38852534624398977
+        },
+        "share_expected_marginal_cost": 1.0579864565228063,
+        "wage_offset": 0.7315097499277938,
+        "dY_cumulative": {
+          "eps_P": 0.26198640146876184,
+          "eps_T": -0.2270553883638598
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.775
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 8.226731586241665e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.25717056987389025,
+          "eps_P/full": 0.6510786647058336,
+          "eps_T/learning": 0.768941721228027,
+          "eps_T/full": 0.42755394327345453
+        },
+        "share_expected_marginal_cost": 1.0231009345238302,
+        "wage_offset": 0.5926088392758445,
+        "dY_cumulative": {
+          "eps_P": 0.5835431469613297,
+          "eps_T": -0.5057385235171167
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.85
+      }
+    ],
+    "xi_w": [
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 9.027773003877414e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.15295465296751223,
+          "eps_P/full": 0.2908219800428382,
+          "eps_T/learning": 0.4573354337564707,
+          "eps_T/full": 0.3378501501070882
+        },
+        "share_expected_marginal_cost": 1.1616439067773046,
+        "wage_offset": 0.8381053157163503,
+        "dY_cumulative": {
+          "eps_P": 0.14851103743619176,
+          "eps_T": -0.12870985323035963
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.4
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 9.660163380597122e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.15371616782576267,
+          "eps_P/full": 0.29440920278986543,
+          "eps_T/learning": 0.459612368267799,
+          "eps_T/full": 0.3376781323121444
+        },
+        "share_expected_marginal_cost": 1.155370708061264,
+        "wage_offset": 0.8356793418967644,
+        "dY_cumulative": {
+          "eps_P": 0.14695335153134925,
+          "eps_T": -0.12735985576449932
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.47500000000000003
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 6.126343074718297e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.1540379896166322,
+          "eps_P/full": 0.2966294680852289,
+          "eps_T/learning": 0.4605746175715248,
+          "eps_T/full": 0.3369950602374203
+        },
+        "share_expected_marginal_cost": 1.1507152042899593,
+        "wage_offset": 0.8341331342626845,
+        "dY_cumulative": {
+          "eps_P": 0.1427434879169791,
+          "eps_T": -0.12371129915025884
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.55
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 5.324564087527712e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.15377587107628005,
+          "eps_P/full": 0.29681421189349727,
+          "eps_T/learning": 0.4597908813855257,
+          "eps_T/full": 0.3358240424843545
+        },
+        "share_expected_marginal_cost": 1.1481074786101113,
+        "wage_offset": 0.8339903918479493,
+        "dY_cumulative": {
+          "eps_P": 0.13391755054463017,
+          "eps_T": -0.11606213634440661
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.625
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 7.766895339988557e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.1527702905251051,
+          "eps_P/full": 0.29417994027204963,
+          "eps_T/learning": 0.45678418882255845,
+          "eps_T/full": 0.33422888533472417
+        },
+        "share_expected_marginal_cost": 1.1481553609306594,
+        "wage_offset": 0.8358737981762132,
+        "dY_cumulative": {
+          "eps_P": 0.1178734256092337,
+          "eps_T": -0.10215719701266493
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.7
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 6.642376594548437e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.15095051520227093,
+          "eps_P/full": 0.28822857167138916,
+          "eps_T/learning": 0.4513430484553905,
+          "eps_T/full": 0.3323684671386278
+        },
+        "share_expected_marginal_cost": 1.1514704639668714,
+        "wage_offset": 0.8402090645614381,
+        "dY_cumulative": {
+          "eps_P": 0.09253132671002234,
+          "eps_T": -0.08019399558214244
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.775
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 5.061667207205005e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.14856816856025432,
+          "eps_P/full": 0.2797236696372132,
+          "eps_T/learning": 0.44421981608719086,
+          "eps_T/full": 0.3305514612942186
+        },
+        "share_expected_marginal_cost": 1.1579113996929862,
+        "wage_offset": 0.8464817343695833,
+        "dY_cumulative": {
+          "eps_P": 0.059794702748387496,
+          "eps_T": -0.05182219145162527
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.85
+      }
+    ],
+    "h": [
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 5.8616469186697185e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.1515236983775366,
+          "eps_P/full": 0.28967211059292924,
+          "eps_T/learning": 0.4530568699769739,
+          "eps_T/full": 0.3333279786621447
+        },
+        "share_expected_marginal_cost": 1.152033788583256,
+        "wage_offset": 0.8391173061948254,
+        "dY_cumulative": {
+          "eps_P": 0.10265401292413007,
+          "eps_T": -0.0889670098941231
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.0
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 6.7780513401958374e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.15151202701698635,
+          "eps_P/full": 0.2896943752676782,
+          "eps_T/learning": 0.45302197253099086,
+          "eps_T/full": 0.3332636699198828
+        },
+        "share_expected_marginal_cost": 1.1518275625730576,
+        "wage_offset": 0.8391065922506736,
+        "dY_cumulative": {
+          "eps_P": 0.10245836822602639,
+          "eps_T": -0.08879745077708504
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.15
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 5.352801470100494e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.15150631487999644,
+          "eps_P/full": 0.2897524691834086,
+          "eps_T/learning": 0.4530048932032472,
+          "eps_T/full": 0.33319129188961805
+        },
+        "share_expected_marginal_cost": 1.1515523501557985,
+        "wage_offset": 0.8390707601953875,
+        "dY_cumulative": {
+          "eps_P": 0.10221345731561643,
+          "eps_T": -0.08858519418068952
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.3
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 5.3124113918473115e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.15151531639445168,
+          "eps_P/full": 0.28988334398146176,
+          "eps_T/learning": 0.45303180779157765,
+          "eps_T/full": 0.3331125827296039
+        },
+        "share_expected_marginal_cost": 1.1511655865678427,
+        "wage_offset": 0.8389829880389346,
+        "dY_cumulative": {
+          "eps_P": 0.10192496452319921,
+          "eps_T": -0.08833516653553164
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.44999999999999996
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 5.4023595749139524e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.15156145556529302,
+          "eps_P/full": 0.290176453176201,
+          "eps_T/learning": 0.4531697642204963,
+          "eps_T/full": 0.3330364979931132
+        },
+        "share_expected_marginal_cost": 1.1505792126585066,
+        "wage_offset": 0.8387777566290404,
+        "dY_cumulative": {
+          "eps_P": 0.10173421109093106,
+          "eps_T": -0.08816984652501797
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.6
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 7.575170953080356e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.15171331577240574,
+          "eps_P/full": 0.29089452883512346,
+          "eps_T/learning": 0.45362382725383854,
+          "eps_T/full": 0.3329998398722764
+        },
+        "share_expected_marginal_cost": 1.1495728624330614,
+        "wage_offset": 0.838260783451235,
+        "dY_cumulative": {
+          "eps_P": 0.10251803945227406,
+          "eps_T": -0.08884916595533068
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.75
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 1.117578044927593e-14,
+        "Pi_impact": {
+          "eps_P/learning": 0.1522724732878501,
+          "eps_P/full": 0.29316417288138413,
+          "eps_T/learning": 0.45529571195889723,
+          "eps_T/full": 0.3331892996065432
+        },
+        "share_expected_marginal_cost": 1.1473644727663284,
+        "wage_offset": 0.8365875952664873,
+        "dY_cumulative": {
+          "eps_P": 0.10212170616974925,
+          "eps_T": -0.08850567634334772
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.9
+      }
+    ],
+    "phi_pi": [
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 1.2407789572220039e-14,
+        "Pi_impact": {
+          "eps_P/learning": 0.1521124395991092,
+          "eps_P/full": 0.29315986700682445,
+          "eps_T/learning": 0.4548172101609067,
+          "eps_T/full": 0.3325758334015066
+        },
+        "share_expected_marginal_cost": 1.1462924030807151,
+        "wage_offset": 0.8365598326579307,
+        "dY_cumulative": {
+          "eps_P": 0.07505611634491027,
+          "eps_T": -0.06504877944135923
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 1.2
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 8.373782019513165e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.15164206346140888,
+          "eps_P/full": 0.29057441637738757,
+          "eps_T/learning": 0.4534107823681572,
+          "eps_T/full": 0.33300247426212165
+        },
+        "share_expected_marginal_cost": 1.1499808965900067,
+        "wage_offset": 0.8384926722387935,
+        "dY_cumulative": {
+          "eps_P": 0.10203216613602811,
+          "eps_T": -0.08842807480747854
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 1.5
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 1.2029209686796695e-14,
+        "Pi_impact": {
+          "eps_P/learning": 0.15113130871923627,
+          "eps_P/full": 0.2878981980473036,
+          "eps_T/learning": 0.4518836222783998,
+          "eps_T/full": 0.33335205347327734
+        },
+        "share_expected_marginal_cost": 1.1537965805202013,
+        "wage_offset": 0.8404824644111291,
+        "dY_cumulative": {
+          "eps_P": 0.12772305832442454,
+          "eps_T": -0.11069356443040552
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 1.7999999999999998
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 1.3084895277018595e-14,
+        "Pi_impact": {
+          "eps_P/learning": 0.15060463435047558,
+          "eps_P/full": 0.28522214797182144,
+          "eps_T/learning": 0.4503088623988376,
+          "eps_T/full": 0.33364009003312206
+        },
+        "share_expected_marginal_cost": 1.1576637972526673,
+        "wage_offset": 0.8424631230115964,
+        "dY_cumulative": {
+          "eps_P": 0.15191362267393183,
+          "eps_T": -0.1316587670223166
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 2.0999999999999996
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 7.351512357155786e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.15007580442238322,
+          "eps_P/full": 0.28259419183150114,
+          "eps_T/learning": 0.44872765738247966,
+          "eps_T/full": 0.33387813179701975
+        },
+        "share_expected_marginal_cost": 1.1615398750727692,
+        "wage_offset": 0.8444003984204939,
+        "dY_cumulative": {
+          "eps_P": 0.17457061616880898,
+          "eps_T": -0.15129487190522597
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 2.4
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 1.0671461844079732e-14,
+        "Pi_impact": {
+          "eps_P/learning": 0.1495526687174598,
+          "eps_P/full": 0.28003911522872643,
+          "eps_T/learning": 0.44716347813142115,
+          "eps_T/full": 0.33407497192371055
+        },
+        "share_expected_marginal_cost": 1.1654001746834757,
+        "wage_offset": 0.8462770543381588,
+        "dY_cumulative": {
+          "eps_P": 0.19574425997655331,
+          "eps_T": -0.16964540418817017
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 2.7
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 8.380324733407585e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.1490396783461442,
+          "eps_P/full": 0.2775688474078781,
+          "eps_T/learning": 0.4456296334955972,
+          "eps_T/full": 0.334237438199247
+        },
+        "share_expected_marginal_cost": 1.1692303873147167,
+        "wage_offset": 0.8480852272334664,
+        "dY_cumulative": {
+          "eps_P": 0.2155209452464132,
+          "eps_T": -0.18678523636771738
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 3.0
+      }
+    ],
+    "rho_R": [
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 7.283411220757614e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.15624253056007115,
+          "eps_P/full": 0.30805419889892327,
+          "eps_T/learning": 0.46716620971364614,
+          "eps_T/full": 0.3355958033124047
+        },
+        "share_expected_marginal_cost": 1.136920442222818,
+        "wage_offset": 0.8255249051755723,
+        "dY_cumulative": {
+          "eps_P": 0.06957828401996224,
+          "eps_T": -0.060301314157052706
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.0
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 8.00673484657202e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.1559937885588965,
+          "eps_P/full": 0.307028956710133,
+          "eps_T/learning": 0.4664224694691122,
+          "eps_T/full": 0.33552503140010326
+        },
+        "share_expected_marginal_cost": 1.1378380356491573,
+        "wage_offset": 0.8262772300508436,
+        "dY_cumulative": {
+          "eps_P": 0.07191375086252487,
+          "eps_T": -0.06232538994104747
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.15833333333333333
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 7.021955571876405e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.15563695592755647,
+          "eps_P/full": 0.3055892576846582,
+          "eps_T/learning": 0.46535553751858816,
+          "eps_T/full": 0.33539658575378517
+        },
+        "share_expected_marginal_cost": 1.1390631167264658,
+        "wage_offset": 0.8273370563439155,
+        "dY_cumulative": {
+          "eps_P": 0.07497761872171513,
+          "eps_T": -0.06498074801598575
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.31666666666666665
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 3.5791681018036726e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.15509512169401557,
+          "eps_P/full": 0.3034537408170001,
+          "eps_T/learning": 0.4637354495421003,
+          "eps_T/full": 0.33515769247820165
+        },
+        "share_expected_marginal_cost": 1.1407814616086585,
+        "wage_offset": 0.8289144019989949,
+        "dY_cumulative": {
+          "eps_P": 0.07916838901229276,
+          "eps_T": -0.06861275704598234
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.475
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 1.322918787426042e-14,
+        "Pi_impact": {
+          "eps_P/learning": 0.15420710833791607,
+          "eps_P/full": 0.30004439930618376,
+          "eps_T/learning": 0.46108028367748577,
+          "eps_T/full": 0.3346876825611965
+        },
+        "share_expected_marginal_cost": 1.143362459106518,
+        "wage_offset": 0.8314414713288567,
+        "dY_cumulative": {
+          "eps_P": 0.08529119275793573,
+          "eps_T": -0.07391919880993932
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.6333333333333333
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 8.821996944311586e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.15258964901659805,
+          "eps_P/full": 0.29402194283460253,
+          "eps_T/learning": 0.45624406950585455,
+          "eps_T/full": 0.33366914111260443
+        },
+        "share_expected_marginal_cost": 1.1476368238733408,
+        "wage_offset": 0.8359216520450085,
+        "dY_cumulative": {
+          "eps_P": 0.09574746612355473,
+          "eps_T": -0.08298132263224225
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.7916666666666666
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 9.766518614686505e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.14920032176350767,
+          "eps_P/full": 0.28191222444688574,
+          "eps_T/learning": 0.44610995838624085,
+          "eps_T/full": 0.3310927191885263
+        },
+        "share_expected_marginal_cost": 1.155589965882229,
+        "wage_offset": 0.8449713902025328,
+        "dY_cumulative": {
+          "eps_P": 0.11582365571080311,
+          "eps_T": -0.10038072579989987
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.95
+      }
+    ],
+    "phi": [
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 8.437779656683099e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.15953787277341328,
+          "eps_P/full": 0.318939313850618,
+          "eps_T/learning": 0.4770193049368097,
+          "eps_T/full": 0.33887108080518746
+        },
+        "share_expected_marginal_cost": 1.1310321714970992,
+        "wage_offset": 0.8177508898951217,
+        "dY_cumulative": {
+          "eps_P": 0.18799619517106758,
+          "eps_T": -0.1629303996932234
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.25
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 1.2028292167707731e-14,
+        "Pi_impact": {
+          "eps_P/learning": 0.15229659914227145,
+          "eps_P/full": 0.29299011509675893,
+          "eps_T/learning": 0.45536784842472205,
+          "eps_T/full": 0.33343319560980433
+        },
+        "share_expected_marginal_cost": 1.1480752864630674,
+        "wage_offset": 0.8367163627588787,
+        "dY_cumulative": {
+          "eps_P": 0.1093854367877452,
+          "eps_T": -0.0948009236050114
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 0.875
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 4.8604291528911e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.14990113773737057,
+          "eps_P/full": 0.28410392903884263,
+          "eps_T/learning": 0.4482054028279221,
+          "eps_T/full": 0.331896057275484
+        },
+        "share_expected_marginal_cost": 1.1553829900665065,
+        "wage_offset": 0.8432578740280744,
+        "dY_cumulative": {
+          "eps_P": 0.08229711774159137,
+          "eps_T": -0.07132432800055641
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 1.5
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 4.432804167597227e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.14870833358481078,
+          "eps_P/full": 0.2796352885850431,
+          "eps_T/learning": 0.4446389104465931,
+          "eps_T/full": 0.33116862936248237
+        },
+        "share_expected_marginal_cost": 1.1593818815672365,
+        "wage_offset": 0.8465546290908592,
+        "dY_cumulative": {
+          "eps_P": 0.06863324996756243,
+          "eps_T": -0.05948228281580057
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 2.125
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 3.938441676321853e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.14799434289770996,
+          "eps_P/full": 0.27694761846303007,
+          "eps_T/learning": 0.4425040735243538,
+          "eps_T/full": 0.3307443184373444
+        },
+        "share_expected_marginal_cost": 1.161899299790659,
+        "wage_offset": 0.8485396057641159,
+        "dY_cumulative": {
+          "eps_P": 0.06040124386942575,
+          "eps_T": -0.05234786159719062
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 2.75
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 7.996335084441035e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.147519076077674,
+          "eps_P/full": 0.27515347982064164,
+          "eps_T/learning": 0.44108302255876225,
+          "eps_T/full": 0.3304662922705494
+        },
+        "share_expected_marginal_cost": 1.1636288212930754,
+        "wage_offset": 0.8498655220729404,
+        "dY_cumulative": {
+          "eps_P": 0.054900180037219415,
+          "eps_T": -0.047580262294961
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 3.375
+      },
+      {
+        "k": 0.22471910112359555,
+        "T": 300,
+        "consistency": 6.411807406094945e-15,
+        "Pi_impact": {
+          "eps_P/learning": 0.14717996208593662,
+          "eps_P/full": 0.27387089791673697,
+          "eps_T/learning": 0.44006906945896973,
+          "eps_T/full": 0.3302700131874431
+        },
+        "share_expected_marginal_cost": 1.1648899860066182,
+        "wage_offset": 0.8508137935390524,
+        "dY_cumulative": {
+          "eps_P": 0.05096474418858965,
+          "eps_T": -0.04416954360886862
+        },
+        "real_rate_rule_well_posed": true,
+        "findings": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        },
+        "value": 4.0
+      }
+    ]
+  },
+  "summary": {
+    "F1": {
+      "holds": 56,
+      "fails": [],
+      "not_applicable": [],
+      "of": 56
+    },
+    "F2": {
+      "holds": 56,
+      "fails": [],
+      "not_applicable": [],
+      "of": 56
+    },
+    "F3": {
+      "holds": 56,
+      "fails": [],
+      "not_applicable": [],
+      "of": 56
+    },
+    "F4": {
+      "holds": 56,
+      "fails": [],
+      "not_applicable": [],
+      "of": 56
+    },
+    "F5": {
+      "holds": 56,
+      "fails": [],
+      "not_applicable": [],
+      "of": 56
+    },
+    "F6": {
+      "holds": 56,
+      "fails": [],
+      "not_applicable": [],
+      "of": 56
+    }
+  },
+  "ranges": {
+    "share_expected_marginal_cost": [
+      1.0231009345238302,
+      1.8080928067517694
+    ],
+    "wage_offset": [
+      0.5926088392758445,
+      0.9540959491969405
+    ]
+  },
+  "max_consistency_rel_diff": 3.7356256942024155e-07
+}

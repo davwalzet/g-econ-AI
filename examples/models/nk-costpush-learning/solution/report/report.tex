@@ -1,0 +1,333 @@
+% Human-readable solution report (dev-solve-dsge, step 8). Compile: tectonic report.tex
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[section]{placeins}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+\title{Learning about persistent and transitory cost-push shocks\\in a New Keynesian model
+(NK-CPL): solution report}
+\author{Prepared with the dev-solve-dsge skill}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We solve a medium-scale New Keynesian model with external habits and sticky prices and
+wages, in which all agents observe the cost-push shock but not its persistent and
+transitory components, and learn them by Bayesian updating. Information is common and
+the components are exogenous and Gaussian, so the stationary Kalman filter is exact and
+the beliefs enter the model as state variables; a first-order perturbation solved by QZ
+is therefore exact for the learning problem. Calibrating the components to the
+Smets--Wouters price-markup ARMA(1,1) gives a Kalman gain of $k = 1-\mu/\rho = 0.225$.
+The solution agrees with an independent sequence-space solution, a hand-derived linear
+system and closed-form special cases to $10^{-15}$. Learning halves the impact effect of
+a persistent cost-push shock on inflation and raises that of a transitory one by 36\%.
+\end{abstract}
+
+\section{Summary}
+\begin{itemize}
+  \item \textbf{Solution concept:} first-order perturbation, under learning and under
+        full information, chosen because the questions concern impulse responses,
+        moments and estimation, and because first order is exact for the learning part.
+  \item \textbf{Method:} QZ solution of the model as the agents perceive it, with the
+        beliefs as states driven by the agents' forecast error, then an exact
+        augmentation with the true components (Algorithm~\ref{alg:method}).
+  \item \textbf{Accuracy:} 21 of 21 stable roots; QZ versus sequence space
+        $3.5\times10^{-16}$; sympy versus hand-derived linearization
+        $1.1\times10^{-15}$; closed forms $9.4\times10^{-16}$; a solve takes 1.4~ms.
+  \item \textbf{Main result:} on impact agents attribute 22.5\% of any cost-push
+        surprise to the persistent component, so inflation under-reacts to persistent
+        shocks (0.15 vs 0.29 annualized pp) and over-reacts to transitory ones (0.45
+        vs 0.33), and forecast errors are serially correlated conditional on the shock.
+\end{itemize}
+
+\section{The model}
+Households have log utility over $C_t - hC_{t-1}$ (external habit) and a
+discount-factor shock $Z_t$; they supply differentiated labor and set wages in Calvo
+contracts; firms produce $Y_t(i) = N_t(i)$ and set prices in Calvo contracts; a cost-push
+wedge $\Phi_t$ multiplies marginal cost; the central bank follows a Taylor rule with
+smoothing. The cost-push shock is
+\begin{equation}
+  u_t = u^P_t + u^T_t,\qquad u^P_t = \rho_P u^P_{t-1} + \sigma_P\varepsilon^P_t,\qquad
+  u^T_t = \sigma_T\varepsilon^T_t,\qquad \log\Phi_t = u_t/\kappa_p ,
+\end{equation}
+normalized to enter the price Phillips curve with coefficient one. All agents observe
+$u_t$, the demand and monetary shocks and all aggregates, but not $u^P_t$ or $u^T_t$.
+The full specification is in \texttt{model.tex}; the log-linear conditions the
+reports refer to are (with $E_t$ the agents' expectation)
+\begin{align}
+  \lambda_t &= z_t - \tfrac{c_t - h c_{t-1}}{1-h}, \qquad
+  \lambda_t = E_t\lambda_{t+1} + r_t - E_t\pi_{t+1} \tag{L1--L2}\\
+  \pi_t - \iota_p\pi_{t-1} &= \beta E_t(\pi_{t+1} - \iota_p\pi_t) + \kappa_p w_t + u_t
+     \tag{L3--L4}\\
+  \pi^w_t - \iota_w\pi_{t-1} &= \beta E_t(\pi^w_{t+1} - \iota_w\pi_t)
+     - \kappa_w\Big(w_t - \varphi n_t - \tfrac{c_t - hc_{t-1}}{1-h}\Big) \tag{L5}\\
+  \pi^w_t &= w_t - w_{t-1} + \pi_t \tag{L6}\\
+  y_t &= n_t = c_t,\qquad r_t = \rho_R r_{t-1} + (1-\rho_R)(\phi_\pi\pi_t + \phi_y y_t)
+     + m_t \tag{L7--L9}
+\end{align}
+The solver itself linearizes the nonlinear conditions (N1)--(N16) of \texttt{model.tex}
+symbolically; the hand-derived system above is its cross-check.
+
+\begin{table}[ht]
+  \centering
+  \caption{Calibration (quarterly). $\dagger$: provisional values accepted by the user.}
+  \small
+  \begin{tabular}{llll}
+    \toprule
+    Parameter & Meaning & Value & Source or target \\
+    \midrule
+    $\beta$ & discount factor & 0.995 & IMF WP/24/260 \\
+    $h$ & external habit & 0.7 & IMF WP/24/260 \\
+    $\varphi$ & inverse Frisch elasticity & 1$^\dagger$ & \\
+    $\varepsilon_p,\ \varepsilon_w$ & elasticities of substitution & 11$^\dagger$ & 10\% net markups \\
+    $\xi_p,\ \xi_w$ & Calvo probabilities & 2/3, 0.75 & IMF WP/24/260 \\
+    $\iota_p,\ \iota_w$ & indexation & 0, 0 & switches (parent) \\
+    $\rho_R,\ \phi_\pi,\ \phi_y$ & Taylor rule & 0.85, 1.5, 0.125 & standard \\
+    $\rho_P$ & persistence of $u^P$ & 0.89 & SW (2007) markup ARMA \\
+    $\sigma_P,\ \sigma_T$ & s.d.\ of components (pp, quarterly) & 0.0412, 0.1233 & SW ARMA(1,1) \\
+    $\rho_b,\ \sigma_b$ & demand shock & 0.9$^\dagger$, 0.24$^\dagger$ & \\
+    $\rho_m,\ \sigma_m$ & monetary shock & 0$^\dagger$, 0.24 & Smets--Wouters (2007) \\
+    $\psi$ & labor weight & 2.755 & $N = 1$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Analytical results}
+\subsection{Steady state}
+With zero inflation, $p^* = w^* = \Delta^p = 1$ and $R = 1/\beta$. The pricing
+conditions give $MC = w = 1/\mathcal{M}_p$; the wage conditions give
+$w = \mathcal{M}_w\psi N^{\varphi}(1-h)C$ with $C = Y = N$. Setting
+$\psi = 1/[\mathcal{M}_p\mathcal{M}_w(1-h)]$ makes $N = Y = C = 1$, and
+$\Lambda = 1/(1-h)$. The steady state is unique for $h<1$, $\varepsilon_p, \varepsilon_w > 1$.
+
+\subsection{Calibration of the cost-push components}
+An AR(1) plus white noise is an ARMA(1,1), $u_t = \rho u_{t-1} + e_t - \mu e_{t-1}$:
+the quasi-difference $u_t - \rho u_{t-1} = \sigma_P\varepsilon^P_t + \sigma_T
+\varepsilon^T_t - \rho\sigma_T\varepsilon^T_{t-1}$ is an MA(1). Matching its variance and
+first autocovariance to Smets and Wouters' (2007) estimated price-markup process
+($\rho = 0.89$, $\mu = 0.69$, $\sigma = 0.14$) gives
+\begin{equation}
+  q \equiv \frac{\sigma_P^2}{\sigma_T^2} = \frac{\rho(1+\mu^2)}{\mu} - (1+\rho^2) = 0.1119,
+  \qquad \sigma_T^2 = \frac{\sigma^2(1+\mu^2)}{q + 1 + \rho^2},
+\end{equation}
+so $\sigma_T = 0.1233$ and $\sigma_P = 0.0412$ ($\sigma_P/\sigma_T = 0.334$).
+
+\subsection{Learning}
+The prior variance of $u^P_t$, $\sigma_T^2 x$, solves the Riccati equation
+$x = \rho^2 x/(1+x) + q$, i.e.\ $x^2 + (1-\rho^2-q)x - q = 0$, and the beliefs follow
+\begin{equation}
+  \hat u^P_t = \rho\hat u^P_{t-1} + k\,a_t,\qquad \hat u^T_t = u_t - \hat u^P_t,\qquad
+  a_t = u_t - \rho\hat u^P_{t-1},\qquad k = \frac{x}{1+x}.
+\end{equation}
+At the calibration $x = 0.2899$ and $k = 0.2247$. Two identities link the filter to the
+ARMA: $k = 1 - \mu/\rho$, and the forecast error $a_t$ has standard deviation
+$\sigma_T/\sqrt{1-k} = 0.14$, the ARMA innovation. The learning agents thus forecast the
+cost-push shock exactly as the Wold representation of the estimated process does.
+
+Because information is common, every equilibrium variable is a function of the history
+of observed shocks, and agents' expectations are taken with respect to the perceived law
+of motion of $(\hat u^P, \hat u^T)$, driven by $a_t$, which is unforecastable given their
+information. The equilibrium under learning is therefore a rational-expectations
+equilibrium of a model whose exogenous states are the beliefs; the true components affect
+the economy only through
+$a_t = \rho(u^P_{t-1} - \hat u^P_{t-1}) + \sigma_P\varepsilon^P_t + \sigma_T\varepsilon^T_t$.
+
+\subsection{Dynamics}
+The model is determinate at the calibration (21 stable roots; the smallest unstable
+root has modulus 1.050) and, holding other parameters fixed, for $\phi_\pi \ge 0.955$.
+In the special case $h = 0$, flexible wages, $\rho_R = 0$ and no indexation, the model
+reduces to the three-equation model with slope $\kappa = \kappa_p(1+\varphi)$. Under
+learning, $\pi_t = A_u u_t + A_P\hat u^P_t$ with $A_u = [1+\kappa\phi_\pi/(1+\phi_y)]^{-1}$
+and $(A_P, B_P)$ solving
+\begin{equation}
+  \begin{pmatrix} 1-\beta\rho & -\kappa \\ \phi_\pi - \rho & 1-\rho+\phi_y \end{pmatrix}
+  \begin{pmatrix} A_P \\ B_P \end{pmatrix} =
+  \begin{pmatrix} \beta\rho A_u \\ \rho(A_u + B_u) \end{pmatrix},\qquad
+  B_u = -\frac{\phi_\pi A_u}{1+\phi_y};
+\end{equation}
+under full information the same matrix with right-hand side $(1, 0)'$ gives the response
+to $u^P$. The solver reproduces both to $10^{-15}$.
+
+\section{Computational structure}
+Figure~\ref{fig:dag} shows the computational graph. Given paths of the exogenous inputs
+($u^P$, $u^T$, $z$, $m$) and guesses of the unknowns ($Y$, $\Pi$, $w$), the blocks
+compute all other variables; the solution sets the Euler residual and the price and wage
+index residuals (the two Phillips curves) to zero. The learning block depends only on the
+exogenous components: beliefs are determined before, and independently of, the rest of
+the economy.
+\begin{figure}[ht]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/dag-dynamic.tex}}
+  \caption{Computational DAG of the dynamic model. Orange: exogenous inputs; blue:
+    unknowns; grey: blocks, with the equations they evaluate; green: targets, which
+    are zero in equilibrium.}
+  \label{fig:dag}
+\end{figure}
+
+\section{Solution method}
+QZ applied to a system that stacked the true components with the endogenous variables
+would treat expectations as conditional on the true components, i.e.\ give agents full
+information. We therefore solve the model as the agents see it, with the beliefs as
+exogenous states and the forecast error $a_t$ as their innovation, and then drive that
+solution with the forecast errors that the true shocks imply
+(Algorithm~\ref{alg:method}). Under full information the same code runs with the
+components as states.
+\begin{algorithm}[ht]
+  \caption{First-order solution under learning}\label{alg:method}
+  \begin{algorithmic}[1]
+    \Require calibration; Kalman gain $k$ and $\sigma_a$ in closed form
+    \State Linearize (N1)--(N16) with the perceived laws
+      $\hat u^P_t = \rho\hat u^P_{t-1} + k\sigma_a e_t$,
+      $\hat u^T_t = (1-k)\sigma_a e_t$ (sympy Jacobians $A, B, C, D$)
+    \State Solve $Ax_{t-1} + Bx_t + CE_tx_{t+1} + De_t = 0$ by ordered QZ:
+      $x_t = Px_{t-1} + Qe_t$; check Blanchard--Kahn and the rank condition
+    \State Append the true components $X_t = (x_t, u^P_t, u^T_t)$ and substitute
+      $e_t = [\rho(u^P_{t-1} - \hat u^P_{t-1}) + \sigma_P\varepsilon^P_t +
+      \sigma_T\varepsilon^T_t]/\sigma_a$
+    \State \Return $X_t = \mathcal{P}X_{t-1} + \mathcal{Q}\varepsilon_t$; agents'
+      forecasts $E_t x_{t+j} = P^j x_t$
+  \end{algorithmic}
+\end{algorithm}
+
+\begin{table}[ht]
+  \centering
+  \caption{Numerical settings}
+  \begin{tabular}{lll}
+    \toprule
+    Setting & Value & Reason \\
+    \midrule
+    QZ stability cut-off & $1 + 10^{-6}$ & separates unit roots \\
+    Rank-condition tolerance & cond$(Z_{11}) < 10^{10}$ & toolkit default \\
+    Jacobians & analytical (sympy) & exact; finite differences only to check \\
+    Kalman filter & stationary, closed form & infinite history (\texttt{model.tex}) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Results}
+Figures~\ref{fig:irfP} and~\ref{fig:irfT} compare the responses to persistent and
+transitory cost-push shocks under learning and full information.
+
+\paragraph{Persistent shock.} The shock raises $u$ by 0.165 annualized pp; agents
+attribute only $k = 22.5\%$ of it to the persistent component, so expected future
+marginal costs and four-quarter-ahead inflation expectations barely move (0.003 versus
+0.084 pp). Inflation rises by 0.152 pp on impact instead of 0.291, the policy rate peaks
+at 0.061 instead of 0.093 pp, and output falls less (trough $-0.050\%$ versus
+$-0.071\%$). As the shock fails to die out, agents revise their beliefs upward; the
+belief error decays at rate $\rho(1-k) = 0.69$ per quarter and inflation surprises
+agents upward for several quarters (cumulative forecast errors after impact: 0.34 pp).
+
+\paragraph{Transitory shock.} The shock raises $u$ by 0.493 pp for one quarter; agents
+read 22.5\% of it as persistent, so inflation rises by 0.453 pp on impact instead of
+0.333, four-quarter inflation expectations rise (0.009 pp) instead of falling
+($-0.062$), and policy tightens more (0.099 versus 0.073 pp). Inflation then falls short
+of expectations as beliefs are revised down (cumulative forecast errors $-0.29$ pp), and
+the output loss accumulated over 20 quarters is almost three times larger ($-0.138$
+versus $-0.049$).
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{irf-eps_P.pdf}
+  \caption{Responses to a one-standard-deviation persistent cost-push shock
+    ($\varepsilon^P$). Inflation, rates, expectations, beliefs and forecast errors in
+    annualized percentage points; output in \% deviation from steady state.}
+  \label{fig:irfP}
+\end{figure}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{irf-eps_T.pdf}
+  \caption{Responses to a one-standard-deviation transitory cost-push shock
+    ($\varepsilon^T$). Units as in Figure~\ref{fig:irfP}.}
+  \label{fig:irfT}
+\end{figure}
+
+\paragraph{Moments.} Unconditionally, agents' forecast errors are unpredictable from
+their information (correlation with lagged information below $2\times10^{-15}$), as
+rational learning requires. Learning shifts the sources of inflation variance: the
+transitory component accounts for 64\% of it (39\% under full information) and the
+persistent one for 14\% (39\%). Inflation's first autocorrelation is 0.25 under learning
+and 0.34 under full information, and the volatility of one-quarter inflation expectations
+falls from 0.34 to 0.24 pp. Under the provisional calibration the i.i.d.\ monetary shock
+accounts for 96\% of output variance.
+
+\paragraph{Signal to noise.} Figure~\ref{fig:snr} varies $\sigma_P/\sigma_T$ (with
+$\sigma_T$ fixed). The gain rises from 0.01 to 0.91 over $[0.05, 3]$. The persistent
+shock's impact on inflation relative to full information rises from 0.39 to 0.94; the
+transitory shock's rises from 1.02 to 2.46, because with a high signal-to-noise ratio a
+transitory surprise is mostly read as persistent.
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{signal-to-noise.pdf}
+  \caption{Kalman gain and impact inflation under learning relative to full
+    information, as functions of the signal-to-noise ratio. The dashed vertical line is
+    the calibration. Values away from it lie outside the validated calibration, but
+    every accuracy check passes there (Section~\ref{sec:acc}).}
+  \label{fig:snr}
+\end{figure}
+
+\section{Accuracy}\label{sec:acc}
+\begin{table}[ht]
+  \centering
+  \caption{Verification (all numbers from \texttt{results/accuracy.json})}
+  \small
+  \begin{tabular}{lll}
+    \toprule
+    Check & Tolerance & Result \\
+    \midrule
+    Steady-state residual, 21 parameter draws & $10^{-12}$ & $3.6\times10^{-15}$ \\
+    Blanchard--Kahn & 21 stable & 21 of 21 \\
+    Sympy vs finite-difference Jacobians (relative) & $10^{-7}$ & $3.0\times10^{-9}$ \\
+    QZ vs sequence space, learning and full information & $10^{-10}$ & $3.5\times10^{-16}$ \\
+    Sympy linearization vs hand-derived (L1)--(L9), 22 draws & $10^{-10}$ & $1.1\times10^{-15}$ \\
+    Closed-form Kalman gain vs Riccati iteration & $10^{-12}$ & 0 \\
+    True economy vs superposition of filter innovations & $10^{-12}$ & $3.3\times10^{-18}$ \\
+    Three-equation closed form (learning / full) & $10^{-10}$ & $5.6\times10^{-16}$ / $9.4\times10^{-16}$ \\
+    Learning $\to$ full information as $\sigma_T = 10^{-6}$ & $10^{-8}$ & $1.1\times10^{-10}$ \\
+    Corr.\ of forecast errors with lagged information & $10^{-10}$ & $1.8\times10^{-15}$ \\
+    50 random joint parameter draws: worst QZ vs sequence space & --- & $8.8\times10^{-12}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Euler-equation errors do not apply: the solution is first order by design, and first
+order is exact for the learning problem given the linearized economy.
+
+\section{Limitations}
+\begin{itemize}
+  \item First order only: no risk effects, welfare or zero lower bound.
+  \item The filter is stationary (an infinite history of observations); learning
+        with a time-varying gain after a regime change is not modeled.
+  \item Information is common. With firms better informed than households, inflation
+        would reveal the components and the problem would become one of dispersed
+        information.
+  \item Validated at the default calibration; random draws away from it pass every
+        check but are not part of the validated range.
+\end{itemize}
+
+\begin{thebibliography}{99}
+  \bibitem{ehl} Erceg, C., D. Henderson and A. Levin (2000). Optimal monetary policy with
+    staggered wage and price contracts. \emph{Journal of Monetary Economics} 46(2).
+  \bibitem{el} Erceg, C. and A. Levin (2003). Imperfect credibility and inflation
+    persistence. \emph{Journal of Monetary Economics} 50(4).
+  \bibitem{elt} Monetary policy and inflation scares (2024). IMF Working Paper WP/24/260,
+    attributed to C. Erceg, J. Lind\'e and M. Trabandt.
+  \bibitem{gali} Gal\'i, J. (2015). \emph{Monetary Policy, Inflation, and the Business
+    Cycle}, 2nd ed. Princeton University Press.
+  \bibitem{klein} Klein, P. (2000). Using the generalized Schur form to solve a
+    multivariate linear rational expectations model. \emph{Journal of Economic Dynamics
+    and Control} 24(10).
+  \bibitem{sims} Sims, C. (2002). Solving linear rational expectations models.
+    \emph{Computational Economics} 20(1--2).
+  \bibitem{sw} Smets, F. and R. Wouters (2007). Shocks and frictions in US business
+    cycles: a Bayesian DSGE approach. \emph{American Economic Review} 97(3).
+\end{thebibliography}
+
+\end{document}

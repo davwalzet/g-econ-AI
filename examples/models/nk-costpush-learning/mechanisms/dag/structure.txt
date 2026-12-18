@@ -1,0 +1,22 @@
+Causal structure of 'NK-CPL: behavioral DAG (the agents' perceived model)' (Simon 1953)
+  12 equations (9 block outputs, 3 equilibrium conditions) in 12 variables (3 unknowns, 9 block outputs).
+  Variables are whole time paths. Incidence is block-level: each output is taken to
+  depend on every input of its block, so smaller blocks can only refine the ordering.
+
+C1  simultaneous, 10 equations
+      determines  Y, Pi, w, N, mc, R, Pi_f, rr, C, Piw_f
+      equations   N (labor_demand); mc (marginal_cost); R (policy); Pi_f (pricing); rr (fisher); nkpc = 0 (phillips); C (household); Piw_f (union); goods = 0 (goods_market); wage = 0 (wage_index)
+      exogenous   u, m, z
+C2  recursive
+      determines  Piw
+      equations   Piw (wage_inflation)
+      after       C1
+C3  recursive
+      determines  Lam
+      equations   Lam (household)
+      exogenous   z
+      after       C1
+
+3 causal blocks, solvable in the order listed: none depends on a later one.
+Largest simultaneous block: C1 (10 of 12 variables).
+Each equilibrium condition lies in the causal block of the unknown it is paired with.

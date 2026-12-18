@@ -1,0 +1,177 @@
+{
+  "causal_blocks": [
+    {
+      "id": "C1",
+      "simultaneous": true,
+      "variables": [
+        "Y",
+        "Pi",
+        "w",
+        "N",
+        "mc",
+        "R",
+        "Pi_f",
+        "rr",
+        "C",
+        "Piw_f"
+      ]
+    },
+    {
+      "id": "C2",
+      "simultaneous": false,
+      "variables": [
+        "Piw"
+      ]
+    },
+    {
+      "id": "C3",
+      "simultaneous": false,
+      "variables": [
+        "Lam"
+      ]
+    }
+  ],
+  "n_loops": 13,
+  "loops": [
+    {
+      "loop": "w -[w(-1), w]-> wage_index =[wage = 0]=> w",
+      "conditions": [
+        "wage"
+      ],
+      "name": "real-wage persistence: last quarter's real wage carries over",
+      "added_by": "parent",
+      "active_at_defaults": true
+    },
+    {
+      "loop": "Pi -[Pi(-1)]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi",
+      "conditions": [
+        "nkpc"
+      ],
+      "name": "price indexation to last quarter's inflation",
+      "added_by": "indexation",
+      "active_at_defaults": false
+    },
+    {
+      "loop": "Y -[Y(-1)]-> household -[C]-> goods_market =[goods = 0]=> Y",
+      "conditions": [
+        "goods"
+      ],
+      "name": "habit: output raises next quarter's habit stock and so consumption",
+      "added_by": "habits",
+      "active_at_defaults": true
+    },
+    {
+      "loop": "w --> union -[Piw_f]-> wage_index =[wage = 0]=> w",
+      "conditions": [
+        "wage"
+      ],
+      "name": "unions' wage setting responds to the real wage itself",
+      "added_by": "parent",
+      "active_at_defaults": true
+    },
+    {
+      "loop": "Y --> policy -[R]-> fisher -[rr]-> household -[C]-> goods_market =[goods = 0]=> Y",
+      "conditions": [
+        "goods"
+      ],
+      "name": "policy's response to output, through the real rate",
+      "added_by": "parent",
+      "active_at_defaults": true
+    },
+    {
+      "loop": "Pi --> wage_index =[wage = 0]=> w --> marginal_cost -[mc]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi",
+      "conditions": [
+        "nkpc",
+        "wage"
+      ],
+      "name": "price-wage loop: inflation erodes the real wage under sticky nominal wages, which lowers marginal cost and inflation",
+      "added_by": "parent",
+      "active_at_defaults": true
+    },
+    {
+      "loop": "Pi -[Pi(-1)]-> union -[Piw_f]-> wage_index =[wage = 0]=> w --> marginal_cost -[mc]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi",
+      "conditions": [
+        "nkpc",
+        "wage"
+      ],
+      "name": "wage indexation to last quarter's inflation",
+      "added_by": "indexation",
+      "active_at_defaults": false
+    },
+    {
+      "loop": "Pi -[Pi(+1)]-> fisher -[rr]-> household -[C]-> union -[Piw_f]-> wage_index =[wage = 0]=> w --> marginal_cost -[mc]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi",
+      "conditions": [
+        "nkpc",
+        "wage"
+      ],
+      "name": "expected inflation lowers the real rate, raises consumption, the MRS, wages, marginal cost and inflation",
+      "added_by": "parent",
+      "active_at_defaults": true
+    },
+    {
+      "loop": "Pi --> policy -[R]-> fisher -[rr]-> household -[C]-> union -[Piw_f]-> wage_index =[wage = 0]=> w --> marginal_cost -[mc]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi",
+      "conditions": [
+        "nkpc",
+        "wage"
+      ],
+      "name": "policy's response to inflation, through consumption, the MRS, wages and marginal cost",
+      "added_by": "parent",
+      "active_at_defaults": true
+    },
+    {
+      "loop": "Y -[Y(-1)]-> union -[Piw_f]-> wage_index =[wage = 0]=> w --> marginal_cost -[mc]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi -[Pi(+1)]-> fisher -[rr]-> household -[C]-> goods_market =[goods = 0]=> Y",
+      "conditions": [
+        "goods",
+        "wage",
+        "nkpc"
+      ],
+      "name": "habit in the MRS raises wages and inflation; expected inflation in the real rate moves demand",
+      "added_by": "habits",
+      "active_at_defaults": true
+    },
+    {
+      "loop": "Y --> labor_demand -[N]-> union -[Piw_f]-> wage_index =[wage = 0]=> w --> marginal_cost -[mc]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi -[Pi(+1)]-> fisher -[rr]-> household -[C]-> goods_market =[goods = 0]=> Y",
+      "conditions": [
+        "goods",
+        "wage",
+        "nkpc"
+      ],
+      "name": "Phillips curve (hours, MRS, wages, inflation), then expected inflation in the real rate",
+      "added_by": "parent",
+      "active_at_defaults": true
+    },
+    {
+      "loop": "Y -[Y(-1)]-> union -[Piw_f]-> wage_index =[wage = 0]=> w --> marginal_cost -[mc]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi --> policy -[R]-> fisher -[rr]-> household -[C]-> goods_market =[goods = 0]=> Y",
+      "conditions": [
+        "goods",
+        "wage",
+        "nkpc"
+      ],
+      "name": "habit in the MRS raises wages and inflation; policy's response to inflation moves demand",
+      "added_by": "habits",
+      "active_at_defaults": true
+    },
+    {
+      "loop": "Y --> labor_demand -[N]-> union -[Piw_f]-> wage_index =[wage = 0]=> w --> marginal_cost -[mc]-> pricing -[Pi_f]-> phillips =[nkpc = 0]=> Pi --> policy -[R]-> fisher -[rr]-> household -[C]-> goods_market =[goods = 0]=> Y",
+      "conditions": [
+        "goods",
+        "wage",
+        "nkpc"
+      ],
+      "name": "Phillips curve (hours, MRS, wages, inflation), then policy's response to inflation",
+      "added_by": "parent",
+      "active_at_defaults": true
+    }
+  ],
+  "added_by_habits": [
+    "habit: output raises next quarter's habit stock and so consumption",
+    "habit in the MRS raises wages and inflation; expected inflation in the real rate moves demand",
+    "habit in the MRS raises wages and inflation; policy's response to inflation moves demand"
+  ],
+  "inactive_at_defaults": [
+    "price indexation to last quarter's inflation",
+    "wage indexation to last quarter's inflation"
+  ],
+  "learning": "adds no block and no loop: beliefs live outside the DAG, in the exogenous path agents expect (behavioral_model.impulse); the DAG is the same under learning and full information",
+  "smoothing": "adds no loop: R(-1) is a state inside the policy block"
+}

@@ -1,0 +1,46 @@
+DAG: NK-CPL: dynamics (computational DAG)
+Exogenous inputs (4): uP, uT, z, m
+Unknowns (3): Y, Pi, w
+Targets (3): euler_res, price_index_res, wage_index_res
+Blocks in computation order:
+  1. learning  [(X5), (K1)-(K2): agents observe u = uP + uT and filter it (stationary Kalman gain k); E_t u_{t+n} = rho_P^n uP_hat_t]
+       in:  uP, uT
+       out: u, uP_hat, uT_hat
+  2. goods_market  [(N15): C = Y]
+       in:  Y
+       out: C
+  3. wage_inflation  [(N11)]
+       in:  w, w(-1), Pi
+       out: Piw
+  4. policy  [(N16): Taylor rule with smoothing, recursive in R]
+       in:  Pi, Y, m
+       out: R
+  5. marginal_cost  [(N12): MC = Phi w, log Phi = u/kappa_p]
+       in:  w, u
+       out: MC
+  6. households  [(N1): marginal utility with external habit]
+       in:  C, C(-1), z
+       out: Lam
+  7. pricing  [(N3)-(N5): forward recursions K^p, F^p; expected future MC uses beliefs uP_hat]
+       in:  Lam, Y, MC, Pi, uP_hat
+       out: pstar
+  8. euler  [(N2)]
+       in:  Lam, Lam(+1), R, Pi(+1)
+       out: euler_res
+  9. price_dispersion  [(N14), recursive; constant at first order]
+       in:  pstar, Pi
+       out: Dp
+  10. price_index  [(N6): the price Phillips curve]
+       in:  pstar, Pi, Pi(-1)
+       out: price_index_res
+  11. production  [(N13): N = Y Delta^p]
+       in:  Y, Dp
+       out: N
+  12. wage_setting  [(N7)-(N9): forward recursions K^w, F^w]
+       in:  Lam, w, N, z, Piw, Pi
+       out: wstar
+  13. wage_index  [(N10): the wage Phillips curve]
+       in:  wstar, Piw, Pi(-1)
+       out: wage_index_res
+Outputs used by no block and not targets: uT_hat
+Valid: acyclic, every input resolved, 3 unknowns = 3 targets.

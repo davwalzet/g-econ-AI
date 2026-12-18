@@ -1,0 +1,52 @@
+{
+  "model": "nk-costpush-learning",
+  "model_tex_sha256": "63914ac53dd2336833e74ec2a72224779456d96a743580823a170043644d4655",
+  "solution_manifest_sha256": "52f9c4935f0fa489dc11cc0f9f109dca04534f362a9d7c70dc7a76bce9a46b99",
+  "status": "complete",
+  "updated": "2026-12-18",
+  "order": "first",
+  "questions": [
+    {"id": "Q1", "impulse": "persistent cost-push innovation eps_P (1 s.d.), learning vs full information",
+     "outcomes": ["Pi", "Y", "R", "r", "Epi4", "w"], "horizon": "impact, peak, cumulative (price level 8 q; output 20 q)",
+     "status": "answered", "where": "results/q1_persistent.json; technical report section 5.1"},
+    {"id": "Q2", "impulse": "transitory cost-push innovation eps_T (1 s.d.), learning vs full information",
+     "outcomes": ["Pi", "Y", "R", "r", "Epi4", "w"], "horizon": "impact, peak, cumulative",
+     "status": "answered", "where": "results/q2_transitory.json; technical report section 5.2"},
+    {"id": "Q3", "impulse": "what learning, habits and interest-rate smoothing add relative to the parent (EHL 2000, full information)",
+     "outcomes": ["Pi", "Y"], "horizon": "impact, price level 8 q, output 20 q cumulative",
+     "status": "answered", "where": "results/ladder.json; technical report section 7"},
+    {"id": "Q4", "impulse": "the policy channel of the learning effect (counterfactual policy rules)",
+     "outcomes": ["Pi", "Y"], "horizon": "impact, cumulative",
+     "status": "answered", "where": "results/counterfactuals.json; technical report section 6"},
+    {"id": "H1", "impulse": "hypothesis: learning works through firms' expected future marginal cost, policy and wages second-order",
+     "outcomes": ["Pi"], "horizon": "impact, cumulative",
+     "status": "answered", "where": "results/q1_persistent.json (hypothesis_expected_marginal_cost); results/counterfactuals.json; technical report sections 5.1, 6"}
+  ],
+  "parent": {"name": "Erceg-Henderson-Levin (2000) / Gali (2015, ch. 6), full information",
+             "switches": {"learning": "information regime full (impulse(info='full'))",
+                          "habits": "h = 0", "smoothing": "rho_R = 0"},
+             "not_players": "demand shock, monetary shock (other impulses), indexation (at the parent's 0), two-component cost-push (the impulse itself)",
+             "calibration_policy": "held fixed (psi, the only recalibrated parameter, does not enter the first-order dynamics)"},
+  "behavioral_dag": {"spec": "dag/behavioral.json", "unknowns": ["Y", "Pi", "w"],
+                     "learning": "perceived model; realized responses superpose the perceived response to each quarter's news a_t (behavioral_model.respond)",
+                     "consistency_max_rel_diff": 2.4e-13, "T": 300},
+  "package": {"path": "code", "run_all": "python models/nk-costpush-learning/mechanisms/code/run_all.py",
+              "tests": "pytest models/nk-costpush-learning/mechanisms/code/tests"},
+  "documents": {"technical_report": "technical-report.md", "report": "report/report.pdf"},
+  "findings": [
+    "Learning halves inflation's impact response to a persistent cost-push shock (0.152 vs 0.291 pp) and raises it after a transitory one (0.453 vs 0.333).",
+    "Certainty equivalence: decision rules are identical under learning and full information; learning adds no loop and one mode, the belief error at mu = 0.69; the learning effects of the two shocks are proportional (factor -0.867).",
+    "Firms' expected marginal cost carries 115% of the learning effect on impact inflation; within it expected real wages offset 84% of the expected cost-push gap (-0.989 pp).",
+    "Counterfactuals: firms myopic about the cost-push reverse the learning effect (-0.44x); firms myopic about real wages make it 6.2x larger.",
+    "Policy: under a real-rate rule the learning effect on inflation is 1.11x (impact) and 1.36x (8 q) the baseline's; output does not respond to cost-push shocks, so the learning effect on output runs entirely through policy.",
+    "Ladder: learning accounts for 93% of the change in impact inflation from the parent (0.308 -> 0.152) after a persistent shock; smoothing dominates the cumulative output loss (-0.362 of -0.239).",
+    "Robustness (exploratory, 56 one-at-a-time points): all six findings hold everywhere; the wage offset ranges 0.59-0.95."
+  ],
+  "steps_done": ["read", "status", "questions", "dag", "analytics", "decompositions",
+                 "counterfactuals", "validation", "reports"],
+  "open_issues": [
+    "The solver is validated at the defaults only (user's choice); the robustness grid is exploratory.",
+    "Feedback rounds diverge (contraction 2.8): no round-by-round account.",
+    "Provisional calibration of phi, eps_p, eps_w, rho_b, sigma_b, rho_m, sigma_m inherited from the solution."
+  ]
+}
